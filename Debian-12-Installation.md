@@ -75,18 +75,9 @@ root@debnode:~$ systemctl reboot
 On the host computer that will be used to remotely operate the node, open two instances of putty and stack them vertically.  In the top one, login as &lt;user>, but switch to su once logged in.  Leave the lower instance, leave it logged in as &lt;user>.  From this point forward, commands will be prefixed referring to the su instance: \
 
 
-
-
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image2.png "image_tooltip")
-.su -. 
-
-
-```
-su -
-<commands>
+```console
+<user>@debnode:~$ su -
+root@debnode:~$ <commands>
 ```
 
 
