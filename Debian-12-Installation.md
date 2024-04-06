@@ -60,7 +60,7 @@ Use Balena Etcher to write the image to a USB stick.
 
 []()|   
 ---|---
-| ![superuser](https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png "superuser") | .su -. |
+ ![superuser](https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png "superuser") | .su -. 
 
 
 
