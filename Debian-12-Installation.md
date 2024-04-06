@@ -62,8 +62,15 @@ Use Balena Etcher to write the image to a USB stick.
 | ------ | ---- |
 | ![superuser](https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png "superuser") | .su -. |
 
+xxx
 
-
+<table>
+  <tr>
+    <td>![superuser](https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png "superuser")</td>
+    <td>su -</td>
+  </tr>
+  <tr>
+    <td colspan="2">
 ```
 # system power commands
 
@@ -73,8 +80,9 @@ systemctl poweroff
 # reboot
 systemctl reboot
 ```
-
-
+</td>
+  </tr>
+</table>
 
 ### General Dependencies
 
