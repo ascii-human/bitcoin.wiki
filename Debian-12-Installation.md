@@ -8,7 +8,7 @@
 
 This tutorial has been heavily used for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure to Debian 12 which could be confounding for newer users without some clarity.
 
-[https://www.youtube.com/watch?v=_Hrnls92TxQ](Bitcoin & Lightning Server)
+![https://www.youtube.com/watch?v=_Hrnls92TxQ](Bitcoin & Lightning Server)
 
 Thank you to the creator(s) of that video '402 Payment Required'.
 
@@ -18,15 +18,12 @@ Thank you to the creator(s) of that video '402 Payment Required'.
 Before you start, nominate usernames and their associated passwords.
 
 &lt;user>
-
 &lt;password>
 
 _root_ (always use <code>su -</code> to go into root):</em>
-
 &lt;password>
 
 Lightning Wallet HSM Encryption
-
 &lt;password>
 
 
