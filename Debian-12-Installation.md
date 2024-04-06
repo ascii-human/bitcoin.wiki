@@ -69,8 +69,8 @@ xxx
     <td><img src='https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png'></td>
     <td>su -</td>
   </tr>
-  <tr>
-    <td colspan="2">
+</table>
+
 ```
 # system power commands
 
@@ -80,9 +80,6 @@ systemctl poweroff
 # reboot
 systemctl reboot
 ```
-</td>
-  </tr>
-</table>
 
 ### General Dependencies
 
