@@ -64,7 +64,7 @@ Use Balena Etcher to write the image to a USB stick.
     <td>su -</td>
   </tr>
 </table>
-```
+```console
 # system power commands
 
 # power off
