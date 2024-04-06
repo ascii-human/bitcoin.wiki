@@ -352,86 +352,51 @@ root@debnode:~$ adduser -disabled-password -gecos "" rtl
 Save the resulting public key without any extension:
 
 
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/save_pubkey.png "Save Public Key")
 
-<p id="gdcalert16" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image16.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert17">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image16.png "image_tooltip")
 
 
 Save the private key after answering ‘Yes’ to whether you want to save it without a passphrase:
 
 
-
-<p id="gdcalert17" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image17.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert18">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image17.png "image_tooltip")
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/save_privkey.png "Save Private Key")
 
 
 In Putty Key Generator, copy the text produced in the Key text field.
 
 
 
-<p id="gdcalert18" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image18.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert19">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image18.png "image_tooltip")
-.su -. 
-
-
+```console
+root@debnode:~$ cd /home/electrs
+root@debnode:~$ mkdir .ssh
 ```
-cd /home/electrs
-mkdir .ssh
-```
-
-
 
 
 In putty, save a new profile for electrs and select the private key file created earlier:
 
 
-
-<p id="gdcalert19" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image19.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert20">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image19.png "image_tooltip")
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_privkey.png "Save the private key to the putty ssh profile")
 
 
 On the client:
 
 
-
-<p id="gdcalert20" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image20.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert21">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image20.png "image_tooltip")
-.su -. 
-
-
-```
-cd /home/electrs
-mkdir .ssh
-cd .ssh
-nano authorized_keys
+```console
+root@debnode:~$ cd /home/electrs
+root@debnode:~$ kdir .ssh
+root@debnode:~$ cd .ssh
+root@debnode:~$ nano authorized_keys
 # paste the public key copied from the putty key generator text field
 # save and exit the authorized_keys file
 ```
 
-
-
-
 Set the auto login username:
 
 
-
-<p id="gdcalert21" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image21.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert22">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image21.png "image_tooltip")
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_autologin_user.png "Set the auto login username in putty")
 
 
-Done, when you open the connection it will be logged in as user electrs.  Repeat this for the other users **including the &lt;user> and root accounts**.  Later, we will login as those users via public/private keys in order to setup their respective services.
+Now when you open the connection it will be logged in as user electrs.  Repeat this for the other users **including the &lt;user> and root accounts**.  Later, we will login as those users via public/private keys in order to setup their respective services.
 
 
 
@@ -440,7 +405,7 @@ Done, when you open the connection it will be logged in as user electrs.  Repeat
 
 Go to here to find the latest binaries:
 
-[https://bitcoincore.org/bin/](https://bitcoincore.org/bin/)
+[Bitcoin Core Binaries](https://bitcoincore.org/bin/)
 
 
 #### Download, Verify and Install, Assuming Bitcoin v26.0 For Example
