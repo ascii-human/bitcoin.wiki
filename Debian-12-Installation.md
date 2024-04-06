@@ -72,7 +72,7 @@ root@debnode:~$ systemctl reboot
 
 #### Prepare the SSH Working Environment
 
-On the host computer that will be used to remotely operate the node, open two instances of putty and stack them vertically.  In the top one, login as &lt;user>, but switch to su once logged in.  Leave the lower instance, leave it logged in as &lt;user>.  From this point forward, commands will be prefixed referring to the su instance: \
+On the host computer that will be used to remotely operate the node, open two instances of putty and stack them vertically.  In the top one, login as &lt;user>, but switch to su once logged in.  Leave the lower instance, leave it logged in as &lt;user>.  From this point forward, commands will be prefixed referring to the su instance:
 
 
 ```console
@@ -175,28 +175,21 @@ PasswordAuthentication no
 
 
 
-<p id="gdcalert8" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert9">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image8.png "image_tooltip")
-.su -. 
-
-
-```
+```console
 # note the output
-dpkg -print-architecture
+root@debnode:~$ dpkg -print-architecture
 
-nano /etc/apt/sources.list.d/tor.list
+root@debnode:~$ nano /etc/apt/sources.list.d/tor.list
 #change <architecture> to the output of print-architecture
 deb     [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org jammy main
 deb-src [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org jammy main
 
-# save and exit
+# save and exit tor.list
 
-wget -qO- https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | gpg --dearmor | tee /usr/share/keyrings/tor-archive-keyring.gpg >/dev/null
+root@debnode:~$ wget -qO- https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | gpg --dearmor | tee /usr/share/keyrings/tor-archive-keyring.gpg >/dev/null
 
-apt update
-apt install tor deb.torproject.org-keyring
+root@debnode:~$ apt update
+root@debnode:~$ apt install tor deb.torproject.org-keyring
 ```
 
 
@@ -204,20 +197,12 @@ apt install tor deb.torproject.org-keyring
 #### Install the I2P daemon
 
 
-
-<p id="gdcalert9" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image9.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert10">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image9.png "image_tooltip")
-.su -. 
-
-
-```
-apt install python3-launchpadlib
-apt-get install apt-transport-https
-apt-get update
-apt install i2pd
-systemctl enable i2pd
+```console
+root@debnode:~$ apt install python3-launchpadlib
+root@debnode:~$ apt-get install apt-transport-https
+root@debnode:~$ apt-get update
+root@debnode:~$ apt install i2pd
+root@debnode:~$ systemctl enable i2pd
 ```
 
 
@@ -229,16 +214,9 @@ systemctl enable i2pd
 
 
 
-<p id="gdcalert10" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image10.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert11">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image10.png "image_tooltip")
-.su -. 
-
-
-```
-apt install nginx-extras
-nano /etc/nginx/nginx.conf
+```console
+root@debnode:~$ apt install nginx-extras
+root@debnode:~$ nano /etc/nginx/nginx.conf
 
 # remove all the existing config and replace it with the following:
 user www-data;
@@ -261,14 +239,14 @@ stream {
 
         include /etc/nginx/streams-enabled/*.conf;
 }
-# exit and save nginx.conf
+# save and exit nginx.conf
 
-openssl req -x509 -newkey rsa:4096 -days 365 -keyout /etc/ssl/private/nginx.key -out /etc/ssl/certs/nginx.crt -nodes -subj "/CN=localhost"
+root@debnode:~$ openssl req -x509 -newkey rsa:4096 -days 365 -keyout /etc/ssl/private/nginx.key -out /etc/ssl/certs/nginx.crt -nodes -subj "/CN=localhost"
 
-nginx -s reload
-service nginx restart
+root@debnode:~$ nginx -s reload
+root@debnode:~$ service nginx restart
 
-nginx -t
+root@debnode:~$ nginx -t
 # output should be similar to the following:
   nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
   nginx: configuration file /etc/nginx/nginx.conf test is successful
@@ -283,16 +261,9 @@ nginx -t
 
 
 
-<p id="gdcalert11" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image11.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert12">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image11.png "image_tooltip")
-.su -. 
-
-
-```
-systemctl status tor
-# output should be similar to the following:
+```console
+root@debnode:~$ systemctl status tor
+# output should resemble the following:
  ● tor.service - Anonymizing overlay network for TCP (multi-instance-master)
      Loaded: loaded (/lib/systemd/system/tor.service; enabled; preset: enabled)
      Active: active (exited) since Sun 2024-03-17 20:43:34 AEST; 3 days ago
@@ -306,16 +277,9 @@ systemctl status tor
 
 
 
-<p id="gdcalert12" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image12.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert13">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image12.png "image_tooltip")
-.su -. 
-
-
-```
-systemctl status i2pd.service
-# output should be similar to the following:
+```console
+root@debnode:~$ systemctl status i2pd.service
+# output should resemble the following:
 ● i2pd.service - I2P Router written in C++
      Loaded: loaded (/lib/systemd/system/i2pd.service; enabled; preset: enabled)
      Active: active (running) since Sun 2024-03-17 21:18:01 AEST; 3 days ago
@@ -328,8 +292,8 @@ systemctl status i2pd.service
      CGroup: /system.slice/i2pd.service
              └─14856 /usr/sbin/i2pd --conf=/etc/i2pd/i2pd.conf --tunconf=/etc/i2pd/tunnels.conf  --tunnelsdir=/etc/i2pd/tunnels.conf.d --pidfile=/run/i2pd/i2pd.pid --logfile=/var/log/conf --daemon --service
 
-Mar 17 21:18:01 bitcorn systemd[1]: Starting i2pd.service - I2P Router written in C++...
-Mar 17 21:18:01 bitcorn systemd[1]: Started i2pd.service - I2P Router written in C++.
+Mar 17 21:18:01 debnode systemd[1]: Starting i2pd.service - I2P Router written in C++...
+Mar 17 21:18:01 debnode systemd[1]: Started i2pd.service - I2P Router written in C++.
 lines 1-14/14 (END)
 ```
 
@@ -340,18 +304,10 @@ lines 1-14/14 (END)
 #### Check nginx
 
 
+```console
+root@debnode:~$ systemctl status nginx.service
 
-<p id="gdcalert13" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image13.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert14">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image13.png "image_tooltip")
-.su -. 
-
-
-```
-systemctl status nginx.service
-
-# output should be similar to the following:
+# output should resemble the following:
 ● nginx.service - A high performance web server and a reverse proxy server
      Loaded: loaded (/lib/systemd/system/nginx.service; enabled; preset: enabled)
      Active: active (running) since Thu 2024-03-21 19:09:16 AEST; 19min ago
@@ -366,8 +322,8 @@ systemctl status nginx.service
              ├─22127 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
              └─22128 "nginx: worker process"
 
-Mar 21 19:09:16 bitcorn systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
-Mar 21 19:09:16 bitcorn systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Mar 21 19:09:16 debnode systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Mar 21 19:09:16 debnode systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
 ```
 
 
@@ -378,18 +334,11 @@ Mar 21 19:09:16 bitcorn systemd[1]: Started nginx.service - A high performance w
 
 
 
-<p id="gdcalert14" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image14.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert15">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image14.png "image_tooltip")
-.su -. 
-
-
-```
-adduser -disabled-password -gecos "" bitcoin
-adduser -disabled-password -gecos "" electrs
-adduser -disabled-password -gecos "" lightning
-adduser -disabled-password -gecos "" rtl
+```console
+root@debnode:~$ adduser -disabled-password -gecos "" bitcoin
+root@debnode:~$ adduser -disabled-password -gecos "" electrs
+root@debnode:~$ adduser -disabled-password -gecos "" lightning
+root@debnode:~$ adduser -disabled-password -gecos "" rtl
 ```
 
 
