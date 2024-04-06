@@ -6,7 +6,7 @@
 
 ### Source
 
-This tutorial has been heavily used for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure to Debian 12 which could be confounding for newer users without some clarity.
+This tutorial has been heavily referenced for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure to Debian 12 which could be confounding for newer users without some clarity.
 
 [Bitcoin & Lightning Server](https://www.youtube.com/watch?v=_Hrnls92TxQ)
 
