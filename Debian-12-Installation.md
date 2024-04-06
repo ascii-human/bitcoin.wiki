@@ -17,13 +17,13 @@ Thank you to the creator(s) of that video '402 Payment Required'.
 
 Before you start, nominate usernames and their associated passwords.
 
-&lt;user>
+&lt;user><br>
 &lt;password>
 
-_root_ (always use <code>su -</code> to go into root):</em>
+_root_ (always use <code>su -</code> to go into root):</em><br>
 &lt;password>
 
-Lightning Wallet HSM Encryption
+Lightning Wallet HSM Encryption<br>
 &lt;password>
 
 
