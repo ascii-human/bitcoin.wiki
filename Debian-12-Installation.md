@@ -55,24 +55,14 @@ Use Balena Etcher to write the image to a USB stick.
 ### General Notes on Debian 12
 
 
-
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-<table>
-  <tr>
-    <td><img src='https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png'></td>
-    <td>su -</td>
-  </tr>
-</table>
-
 ```console
 # system power commands
 
 # power off
-systemctl poweroff
+root@debnode:~$ systemctl poweroff
 
 # reboot
-systemctl reboot
+root@debnode:~$ systemctl reboot
 ```
 
 ### General Dependencies
