@@ -346,7 +346,7 @@ root@debnode:~$ adduser -disabled-password -gecos "" rtl
 ##### Setup SSH Keys
 
 
-![Putty Keygen](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_keygen.png "putty keygen")
+![Putty Keygen](../docs/images/debian12_btc_node/putty_keygen.png "putty keygen")
 
 
 
