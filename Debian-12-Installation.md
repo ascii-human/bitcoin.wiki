@@ -346,9 +346,9 @@ root@debnode:~$ adduser -disabled-password -gecos "" rtl
 ##### Setup SSH Keys
 
 
-![Putty Keygen](../../blob/master/docs/images/debian12_btc_node/putty_keygen.png)
+![](../../blob/master/docs/images/debian12_btc_node/putty_keygen.png "Putty Keygen")
 
-
+<img src="docs/images/debian12_btc_node/putty_keygen.png">
 
 
 Save the resulting public key without any extension:
