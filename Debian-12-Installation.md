@@ -66,7 +66,7 @@ xxx
 
 <table>
   <tr>
-    <td>![superuser](https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png "superuser")</td>
+    <td><img src='https://github.com/ascii-human/bitcoin/blob/main/docs/images/crown.png'></td>
     <td>su -</td>
   </tr>
   <tr>
