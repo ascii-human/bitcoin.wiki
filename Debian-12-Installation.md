@@ -3,6 +3,7 @@
 
 ## PC - Debian 12
 
+This tutorial focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the tutorial and for clarity, we will name this headless node <code>debnode</code>.
 
 ### Source
 
