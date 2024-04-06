@@ -346,11 +346,7 @@ root@debnode:~$ adduser -disabled-password -gecos "" rtl
 ##### Setup SSH Keys
 
 
-
-<p id="gdcalert15" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image15.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert16">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![Putty Keygen](../docs/images/debian12_btc_node/putty_keygen.png "putty keygen")
+![Putty Keygen](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_keygen.png "putty keygen")
 
 
 
