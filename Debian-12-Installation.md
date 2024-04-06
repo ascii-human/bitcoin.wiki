@@ -8,7 +8,7 @@
 
 This tutorial has been heavily used for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure to Debian 12 which could be confounding for newer users without some clarity.
 
-![https://www.youtube.com/watch?v=_Hrnls92TxQ](Bitcoin & Lightning Server)
+[Bitcoin & Lightning Server](https://www.youtube.com/watch?v=_Hrnls92TxQ)
 
 Thank you to the creator(s) of that video '402 Payment Required'.
 
