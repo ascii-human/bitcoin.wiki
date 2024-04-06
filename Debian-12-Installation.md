@@ -85,15 +85,9 @@ And the user instance:
 
 
 
-<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image3.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
-
-![alt_text](images/image3.png "image_tooltip")
-.user. 
-
-
-```
-user commands
+```console
+<user>@debnode:~$ user commands
 ```
 
 
@@ -102,21 +96,14 @@ user commands
 
 
 
-<p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image4.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image4.png "image_tooltip")
-.su -. 
-
-
-```
-apt update
-apt install git
-apt install gpg
-apt install curl
-apt install software-properties-common
-apt install pthon3
-apt install python3-launchpadlib
+```console
+root@debnode:~$ apt update
+root@debnode:~$ apt install git
+root@debnode:~$ apt install gpg
+root@debnode:~$ apt install curl
+root@debnode:~$ apt install software-properties-common
+root@debnode:~$ apt install pthon3
+root@debnode:~$ apt install python3-launchpadlib
 ```
 
 
@@ -131,19 +118,12 @@ apt install python3-launchpadlib
 
 
 
-<p id="gdcalert5" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image5.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert6">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image5.png "image_tooltip")
-.su -. 
-
-
-```
-apt install ufw
-# use your ip 1st 3 digit sets:
-ufw allow from <ip1.ip2.ip3.0/24> to any port ssh comment 'Allow SSH for LAN'
-ufw enable
-ufw status
+```console
+root@debnode:~$ apt install ufw
+root@debnode:~$ # use your ip 1st 3 digit sets:
+root@debnode:~$ ufw allow from <ip1.ip2.ip3.0/24> to any port ssh comment 'Allow SSH for LAN'
+root@debnode:~$ ufw enable
+root@debnode:~$ ufw status
 ```
 
 
@@ -152,17 +132,10 @@ ufw status
 
 
 
-<p id="gdcalert6" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image6.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert7">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image6.png "image_tooltip")
-.su -. 
-
-
-```
-apt install fail2ban
-cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
-nano /etc/fail2ban/jail.local
+```console
+root@debnode:~$ apt install fail2ban
+root@debnode:~$ cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+root@debnode:~$ nano /etc/fail2ban/jail.local
 
 #towards the end of the file is an uncommented [sshd] section
 [sshd]
@@ -175,30 +148,23 @@ backend=systemd
 
 #save and exit
 
-systemctl restart fail2ban
+root@debnode:~$ systemctl restart fail2ban
 
 #observe this output for errors:
-systemctl status fail2ban
+root@debnode:~$ systemctl status fail2ban
 ```
 
 
 
 #### Disable tunneled clear text passwords
 
-nano /etc/ssh/sshd_config
+```console
+root@debnode:~$ nano /etc/ssh/sshd_config
 
-
-
-<p id="gdcalert7" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert8">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image7.png "image_tooltip")
-.su -. 
-
-
-```
 #use ctrl-w to find PasswordAuthentication, uncomment it and change it to no:
 PasswordAuthentication no
+
+# save and exit sshd_config
 ```
 
 
