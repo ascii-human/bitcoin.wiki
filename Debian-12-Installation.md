@@ -416,114 +416,70 @@ Download the matching binary, e.g., for Bitcoin 26.0 installed on an Intel i5 De
 
 
 
-<p id="gdcalert22" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image22.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert23">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+```console
+user@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/bitcoin-26.0-x86_64-linux-gnu.tar.gz
+user@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS
+user@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS.asc
 
-
-![alt_text](images/image22.png "image_tooltip")
-.user. 
-
-
-```
-wget https://bitcoincore.org/bin/bitcoin-core-26.0/bitcoin-26.0-x86_64-linux-gnu.tar.gz
-wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS
-wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS.asc
-
-sha256sum --ignore-missing --check SHA256SUMS
+user@debnode:~$ sha256sum --ignore-missing --check SHA256SUMS
 # expected output:
 	bitcoin-26.0-x86_64-linux-gnu.tar.gz: OK
 
-git clone https://github.com/bitcoin-core/guix.sigs
-gpg --import guix.sigs/builder-keys/*
+user@debnode:~$ git clone https://github.com/bitcoin-core/guix.sigs
+user@debnode:~$ gpg --import guix.sigs/builder-keys/*
 
-gpg --verify SHA256SUMS.asc
-sha256sum bitcoin-26.0-x86_64-linux-gnu.tar.gz
+user@debnode:~$ gpg --verify SHA256SUMS.asc
+user@debnode:~$ sha256sum bitcoin-26.0-x86_64-linux-gnu.tar.gz
 # expected output:
 	23e5ab226d9e01ffaadef5ffabe8868d0db23db952b90b0593652993680bb8ab  	bitcoin-26.0-x86_64-linux-gnu.tar.gz
 
 # take that output and find it in SHA256SUMS
-grep 23e5ab226d9e01ffaadef5ffabe8868d0db23db952b90b0593652993680bb8ab SHA256SUMS
+user@debnode:~$ grep 23e5ab226d9e01ffaadef5ffabe8868d0db23db952b90b0593652993680bb8ab SHA256SUMS
 # expected output:
 	23e5ab226d9e01ffaadef5ffabe8868d0db23db952b90b0593652993680bb8ab
 	bitcoin-26.0-x86_64-linux-gnu.tar.gz
 
-tar -xzf bitcoin-26.0-x86_64-linux-gnu.tar.gz
+user@debnode:~$ tar -xzf bitcoin-26.0-x86_64-linux-gnu.tar.gz
 ```
 
 
 
-
-
-
-<p id="gdcalert23" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image23.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert24">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image23.png "image_tooltip")
-.su -.
-
-
-```
-cp /home/<user>/bitcoin-26.0/bin/* /usr/local/bin
+```console
+root@debnode:~$ cp /home/<user>/bitcoin-26.0/bin/* /usr/local/bin
 ```
 
+```console
+user@debnode:~$ rm -r *
 
-
-
-<p id="gdcalert24" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image24.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert25">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image24.png "image_tooltip")
-.user. 
-
-
+user@debnode:~$ ls /usr/local/bin
+user@debnode:~$ bitcoind --version
 ```
-rm -r *
-
-ls /usr/local/bin
-bitcoind --version
-```
-
 
 
 ### Electrs
 
 
-
-<p id="gdcalert25" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image25.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert26">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image25.png "image_tooltip")
-.electrs.
-
-
-```
-apt install cargo clang cmake
-
-git clone https://github.com/romanz/electrs.git
-curl https://romanzey.de/pgp.txt | gpg --import
-
-cd electrs
-git tag | sort -V
-
-git checkout v0.10.4 #or latest version
-git verify-tag v0.10.4
-
-cargo build --locked --release
+```console
+root@debnode:~$ apt install cargo clang cmake
 ```
 
+```console
+electrs@debnode:~$ git clone https://github.com/romanz/electrs.git
+electrs@debnode:~$ curl https://romanzey.de/pgp.txt | gpg --import
 
+electrs@debnode:~$ cd electrs
+electrs@debnode:~$ git tag | sort -V
 
+electrs@debnode:~$ git checkout v0.10.4 # or latest version
+electrs@debnode:~$ git verify-tag v0.10.4
 
-<p id="gdcalert26" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image26.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert27">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image26.png "image_tooltip")
-.su -.
-
-
+electrs@debnode:~$ cargo build --locked --release
 ```
-ln -s /home/electrs/electrs/target/release/electrs /usr/local/bin/electrs
 
-apt install -y autoconf automake build-essential git libtool libgmp-dev libsqlite3-dev python3 python3-pip net-tools zlib1g-dev libsodium-dev gettext python3-venv
+```console
+root@debnode:~$ ln -s /home/electrs/electrs/target/release/electrs /usr/local/bin/electrs
+
+root@debnode:~$ apt install -y autoconf automake build-essential git libtool libgmp-dev libsqlite3-dev python3 python3-pip net-tools zlib1g-dev libsodium-dev gettext python3-venv
 ```
 
 
@@ -535,152 +491,95 @@ apt install -y autoconf automake build-essential git libtool libgmp-dev libsqlit
 
 
 
-<p id="gdcalert27" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image27.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert28">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+```console
+lightning@debnode:~$ pip3 install --upgrade pip --break-system-packages
 
+lightning@debnode:~$ curl -sSL https://install.python-poetry.org | python3 -
 
-![alt_text](images/image27.png "image_tooltip")
-.lightning.
+lightning@debnode:~$ git clone https://github.com/ElementsProject/lightning.git
 
+lightning@debnode:~$ curl https://raw.githubusercontent.com/ElementsProject/lightning/master/contrib/keys/rustyrussell.txt | gpg --import
 
-```
-pip3 install --upgrade pip --break-system-packages
+lightning@debnode:~$ cd lightning
 
-curl -sSL https://install.python-poetry.org | python3 -
+lightning@debnode:~$ git tag | sort -V
+lightning@debnode:~$ git checkout v24.02.1 # replace with latest version
 
-git clone https://github.com/ElementsProject/lightning.git
+lightning@debnode:~$ git verify-tag v24.02.1
+lightning@debnode:~$ gpg --receive-keys <RSA key from previous command>
 
-curl https://raw.githubusercontent.com/ElementsProject/lightning/master/contrib/keys/rustyrussell.txt | gpg --import
+lightning@debnode:~$ curl -sSL https://install.python-poetry.org | python3 -
+lightning@debnode:~$ . .profile
+lightning@debnode:~$ poetry -version
 
-cd lightning
-
-git tag | sort -V
-git checkout v24.02.1 # replace with latest version
-
-git verify-tag v24.02.1
-gpg --receive-keys <RSA key from previous command>
-
-curl -sSL https://install.python-poetry.org | python3 -
-. .profile
-poetry -version
-
-poetry install
-./configure
-poetry run make
+lightning@debnode:~$ poetry install
+lightning@debnode:~$ ./configure
+lightning@debnode:~$ poetry run make
 ```
 
+```console
+root@debnode:~$ ln -s /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
+root@debnode:~$ ln -s /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
+root@debnode:~$ ln -s /home/lightning/lightning/tools/hsmtool /usr/local/bin/hsmtools
 
-
-
-<p id="gdcalert28" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image28.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert29">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image28.png "image_tooltip")
-.su -.
-
-
-```
-ln -s /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
-ln -s /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
-ln -s /home/lightning/lightning/tools/hsmtool /usr/local/bin/hsmtools
-
-curl -sL https://deb.nodesource.com/setup_18.x | bash -
-apt install nodejs
+root@debnode:~$ curl -sL https://deb.nodesource.com/setup_18.x | bash -
+root@debnode:~$ apt install nodejs
 ```
 
 
-
-
-
-
-<p id="gdcalert29" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image29.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert30">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image29.png "image_tooltip")
-.user. 
-
-
-```
-mkdir ~/.npm-global
-npm config set prefix '~/.npm-global'
-export PATH="$HOME/.pm-global/bin:$PATH"
+```console
+user@debnode:~$ mkdir ~/.npm-global
+user@debnode:~$ npm config set prefix '~/.npm-global'
+user@debnode:~$ export PATH="$HOME/.pm-global/bin:$PATH"
 ```
 
 
 Re-open the putty lightning session.
 
 
+```console
+lightning@debnode:~$ git clone https://github.com/Ride-The-Lightning/c-lightning-REST.git
+lightning@debnode:~$ curl https://keybase.io/suheb/pgp_keys.asc | gpg --import
+lightning@debnode:~$ cd c-lightning-REST/
 
-<p id="gdcalert30" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image30.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert31">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image30.png "image_tooltip")
-.lightning.
-
-
-```
-git clone https://github.com/Ride-The-Lightning/c-lightning-REST.git
-curl https://keybase.io/suheb/pgp_keys.asc | gpg --import
-cd c-lightning-REST/
-
-git tag | sort -V
+lightning@debnode:~$ git tag | sort -V
 
 # substitute with latest version
-git checkout v0.10.7
-git verify-tag v0.10.7
+lightning@debnode:~$ git checkout v0.10.7
+lightning@debnode:~$ git verify-tag v0.10.7
 
-npm install
+lightning@debnode:~$ npm install
 ```
 
 
+```console
+rtl@debnode:~$ git clone https://github.com/Ride-The-Lightning/RTL.git
+rtl@debnode:~$ curl https://keybase.io/suheb/pgp_keys.asc | gpg --import
 
+rtl@debnode:~$ cd RTL
+rtl@debnode:~$ git tag | sort -V
 
-<p id="gdcalert31" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image31.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert32">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+rtl@debnode:~$ # substitute with latest version
+rtl@debnode:~$ git checkout v0.15.0
+rtl@debnode:~$ git verify-tag v0.15.0
 
-
-![alt_text](images/image31.png "image_tooltip")
-.lightning.
-
-
-```
-git clone https://github.com/Ride-The-Lightning/RTL.git
-curl https://keybase.io/suheb/pgp_keys.asc | gpg --import
-
-cd RTL
-git tag | sort -V
-
-# substitute with latest version
-git checkout v0.15.0
-git verify-tag v0.15.0
-
-npm install --only-prod --legacy-peer-deps
+rtl@debnode:~$ npm install --only-prod --legacy-peer-deps
 ```
 
-
-
-
-
-
-<p id="gdcalert32" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image32.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert33">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image32.png "image_tooltip")
-.user. 
-
-
-```
-ls -l /usr/local/bin
+```console
+user@debnode:~$ ls -l /usr/local/bin
 # expected output:
--rwxr-xr-x 1 root root  2306248 Mar 23 16:12 bitcoin-cli
--rwxr-xr-x 1 root root 15685808 Mar 23 16:12 bitcoind
--rwxr-xr-x 1 root root 41906912 Mar 23 16:12 bitcoin-qt
--rwxr-xr-x 1 root root  4190456 Mar 23 16:12 bitcoin-tx
--rwxr-xr-x 1 root root  2064096 Mar 23 16:12 bitcoin-util
--rwxr-xr-x 1 root root  9663096 Mar 23 16:12 bitcoin-wallet
-lrwxrwxrwx 1 root root       44 Mar 23 19:08 electrs -> /home/electrs/electrs/target/release/electrs
-lrwxrwxrwx 1 root root       29 Mar 24 08:57 hsmtools -> /home/lightning/tools/hsmtool
-lrwxrwxrwx 1 root root       33 Mar 24 08:56 lightning-cli -> /home/lightning/cli/lightning-cli
-lrwxrwxrwx 1 root root       37 Mar 24 08:55 lightningd -> /home/lightning/lightningd/lightningd
--rwxr-xr-x 1 root root 26316408 Mar 23 16:12 test_bitcoin
+  -rwxr-xr-x 1 root root  2306248 Mar 23 16:12 bitcoin-cli
+  -rwxr-xr-x 1 root root 15685808 Mar 23 16:12 bitcoind
+  -rwxr-xr-x 1 root root 41906912 Mar 23 16:12 bitcoin-qt
+  -rwxr-xr-x 1 root root  4190456 Mar 23 16:12 bitcoin-tx
+  -rwxr-xr-x 1 root root  2064096 Mar 23 16:12 bitcoin-util
+  -rwxr-xr-x 1 root root  9663096 Mar 23 16:12 bitcoin-wallet
+  lrwxrwxrwx 1 root root       44 Mar 23 19:08 electrs -> /home/electrs/electrs/target/release/electrs
+  lrwxrwxrwx 1 root root       29 Mar 24 08:57 hsmtools -> /home/lightning/tools/hsmtool
+  lrwxrwxrwx 1 root root       33 Mar 24 08:56 lightning-cli -> /home/lightning/cli/lightning-cli
+  lrwxrwxrwx 1 root root       37 Mar 24 08:55 lightningd -> /home/lightning/lightningd/lightningd
+  -rwxr-xr-x 1 root root 26316408 Mar 23 16:12 test_bitcoin
 ```
 
 
@@ -693,17 +592,8 @@ lrwxrwxrwx 1 root root       37 Mar 24 08:55 lightningd -> /home/lightning/light
 
 #### Allow the bitcoin user to access tor
 
-
-
-<p id="gdcalert33" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image33.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert34">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image33.png "image_tooltip")
-.su -.
-
-
-```
-nano /etc/tor/torrc
+```console
+root@debnode:~$ nano /etc/tor/torrc
 
 # add the following lines to the end of torrc:
 ControlPort 9051
@@ -712,18 +602,19 @@ CookieAuthFileGroupReadable 1
 
 # save and exit torrc
 
-adduser bitcoin debian-tor
-systemctl restart tor@default
+root@debnode:~$ adduser bitcoin debian-tor
+root@debnode:~$ systemctl restart tor@default
 
 # using a separate drive for the blockchain
-fdisk -l
+root@debnode:~$ fdisk -l
 # in this case our blockchain drive is listed as /dev/sda1
 # for consistency with documentation, place the blockchain in
 # /home/bitcoin/.bitcoin
-mkdir /home/bitcoin/.bitcoin
-mount /dev/sda1 /home/bitcoin/.bitcoin
+root@debnode:~$ mkdir /home/bitcoin/.bitcoin
+root@debnode:~$ mount /dev/sda1 /home/bitcoin/.bitcoin
 
-chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
+# set ownership to the bitcoin group
+root@debnode:~$ chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
 ```
 
 
@@ -734,53 +625,36 @@ chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
 
 
 
-<p id="gdcalert34" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image34.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert35">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image34.png "image_tooltip")
-.bitcoin. 
-
-
-```
+```console
 # restrict access to the bitcoin group
-chmod 750 .bitcoin/
-cd .bitcoin
+bitcoin@debnode:~$ chmod 750 .bitcoin/
+bitcoin@debnode:~$ cd .bitcoin
 
-wget https://raw.githubusercontent.com/bitcoin/bitcoin/master/share/rpcauth/rpcauth.py
+bitcoin@debnode:~$ wget https://raw.githubusercontent.com/bitcoin/bitcoin/master/share/rpcauth/rpcauth.py
 
-python3 rpcauth.py bitcoin
+bitcoin@debnode:~$ python3 rpcauth.py bitcoin
 # copy all the output to the clipboard, including the line 'String to be appended to bitcoin.conf'
 
-nano rpcauth.passwd
+bitcoin@debnode:~$ nano rpcauth.passwd
 # paste the contents of the clipboard
 # save and close rpcauth.passwd
 
-rm rpcauth.py
+bitcoin@debnode:~$ rm rpcauth.py
 
-chmod 400 rpcauth.passwd
+bitcoin@debnode:~$ chmod 400 rpcauth.passwd
 
-ls -la
+bitcoin@debnode:~$ ls -la
 # rpcauth.passwd should now look like:
--r-------- 1 bitcoin bitcoin      153 Mar 24 13:30 rpcauth.passwd
+  -r-------- 1 bitcoin bitcoin      153 Mar 24 13:30 rpcauth.passwd
 ```
-
-
 
 
 
 #### Setup Bitcoin Config
 
 
-
-<p id="gdcalert35" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image35.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert36">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image35.png "image_tooltip")
-.bitcoin. 
-
-
 ```
-nano bitcoin.conf
+bitcoin@debnode:~$ nano bitcoin.conf
 # paste the following:
 server=1
 daemon=1
@@ -821,34 +695,22 @@ addnode=liu75cvktv4icbctg72w7nxbk4eibt7wamizfdii4omz7gcke5vq.b32.i2p
 
 # save and exit bitcoin.conf
 
-chmod 640 bitcoin.conf
+bitcoin@debnode:~$ chmod 640 bitcoin.conf
 ```
-
-
-
 
 
 #### Check TOR, I2PD and Bitcoin Status
 
-
-
-<p id="gdcalert36" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image36.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert37">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image36.png "image_tooltip")
-.bitcoin. 
-
-
 ```
 # final check that the services are running as expected
-systemctl status tor
-systemctl status i2pd
-bitcoind
-tail -f debug.log
+bitcoin@debnode:~$ systemctl status tor
+bitcoin@debnode:~$ systemctl status i2pd
+bitcoin@debnode:~$ bitcoind
+bitcoin@debnode:~$ tail -f debug.log
 # look for any errors, observe the blockchain sync progress
 # stop the tail output after everything looks okay
 
-bitcoin-cli -getinfo
+bitcoin@debnode:~$ bitcoin-cli -getinfo
 # output should resemble the following:
     Chain: main
     Blocks: 825530
@@ -864,7 +726,7 @@ bitcoin-cli -getinfo
     Min tx relay fee rate (BTC/kvB): 0.00001000
     Warnings: (none)
 
-bitcoin-cli -netinfo
+bitcoin@debnode:~$ bitcoin-cli -netinfo
 # output should resemble the following:
     Bitcoin Core client v26.0.0 - server 70016/Satoshi:26.0.0/
             onion     i2p   total   block  manual
@@ -876,11 +738,11 @@ bitcoin-cli -netinfo
     <your local address>.onion     	port   8333    score      4
     <your local address>.b32.i2p	port      0    score      4
 
-watch -t bitcoin-cli -getinfo
+bitcoin@debnode:~$ watch -t bitcoin-cli -getinfo
 # wait for completion before proceeding
 
-# set execute permissions so other users can traverse into /home/bitcoin/.bitcoin
-chmod g+rx /home/bitcoin
+# set execute permissions so other bitcoin group members can traverse into /home/bitcoin/.bitcoin
+bitcoin@debnode:~$ chmod g+rx /home/bitcoin
 ```
 
 
@@ -889,42 +751,35 @@ chmod g+rx /home/bitcoin
 
 
 
-<p id="gdcalert37" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image37.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert38">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image37.png "image_tooltip")
-.su -. 
-
-
-```
-bitcoin-cli stop
-sudo nano /etc/systemd/system/bitcoind.service
+```console
+root@debnode:~$ bitcoin-cli stop
+root@debnode:~$ sudo nano /etc/systemd/system/bitcoind.service
 
 # paste contents from here:
 # bitcoind.service
 
 # save and exit bitcoind.service
 
-systemctl start bitcoind.service
-systemctl status bitcoind.service
+root@debnode:~$ systemctl start bitcoind.service
+root@debnode:~$ systemctl status bitcoind.service
 # expected output should resemble the following:
-● bitcoind.service - Bitcoin daemon
+  ● bitcoind.service - Bitcoin daemon
      Loaded: loaded (/etc/systemd/system/bitcoind.service; disabled; preset: enabled)
      Active: active (running) since Mon 2024-03-25 19:51:57 AEST; 13s ago
     Process: 51622 ExecStart=/usr/local/bin/bitcoind -daemon -pid=/run/bitcoind/bitcoind.pid -conf=/home/bitcoin/.bitcoin/bitcoin.conf -datadir=/home/bitcoin/.bitcoin (code=>
-   Main PID: 51623 (bitcoind)
+    Main PID: 51623 (bitcoind)
       Tasks: 18 (limit: 9310)
-     Memory: 1002.5M
+    Memory: 1002.5M
         CPU: 17.118s
-     CGroup: /system.slice/bitcoind.service
+    CGroup: /system.slice/bitcoind.service
              └─51623 /usr/local/bin/bitcoind -daemon -pid=/run/bitcoind/bitcoind.pid -conf=/home/bitcoin/.bitcoin/bitcoin.conf -datadir=/home/bitcoin/.bitcoin
 
-journalctl -fu bitcoind
+root@debnode:~$ journalctl -fu bitcoind
 
 # you can also verify the service is running as user bitcoin:
-systemctl show -pUser,UID bitcoind.service
+root@debnode:~$ systemctl show -pUser,UID bitcoind.service
 # add <user> to group bitcoin
-adduser <user> bitcoin
+root@debnode:~$ adduser <user> bitcoin
 ```
 
 
@@ -935,77 +790,51 @@ adduser <user> bitcoin
 
 
 
-<p id="gdcalert38" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image38.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert39">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image38.png "image_tooltip")
-.user. 
-
-
-```
-tail /etc/group
+```console
+user@debnode:~$ tail /etc/group
 # expected output should contain:
 	bitcoin:x:1001:<user>
 ```
 
 
-
-
-<p id="gdcalert39" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image39.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert40">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image39.png "image_tooltip")
-.su -. 
-
-
-```
+```console
 # allow <user> to read bitcoin.conf
-chmod 660 /home/bitcoin/.bitcoin/bitcoin.conf
+root@debnode:~$ chmod 660 /home/bitcoin/.bitcoin/bitcoin.conf
 ```
 
 
 
-
-<p id="gdcalert40" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image40.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert41">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image40.png "image_tooltip")
-.user. 
-
-
-```
-cd ~
-bitcoin-cli -getinfo
+```console
+user@debnode:~$ cd ~
+user@debnode:~$ bitcoin-cli -getinfo
 # expected output should resemble the following:
-error: Could not locate RPC credentials. No authentication cookie could be found, and
-RPC password is not set.  See -rpcpassword and -stdinrpcpass.  Configuration file:
-(/home/<user>/.bitcoin/bitcoin.conf)
+  error: Could not locate RPC credentials. No authentication cookie could be found, and
+  RPC password is not set.  See -rpcpassword and -stdinrpcpass.  Configuration file:
+  (/home/<user>/.bitcoin/bitcoin.conf)
 
 # remove the .bitcoin folder that was created when we ran bitcoind earlier.
-rm -rf .bitcoin
+user@debnode:~$ rm -rf .bitcoin
 
 # create a symbolic link to the .bitcoin folder
-ln -s /home/bitcoin/.bitcoin ./.bitcoin
+user@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
 
 # show that we can now read .bitcoin/.cookie
-bitcoin-cli -getinfo
+user@debnode:~$ bitcoin-cli -getinfo
 # expected output should resemble the following:
-Chain: main
-Blocks: 836502
-Headers: 836502
-Verification progress: 100.0000%
-Difficulty: 83947913181361.55
+  Chain: main
+  Blocks: 836502
+  Headers: 836502
+  Verification progress: 100.0000%
+  Difficulty: 83947913181361.55
 
-Network: in 1, out 13, total 14
-Version: 260000
-Time offset (s): -1
-Proxies: 127.0.0.1:9050 (ipv4, ipv6, onion, cjdns), 127.0.0.1:7656 (i2p)
-Min tx relay fee rate (BTC/kvB): 0.00001000
+  Network: in 1, out 13, total 14
+  Version: 260000
+  Time offset (s): -1
+  Proxies: 127.0.0.1:9050 (ipv4, ipv6, onion, cjdns), 127.0.0.1:7656 (i2p)
+  Min tx relay fee rate (BTC/kvB): 0.00001000
 
-Warnings: (none)
+  Warnings: (none)
 ```
-
-
 
 
 
@@ -1015,30 +844,12 @@ Warnings: (none)
 ##### Add the electrs User to Group bitcoin
 
 
-
-<p id="gdcalert41" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image41.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert42">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image41.png "image_tooltip")
-.su -. 
-
-
-```
-adduser electrs bitcoin
+```console
+root@debnode:~$ adduser electrs bitcoin
 ```
 
-
-
-
-<p id="gdcalert42" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image42.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert43">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image42.png "image_tooltip")
-.user. 
-
-
-```
-id electrs
+```console
+user@debnode:~$ id electrs
 #output should resemble the following:
     uid=1002(electrs) gid=1002(electrs)
     groups=1002(electrs),100(users),1001(bitcoin)
@@ -1049,17 +860,9 @@ id electrs
 ##### Setup electrs Configuration
 
 
-
-<p id="gdcalert43" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image43.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert44">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image43.png "image_tooltip")
-.electrs. 
-
-
-```
-mkdir .electrs
-nano .electrs/electrs.conf
+```console
+electrs@debnode:~$ mkdir .electrs
+electrs@debnode:~$ nano .electrs/electrs.conf
 
 # add the configuration
 network = "bitcoin"
@@ -1077,7 +880,7 @@ timestamp = true
 # save and exit electrs.conf
 
 # assuming we will use the mounted bitcoin data drive which will hold the electrum database in electrumdb
-ln -s /home/bitcoin/.bitcoin/electrsdb ./.electrs/db
+electrs@debnode:~$ ln -s /home/bitcoin/.bitcoin/electrsdb ./.electrs/db
 ```
 
 
@@ -1087,34 +890,17 @@ ln -s /home/bitcoin/.bitcoin/electrsdb ./.electrs/db
 ##### Allow the Electrum User to Write to the Symbolically Linked db Directory
 
 
-
-<p id="gdcalert44" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image44.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert45">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image44.png "image_tooltip")
-.su -. 
-
-
-```
-chown -R :bitcoin /home/bitcoin/.bitcoin/electrsdb
-chmod -R 770 /home/bitcoin/.bitcoin/electrsdb
+```console
+root@debnode:~$ chown -R :bitcoin /home/bitcoin/.bitcoin/electrsdb
+root@debnode:~$ chmod -R 770 /home/bitcoin/.bitcoin/electrsdb
 ```
 
 
 
 ##### Run electrs
 
-
-
-<p id="gdcalert45" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image45.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert46">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image45.png "image_tooltip")
-.electrs. 
-
-
-```
-electrs --conf .electrs/electrs.conf
+```console
+electrs@debnode:~$ electrs --conf .electrs/electrs.conf
 # wait for indexing to catch up
 ```
 
@@ -1122,19 +908,10 @@ electrs --conf .electrs/electrs.conf
 
 ##### Electrum Server Reverse Proxy Configuration for Nginx
 
-
-
-<p id="gdcalert46" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image46.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert47">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image46.png "image_tooltip")
-.su -. 
-
-
-```
-cd /etc/nginx
-mkdir streams-enabled
-nano streams-enabled/electrs.conf
+```console
+root@debnode:~$ cd /etc/nginx
+root@debnode:~$ mkdir streams-enabled
+root@debnode:~$ nano streams-enabled/electrs.conf
 
 # add this to electrs.conf
 upstream electrs {
@@ -1147,16 +924,16 @@ server {
 }
 # save and exit electrs.conf
 
-nginx -t
+root@debnode:~$ nginx -t
 # output should resemble the following:
     nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
     nginx: configuration file /etc/nginx/nginx.conf test is successful
 
-systemctl restart nginx.service
+root@debnode:~$ systemctl restart nginx.service
 
-cd
+root@debnode:~$ cd
 
-nano /etc/systemd/system/electrs.service
+root@debnode:~$ nano /etc/systemd/system/electrs.service
 
 # copy the content from here
 # save and exit electrs.service
@@ -1166,18 +943,9 @@ nano /etc/systemd/system/electrs.service
 
 ##### Enable and Start Electrum Server Service
 
-
-
-<p id="gdcalert47" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image47.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert48">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image47.png "image_tooltip")
-.su -. 
-
-
-```
-systemctl enable electrs.service
-systemctl start electrs.service
+```console
+root@debnode:~$ systemctl enable electrs.service
+root@debnode:~$ systemctl start electrs.service
 # output should resemble the following:
     ● electrs.service - Electrs daemon
      Loaded: loaded (/etc/systemd/system/electrs.service; enabled; preset: 
@@ -1201,29 +969,23 @@ systemctl start electrs.service
     height=8365>
 ```
 
-
-
-
-<p id="gdcalert48" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image48.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert49">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image48.png "image_tooltip")
-.electrs. 
-
-
-```
+```console
 # check the Electrum Server Listening Port
-lsof -i -P -n | grep LISTEN
+electrs@debnode:~$ lsof -i -P -n | grep LISTEN
 # output should resemble the following
-electrs 55477 electrs    3u  IPv4 273261      0t0  TCP 127.0.0.1:4224 (LISTEN)
-electrs 55477 electrs    4u  IPv4 273262      0t0  TCP 127.0.0.1:50001 (LISTEN)
-ufw allow from 172.16.0.0/24 to any port 50002 comment 'Allow electrs from LAN'
-ufw status
-Status: active
-To                         Action      From
---                         ------      ----
-22/tcp                     ALLOW       172.16.0.0/24              # Allow SSH for LAN
-50002                      ALLOW       172.16.0.0/24              # Allow electrs from LAN
+  electrs 55477 electrs    3u  IPv4 273261      0t0  TCP 127.0.0.1:4224 (LISTEN)
+  electrs 55477 electrs    4u  IPv4 273262      0t0  TCP 127.0.0.1:50001 (LISTEN)
+```
+
+```console
+root@debnode:~$ ufw allow from 172.16.0.0/24 to any port 50002 comment 'Allow electrs from LAN'
+root@debnode:~$ ufw status
+# output should resemble the following
+  Status: active
+  To                         Action      From
+  --                         ------      ----
+  22/tcp                     ALLOW       172.16.0.0/24              # Allow SSH for LAN
+  50002                      ALLOW       172.16.0.0/24              # Allow electrs from LAN
 ```
 
 
