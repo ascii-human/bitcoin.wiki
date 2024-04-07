@@ -76,7 +76,7 @@ On the host computer that will be used to remotely operate the node, open two in
 
 
 ```console
-<user>@debnode:~$ su -
+user@debnode:~$ su -
 root@debnode:~$ <commands>
 ```
 
@@ -1204,5 +1204,5 @@ root@debnode:~$ ln -s /home/lightning/.lightning /home/<user>/.lightning
 ```
 
 ```console
-root@debnode:~$ lightning-cli --help
+user@debnode:~$ lightning-cli --help
 ```
