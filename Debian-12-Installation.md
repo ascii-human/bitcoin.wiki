@@ -653,7 +653,7 @@ bitcoin@debnode:~$ ls -la
 #### Setup Bitcoin Config
 
 
-```
+```console
 bitcoin@debnode:~$ nano bitcoin.conf
 # paste the following:
 server=1
@@ -701,7 +701,7 @@ bitcoin@debnode:~$ chmod 640 bitcoin.conf
 
 #### Check TOR, I2PD and Bitcoin Status
 
-```
+```console
 # final check that the services are running as expected
 bitcoin@debnode:~$ systemctl status tor
 bitcoin@debnode:~$ systemctl status i2pd
