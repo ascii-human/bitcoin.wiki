@@ -1010,33 +1010,18 @@ You should now be able to see the details of your wallet
 #### Lightning
 
 
-
-<p id="gdcalert49" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image49.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert50">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image49.png "image_tooltip")
-.su -. 
-
-
-```
-adduser lightning bitcoin
-adduser lightning debian-tor
-ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
+```console
+root@debnode:~$ adduser lightning bitcoin
+root@debnode:~$ adduser lightning debian-tor
+root@debnode:~$ ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
 ```
 
 
 
 
-<p id="gdcalert50" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image50.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert51">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image50.png "image_tooltip")
-.lightning. 
-
-
-```
-mkdir .lightning
-nano .lightning/config
+```console
+lightning@debnode:~$ mkdir .lightning
+lightning@debnode:~$ nano .lightning/config
 # paste the config:
 alias=my_alias
 rgb=000000
@@ -1071,43 +1056,31 @@ rest-port=3001
 rest-docport=4001
 rest-protocol=https
 # save and close config
-```
 
-
-
-
-<p id="gdcalert51" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image51.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert52">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image51.png "image_tooltip")
-.lightning. 
-
-
-```
-mkdir cln-backup
-mkdir -p .lightning/plugins-enabled
-mkdir -p .lightning/plugins-available
+lightning@debnode:~$ mkdir cln-backup
+lightning@debnode:~$ mkdir -p .lightning/plugins-enabled
+lightning@debnode:~$ mkdir -p .lightning/plugins-available
 
 # run the REST server as a plugin
-mv c-lightning-REST/ .lightning/plugins-available/
+lightning@debnode:~$ mv c-lightning-REST/ .lightning/plugins-available/
 
-ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/clrest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
+lightning@debnode:~$ ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/clrest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
 
-lightningd
+lightning@debnode:~$ lightningd
 # output should be a stream of ...+++ ending with 'writing RSA key'
 
-tail -f .lightning/lightning.log
+lightning@debnode:~$ tail -f .lightning/lightning.log
 
-lightning-cli getinfo
+lightning@debnode:~$ lightning-cli getinfo
 
 # encrypt the wallet
-lightning-cli stop
-cd .lightning/bitcoin
+lightning@debnode:~$ lightning-cli stop
+lightning@debnode:~$ cd .lightning/bitcoin
 
-hsmtools encrypt hsm_secret
+lightning@debnode:~$ hsmtools encrypt hsm_secret
 
-cd ..
-nano config
+lightning@debnode:~$ cd ..
+lightning@debnode:~$ nano config
 
 # add the following to the end of config:
 # wallet
@@ -1126,51 +1099,67 @@ lightning-cli stop
 
 
 
-
 ##### Run Core Lightning as a Service
 
 
-
-<p id="gdcalert52" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image52.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert53">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image52.png "image_tooltip")
-.lightning. 
-
-
-```
-cd ~
-nano .cln-passwd
+```console
+lightning@debnode:~$ cd ~
+lightning@debnode:~$ nano .cln-passwd
 # enter the hsm_secret passphrase
 # save and exit .cln-passwd
 
-chmod 400 .cln-passwd
+lightning@debnode:~$ chmod 400 .cln-passwd
 ```
 
 
 
+```console
+root@debnode:~$ nano /etc/systemd/system/lightningd.service
 
+# copy and paste the sample configuration:
+[Unit]
+Description=CLN daemon
+Requires=bitcoind.service
+After=bitcoind.service
+Wants=network-online.target
+After=network-online.target
 
+[Service]
+ExecStart=/bin/sh -c ' (cat /home/lightning/.cln-passwd;echo;cat /home/lightning/.cln-passwd) | \
+                       /usr/local/bin/lightningd \
+                       --conf=/home/lightning/.lightning/config \
+                       --daemon \
+                       --pid-file=/run/lightningd/lightningd.pid'
 
-<p id="gdcalert53" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image53.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert54">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+ExecStop=/bin/sh -c '/usr/local/bin/lightning-cli stop'
 
+RuntimeDirectory=lightningd
 
-![alt_text](images/image53.png "image_tooltip")
-.su -. 
+User=lightning
 
+# process management
+Type=simple
+PIDFile=/run/lightningd/lightningd.pid
+Restart=on-failure
+TimeoutSec=240
+RestartSec=30
 
-```
-nano /etc/systemd/system/lightningd.service
+# hardening measures
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+PrivateDevices=true
 
-# paste the contents of lightningd.service from here
+[Install]
+WantedBy=multi-user.target
 
 # save and exit lightningd.service
 
 # this first phase of setting up the service demonstrates a failure due to no encryption password provided
 
-systemctl enable lightningd.service
-systemctl start lightningd.service
-systemctl status lightningd.service
+root@debnode:~$ systemctl enable lightningd.service
+root@debnode:~$ systemctl start lightningd.service
+root@debnode:~$ systemctl status lightningd.service
 # output should resemble the following:
 ● lightningd.service - CLN daemon
      Loaded: loaded (/etc/systemd/system/lightningd.service; enabled; preset: enabled)
@@ -1197,23 +1186,11 @@ systemctl status lightningd.service
              ├─63317 /home/lightning/lightning/plugins/sql
 
 
-journalctl -fu lightningd
+root@debnode:~$ journalctl -fu lightningd
 ```
 
-
-
-
-
-
-<p id="gdcalert54" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image54.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert55">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image54.png "image_tooltip")
-.lightning. 
-
-
-```
-lightning-cli getinfo
+```console
+lightning@debnode:~$ lightning-cli getinfo
 ```
 
 
@@ -1221,26 +1198,11 @@ lightning-cli getinfo
 ##### Allow &lt;user> to Access Lightning
 
 
-
-<p id="gdcalert55" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image55.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert56">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image55.png "image_tooltip")
-.su -. 
-
-
-```
-adduser <user> lightning
-ln -s /home/lightning/.lightning /home/<user>/.lightning
+```console
+root@debnode:~$ adduser <user> lightning
+root@debnode:~$ ln -s /home/lightning/.lightning /home/<user>/.lightning
 ```
 
-
-
-
-<p id="gdcalert56" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image56.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert57">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image56.png "image_tooltip")
-.user. 
-
-lightning-cli --help
+```console
+root@debnode:~$ lightning-cli --help
+```
