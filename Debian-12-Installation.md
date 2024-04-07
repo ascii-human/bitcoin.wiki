@@ -7,7 +7,7 @@ This tutorial focuses on an intel PC install using a separate drive for the bitc
 
 ### Source
 
-This tutorial has been heavily referenced for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure to Debian 12 which could be confounding for newer users without some clarity.
+A video tutorial has been heavily referenced for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure from Ubuntu in the video tutorial to Debian 12 which brings about a number of changes and considerations.
 
 [Bitcoin & Lightning Server](https://www.youtube.com/watch?v=_Hrnls92TxQ)
 
