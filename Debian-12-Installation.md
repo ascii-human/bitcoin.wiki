@@ -670,6 +670,10 @@ daemon=1
 txindex=1
 blockfilterindex=1
 
+# filter spam
+permitbaremultisig=0
+datacarrier=0
+
 dns=0
 dnsseed=0
 
