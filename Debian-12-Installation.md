@@ -672,7 +672,7 @@ blockfilterindex=1
 
 # filter spam
 permitbaremultisig=0
-datacarrier=0
+datacarriersize=0
 
 dns=0
 dnsseed=0
