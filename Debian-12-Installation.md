@@ -613,6 +613,14 @@ root@debnode:~$ fdisk -l
 root@debnode:~$ mkdir /home/bitcoin/.bitcoin
 root@debnode:~$ mount /dev/sda1 /home/bitcoin/.bitcoin
 
+# persist the mount for future reboots
+root@debnode:~$ nano /etc/fstab
+# add these lines to the end, substitute sda1 with the drive you mounted
+#device        mountpoint             fstype    options  dump   fsck
+/dev/sda1    /home/bitcoin/.bitcoin    ext4    defaults    0    1
+
+# save and exit fstab
+
 # set ownership to the bitcoin group
 root@debnode:~$ chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
 ```
