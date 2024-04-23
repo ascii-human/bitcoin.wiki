@@ -5,6 +5,7 @@
 
 This tutorial focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the tutorial and for clarity, we will name this headless node <code>debnode</code>.
 
+
 ### Source
 
 A video tutorial has been heavily referenced for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure from Ubuntu in the video tutorial to Debian 12 which brings about a number of changes and considerations.
@@ -399,7 +400,19 @@ Set the auto login username:
 Now when you open the connection it will be logged in as user electrs.  Repeat this for the other users **including the &lt;user> and root accounts**.  Later, we will login as those users via public/private keys in order to setup their respective services.
 
 
+#### Set Root Colors
 
+By default root colors won't display in the shell for root, so change the root shell default config:
+
+```console
+root@debnode:~$ nano .bashrc
+```
+
+Uncomment the options under the instruction that looks like:
+
+```console
+# You may uncomment the following lines if you want `ls' to be colorized:
+```
 
 ### Install Core
 
@@ -1034,8 +1047,12 @@ root@debnode:~$ ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
 ```console
 lightning@debnode:~$ mkdir .lightning
 lightning@debnode:~$ nano .lightning/config
-# paste the config:
-alias=my_alias
+```
+
+Paste the config, replacing my_alias with up to 32 bytes of UTF-8 characters avoiding personal identifiers:
+
+```console
+alias=<my_alias>
 rgb=000000
 
 daemon
@@ -1250,7 +1267,84 @@ Test access:
 
 
 ```console
-root@debnode:~$ lightning-cli getinfo
+user@debnode:~$ lightning-cli getinfo
 
 # json should output showing details of the lightning node
 ```
+
+
+Restrict access to the config and the logs:
+
+
+```console
+lightning@debnode:~$ cd ~/.lightning
+lightning@debnode:~/.lightning$ chmod 660 config
+lightning@debnode:~/.lightning$ chmod 660 lightning.log
+```
+
+
+##### Run Ride The Lightning (RTL) as a Service
+
+
+```console
+rtl@debnode:~$ cd RTL
+rtl@bitcorn:~/RTL$ nano RTL-Config.json
+```
+
+Enter the RTL config, nominating your own password for multiPass and save & exit the file:
+
+```console
+{
+  "multiPass": "<password>",
+  "port": "3000",
+  "defaultNodeIndex": 1,
+  "SSO": {
+    "rtlSSO": 0,
+    "rtlCookiePath": "",
+    "logoutRedirectLink": ""
+  },
+  "nodes": [
+    {
+      "index": 1,
+      "lnNode": "Core_Lightning",
+      "lnImplementation": "CLN",
+      "Authentication": {
+        "macaroonPath": "/home/rtl",
+        "configPath": "/home/lightning/.lightning/config"
+      },
+      "Settings": {
+        "userPersona": "OPERATOR",
+        "themeMode": "NIGHT",
+        "themeColor": "PURPLE",
+        "channelBackupPath": "/home/rtl/backup-rtl",
+        "logLevel": "ERROR",
+        "lnServerUrl": "https://localhost:3001",
+        "fiatConversion": false
+      }
+    }
+  ]
+}
+```
+
+Setup the backup directory:
+
+```console
+rtl@bitcorn:~/RTL$ cd
+rtl@bitcorn:~$ mkdir backup-rtl
+```
+
+Copy the REST server macaroon to avoid permissions to that location:
+
+```console
+root@debnode:~$ cp /home/lightning/.lightning/plugins-available/c-lightning-REST/certs/access.macaroon /home/rtl
+root@bitcorn:~# cd /home/rtl
+root@bitcorn:/home/rtl$ chown rtl:rtl access.macaroon
+```
+
+Restrict macaroon file access to the owner:
+
+```console
+root@bitcorn:/home/rtl$ chmod 400 /home/lightning/.lightning/plugins-available/c-lightning-REST/certs/access.macaroon
+root@bitcorn:/home/rtl$ chmod 400 /home/rtl/access.macaroon
+```
+
