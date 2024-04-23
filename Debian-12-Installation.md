@@ -400,7 +400,7 @@ Set the auto login username:
 Now when you open the connection it will be logged in as user electrs.  Repeat this for the other users **including the &lt;user> and root accounts**.  Later, we will login as those users via public/private keys in order to setup their respective services.
 
 
-#### Set Root Colors
+##### Set Root Colors
 
 By default root colors won't display in the shell for root, so change the root shell default config:
 
