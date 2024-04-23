@@ -1218,3 +1218,39 @@ root@debnode:~$ ln -s /home/lightning/.lightning /home/<user>/.lightning
 ```console
 user@debnode:~$ lightning-cli --help
 ```
+
+##### Give the lightning user access to lightning-rpc
+
+
+```console
+root@debnode:~$ systemctl stop lightningd.service
+root@debnode:~$ nano /etc/systemd/system/lightningd.service
+```
+
+Modify ExecStart to allow access for group members to /home/lightning/lightning/lightning-rpc:
+
+```console
+ExecStart=/bin/sh -c ' (cat /home/lightning/.cln-passwd;echo;cat /home/lightning/.cln-passwd) | \
+                       /usr/local/bin/lightningd \
+                       --conf=/home/lightning/.lightning/config \
+                       --daemon \
+                       --pid-file=/run/lightningd/lightningd.pid' \
+                       --rpc-file-mode=0660'
+
+# save and exit lightningd.service
+
+root@debnode:~$ systemctl daemon-reload
+root@debnode:~$ systemctl start lightningd.service
+
+# give group users access to /home/lightning/.lightning/bitcoin
+root@debnode:~$ chmod g+rx /home/lightning/.lightning/bitcoin
+```
+
+Test access:
+
+
+```console
+root@debnode:~$ lightning-cli getinfo
+
+# json should output showing details of the lightning node
+```
