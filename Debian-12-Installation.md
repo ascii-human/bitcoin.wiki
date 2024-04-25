@@ -57,16 +57,28 @@ Use Balena Etcher to write the image to a USB stick.
 
 ### General Notes on Debian 12
 
-
+System power commands:
 ```console
-# system power commands
-
 # power off
 root@debnode:~$ systemctl poweroff
 
 # reboot
 root@debnode:~$ systemctl reboot
 ```
+
+
+Services commands:
+```console
+# reload the services configuration
+root@debnode:~$ systemctl daemon-reload
+
+# stop/start/display status of services
+root@debnode:~$ systemctl <stop/start/status> lightningd.service
+root@debnode:~$ systemctl <stop/start/status> bitcoind.service
+root@debnode:~$ systemctl <stop/start/status> electrs.service
+root@debnode:~$ systemctl <stop/start/status> bitcoind.service
+```
+
 
 ### General Dependencies
 
