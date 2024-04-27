@@ -1096,6 +1096,15 @@ plugin-dir=/home/lightning/.lightning/plugins-enabled
 rest-port=3001
 rest-docport=4001
 rest-protocol=https
+
+# CLNRest Plugin
+clnrest-port=3010
+clnrest-protocol=https
+clnrest-host=127.0.0.1
+
+# wallet
+encrypted-hsm
+
 # save and close config
 
 lightning@debnode:~$ mkdir cln-backup
@@ -1360,3 +1369,15 @@ root@bitcorn:/home/rtl$ chmod 400 /home/lightning/.lightning/plugins-available/c
 root@bitcorn:/home/rtl$ chmod 400 /home/rtl/access.macaroon
 ```
 
+Install the CLNRest plugin to core lightning:
+
+```console
+# installing the plugin with --break-system-packages is less than ideal but is a placeholder for now
+lightning@debnode:~$ pip install -r ./lightning/plugins/clnrest/requirements.txt --break-system-packages
+```
+
+```console
+root@debnode:~$ systemctl stop lightningd
+root@debnode:~$ systemctl daemon-reload
+root@debnode:~$ systemctl start lightningd
+```
