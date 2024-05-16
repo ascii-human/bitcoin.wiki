@@ -1034,7 +1034,7 @@ Configure Electrum on Windows:
 
 
 1. Connect your wallet
-2. From the Tools menu select Network.  Enter &lt;your node ip>:50003
+2. From the Tools menu select Network.  Enter &lt;your node ip>:50002
 3. Un-tick Select server automatically
 4. Close the network settings
 
