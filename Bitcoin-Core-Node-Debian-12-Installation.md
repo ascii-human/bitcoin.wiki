@@ -30,7 +30,7 @@ Thank you to the creator(s) of that video '402 Payment Required'.
 
 Before you start, nominate usernames and their associated passwords.
 
-&lt;user><br>
+&lt;user><br> (nominated system user name)
 &lt;password>
 
 _root_ (always use <code>su -</code> to go into root):</em><br>
