@@ -1,1 +1,5 @@
-Welcome to the bitcoin wiki!
+ O   Greetings fellow orange pilled,
+/T\  it is time for self sovereignty
+/ \  Vires In Numeris
+
+Welcome to the ascii-human bitcoin wiki.  Here you will find bitcoin related content beginning with a Debian 12 bitcoin node, see the table of contents.
