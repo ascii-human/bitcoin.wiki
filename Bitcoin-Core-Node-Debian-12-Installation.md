@@ -100,7 +100,7 @@ On the host computer that will be used to remotely operate the node, open two in
 
 
 ```console
-<user>@debnode:~$ su -
+user@debnode:~$ su -
 root@debnode:~$ <commands>
 ```
 
@@ -111,7 +111,7 @@ And the user instance:
 
 
 ```console
-<user>@debnode:~$ user commands
+user@debnode:~$ user commands
 ```
 
 
@@ -453,9 +453,9 @@ Download the matching binary, e.g., for Bitcoin 26.0 installed on an Intel i5 De
 
 
 ```console
-<user>@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/bitcoin-26.0-x86_64-linux-gnu.tar.gz
-<user>@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS
-<user>@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS.asc
+user@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/bitcoin-26.0-x86_64-linux-gnu.tar.gz
+user@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS
+user@debnode:~$ wget https://bitcoincore.org/bin/bitcoin-core-26.0/SHA256SUMS.asc
 
 user@debnode:~$ sha256sum --ignore-missing --check SHA256SUMS
 # expected output:
