@@ -1,3 +1,9 @@
+```
+ O   Greetings fellow orange pilled,
+/T\  it is time for your self sovereignty
+/ \  to have its heart
+```
+
 # Bitcoin Node
 
 ## Introduction
