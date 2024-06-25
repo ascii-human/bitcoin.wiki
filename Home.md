@@ -5,4 +5,4 @@
 ```
 
 
-Welcome to the ascii-human bitcoin wiki.  Here you will find bitcoin related content beginning with a Debian 12 bitcoin node, see the table of contents.
+Welcome to the ascii-human bitcoin wiki.  Here you will find bitcoin related content beginning with detailed instructions on building a fully loaded Debian 12 bitcoin node, see the table of contents.
