@@ -82,10 +82,10 @@ Services commands:
 root@debnode:~$ systemctl daemon-reload
 
 # stop/start/display status of services
-root@debnode:~$ systemctl <stop/start/status> lightningd.service
-root@debnode:~$ systemctl <stop/start/status> bitcoind.service
-root@debnode:~$ systemctl <stop/start/status> electrs.service
-root@debnode:~$ systemctl <stop/start/status> bitcoind.service
+root@debnode:~$ systemctl <stop/start/restart/status> lightningd.service
+root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
+root@debnode:~$ systemctl <stop/start/restart/status> electrs.service
+root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
 ```
 
 
