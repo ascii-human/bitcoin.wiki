@@ -407,7 +407,7 @@ On the client:
 
 ```console
 root@debnode:~$ cd /home/electrs
-root@debnode:~$ kdir .ssh
+root@debnode:~$ mkdir .ssh
 root@debnode:~$ cd .ssh
 root@debnode:~$ nano authorized_keys
 # paste the public key copied from the putty key generator text field
