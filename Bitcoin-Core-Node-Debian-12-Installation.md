@@ -8,20 +8,11 @@
 
 ## Introduction
 
-There are many instructions available on the internet in video and text form for building your very own full node.  Many of those are fine for assisting you with achieving a running full node, this is just another option available to you.  This page will be updated over time to include more resources and optimizations.
+There are many instructions available on the internet in video and text form for building your very own full node.  Many of those are fine for assisting you with achieving a running full node, this is just another option available to you.  This page will be updated over time to include more resources and optimizations.  There are multiple sources for this build, and as any bitcoiner should, verify, don't trust - try to understand the information presented to you.
 
 ## PC - Debian 12
 
 This tutorial focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the tutorial and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
-
-
-### Source
-
-A video tutorial has been heavily referenced for the installation procedure, it is well produced, however is fast-paced and videos are never easy to reference.  I have also translated the procedure from Ubuntu in the video tutorial to Debian 12 which brings about a number of changes and considerations.
-
-[Bitcoin & Lightning Server](https://www.youtube.com/watch?v=_Hrnls92TxQ)
-
-Thank you to the creator(s) of that video '402 Payment Required'.
 
 
 ### Users
