@@ -1389,9 +1389,49 @@ root@debnode:~$ systemctl start lightningd
 
 #### BTC RPC Explorer
 
-Add the user created at the beginning to the bitcoin group
+Add the user created at the beginning to the bitcoin group and symbolically link the .bitcoin directory:
 
 ```console
 root@debnode:~$ adduser btcrpcexplorer bitcoin
+root@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
+```
+
+Temporarily set the version to the latest github release (https://github.com/janoside/btc-rpc-explorer), download the code and install:
+
+```console
+root@debnode:~$ VERSION=3.4.0
+root@debnode:~$ cd btc-rpc-explorer
+root@debnode:~$ npm install
+```
+
+Create the .env configuration file:
+
+```console
+root@debnode:~$ cp .env-sample .env
+root@debnode:~$ nano .env
+```
+
+Create a symbolic link to the .bitcoin directory:
+
+```console
+root@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
+```
+
+Uncomment and modify these lines as required:
+
+```console
+BTCEXP_BITCOIND_HOST=127.0.0.1
+BTCEXP_BITCOIND_PORT=8332
+
+# set the path to .cookie which is contained in the .bitcoin directory we symbolically linked earlier
+BTCEXP_BITCOIND_COOKIE=/home/btcrpcexplorer/.bitcoin/.cookie
+
+BTCEXP_BITCOIND_RPC_TIMEOUT=5000
+```
+
+Save and exit the .env file, now test run btc-rpc-explorer:
+
+```console
+root@debnode:~$ npm run start
 ```
 
