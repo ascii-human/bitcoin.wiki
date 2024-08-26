@@ -66,7 +66,8 @@ Use Balena Etcher to write the image to a USB stick.
 
 ### General Notes on Debian 12
 
-System power commands:
+#### System Power Commands
+
 ```console
 # power off
 root@debnode:~$ systemctl poweroff
@@ -75,8 +76,8 @@ root@debnode:~$ systemctl poweroff
 root@debnode:~$ systemctl reboot
 ```
 
+#### Services Commands
 
-Services commands:
 ```console
 # reload the services configuration
 root@debnode:~$ systemctl daemon-reload
