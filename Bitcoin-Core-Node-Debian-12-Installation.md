@@ -386,17 +386,10 @@ Save the private key after answering ‘Yes’ to whether you want to save it wi
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/save_privkey.png "Save Private Key")
 
 
-In Putty Key Generator, copy the text produced in the Key text field.
+In Putty Key Generator, copy the text produced in the Public Key text field, this will be pasted into a new file on the node.
 
 
-
-```console
-root@debnode:~$ cd /home/electrs
-root@debnode:~$ mkdir .ssh
-```
-
-
-In putty, save a new profile for electrs and select the private key file created earlier:
+Starting with the electrs user, in putty, save a new profile for electrs and select the private key file created earlier:
 
 
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_privkey.png "Save the private key to the putty ssh profile")
@@ -414,7 +407,7 @@ root@debnode:~$ nano authorized_keys
 # save and exit the authorized_keys file
 ```
 
-Set the auto login username:
+Set the auto login username under Connection->Data:
 
 
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_autologin_user.png "Set the auto login username in putty")
