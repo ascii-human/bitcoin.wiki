@@ -362,6 +362,7 @@ root@debnode:~$ adduser -disabled-password -gecos "" bitcoin
 root@debnode:~$ adduser -disabled-password -gecos "" electrs
 root@debnode:~$ adduser -disabled-password -gecos "" lightning
 root@debnode:~$ adduser -disabled-password -gecos "" rtl
+root@debnode:~$ adduser -disabled-password -gecos "" btcrpcexplorer
 ```
 
 
@@ -1391,3 +1392,13 @@ root@debnode:~$ systemctl stop lightningd
 root@debnode:~$ systemctl daemon-reload
 root@debnode:~$ systemctl start lightningd
 ```
+
+
+#### BTC RPC Explorer
+
+Add the user created at the beginning to the bitcoin group
+
+```console
+root@debnode:~$ adduser btcrpcexplorer bitcoin
+```
+
