@@ -1480,7 +1480,7 @@ btcrpcexplorer@debnode:~$ npm run start
 
 Access BTC RPC Explorer from a browser using the assigned NGINX port and accessing via https:
 
-https://<node-ip>:4000
+https://\<node-ip\>:4000
 
 ##### Create the Service
 
