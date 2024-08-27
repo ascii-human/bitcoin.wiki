@@ -701,6 +701,7 @@ server=1
 daemon=1
 
 txindex=1
+coinstatsindex=1
 blockfilterindex=1
 
 # filter spam
