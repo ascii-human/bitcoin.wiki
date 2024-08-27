@@ -78,8 +78,21 @@ root@debnode:~$ systemctl <stop/start/restart/status> lightningd.service
 root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
 root@debnode:~$ systemctl <stop/start/restart/status> electrs.service
 root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
+root@debnode:~$ systemctl <stop/start/restart/status> btcrpcexplorer.service
 ```
 
+#### Force Wifi 5GHz
+
+This is more a sideline configuration if your network and your computer supports it.  Devices such as microwave ovens can severely disrupt 2.4GHz wifi and this can be mitigated by configuring iwlwifi to disable 11ax.
+
+```console
+# check that your wifi device has the disable_11ax capability:
+root@debnode:~$ modinfo -p iwlwifi
+root@debnode:~$ nano /etc/modprobe.d/iwlwifi.conf
+
+# add this configuration and save the file:
+options iwlwifi disable_11ax=1
+```
 
 ### General Dependencies
 
@@ -1380,32 +1393,31 @@ root@debnode:~$ systemctl start lightningd
 
 #### BTC RPC Explorer
 
-Add the user created at the beginning to the bitcoin group and symbolically link the .bitcoin directory:
+Add the user created earlier to the bitcoin group:
 
 ```console
 root@debnode:~$ adduser btcrpcexplorer bitcoin
-root@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
+```
+
+Symbolically link the .bitcoin directory:
+
+```console
+btcrpcexplorer@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
 ```
 
 Temporarily set the version to the latest github release (https://github.com/janoside/btc-rpc-explorer), download the code and install:
 
 ```console
-root@debnode:~$ VERSION=3.4.0
-root@debnode:~$ cd btc-rpc-explorer
-root@debnode:~$ npm install
+btcrpcexplorer@debnode:~$ VERSION=3.4.0
+btcrpcexplorer@debnode:~$ cd btc-rpc-explorer
+btcrpcexplorer@debnode:~$ npm install
 ```
 
 Create the .env configuration file:
 
 ```console
-root@debnode:~$ cp .env-sample .env
-root@debnode:~$ nano .env
-```
-
-Create a symbolic link to the .bitcoin directory:
-
-```console
-root@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
+btcrpcexplorer@debnode:~$ cp .env-sample .env
+btcrpcexplorer@debnode:~$ nano .env
 ```
 
 Uncomment and modify these lines as required:
@@ -1418,11 +1430,72 @@ BTCEXP_BITCOIND_PORT=8332
 BTCEXP_BITCOIND_COOKIE=/home/btcrpcexplorer/.bitcoin/.cookie
 
 BTCEXP_BITCOIND_RPC_TIMEOUT=5000
+
+BTCEXP_SLOW_DEVICE_MODE=false
 ```
 
-Save and exit the .env file, now test run btc-rpc-explorer:
+Setup the NGINX reverse proxy configuration for routing encrypted HTTPS traffic external to the node internally to BTC RPC Explorer:
 
 ```console
-root@debnode:~$ npm run start
+root@debnode:~$ nano /etc/nginx/streams-enabled/btcrpcexplorer-reverse-proxy.conf
+
+# add the following to the config and save it:
+upstream btcrpcexplorer {
+  server 127.0.0.1:3002;
+}
+
+server {
+  listen 4000 ssl;
+  proxy_pass btcrpcexplorer;
+}
+```
+
+Test the configuration and reload NGINX:
+
+```console
+root@debnode:~$ nginx -t
+root@debnode:~$ systemctl reload nginx
+```
+
+Allow HTTPS requests through the firewall:
+
+```console
+root@debnode:~$ ufw allow 4000/tcp comment 'allow BTC RPC Explorer SSL'
+root@debnode:~$ ufw status
+```
+
+Now test run btc-rpc-explorer:
+
+```console
+btcrpcexplorer@debnode:~$ cd ~/btc-rpc-explorer
+btcrpcexplorer@debnode:~$ npm run start
+```
+
+Access BTC RPC Explorer from a browser using the assigned NGINX port and accessing via https:
+
+https://<node-ip>:4000
+
+##### Create the Service
+
+```console
+root@debnode:~$ nano /etc/systemd/system/btcrpcexplorer.service
+
+# add the service configuration and save the service file:
+
+[Unit]
+Description=BTC RPC Explorer
+After=bitcoind.service electrs.service
+PartOf=bitcoind.service
+
+[Service]
+WorkingDirectory=/home/btcrpcexplorer/btc-rpc-explorer
+ExecStart=/usr/bin/npm start
+User=btcrpcexplorer
+
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
 ```
 
