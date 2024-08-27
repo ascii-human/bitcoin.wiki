@@ -1428,10 +1428,17 @@ BTCEXP_BITCOIND_PORT=8332
 
 # set the path to .cookie which is contained in the .bitcoin directory we symbolically linked earlier
 BTCEXP_BITCOIND_COOKIE=/home/btcrpcexplorer/.bitcoin/.cookie
-
 BTCEXP_BITCOIND_RPC_TIMEOUT=5000
 
+# btcrpcexplorer needs an address api for address lookup, so we link it to our electrum server
+BTCEXP_ADDRESS_API=electrum
+BTCEXP_ELECTRUM_SERVERS=tcp://127.0.0.1:50001
+BTCEXP_ELECTRUM_TXINDEX=true
+
+# required only for slow devices
 BTCEXP_SLOW_DEVICE_MODE=false
+
+BTCEXP_PRIVACY_MODE=true
 ```
 
 Setup the NGINX reverse proxy configuration for routing encrypted HTTPS traffic external to the node internally to BTC RPC Explorer:
