@@ -10,6 +10,13 @@
 
 There are many instructions available on the internet in video and text form for building your very own full node.  Many of those are fine for assisting you with achieving a running full node, this is just another option available to you.  This page will be updated over time to include more resources and optimizations.  There are multiple sources for this build, and as any bitcoiner should, verify, don't trust - try to understand the information presented to you.
 
+Whilst many sources have been referenced for the installations, a large portion can be recognized as originating from the 402 Payment Required Youtube channel - thank you to the wonderful creator(s):
+
+[https://www.youtube.com/@402PaymentRequired](https://www.youtube.com/@402PaymentRequired)
+
+Tutorials in video form can be difficult to back reference, and over time many of the commands and requirements become deprecated.  Adding to this, many tutorials focus on Ubuntu so the installation procedure can significantly vary from a Debian 12 install which is the focus here.
+
+
 ## PC - Debian 12
 
 This tutorial focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the tutorial and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
@@ -27,6 +34,11 @@ _root_ (always use <code>su -</code> to go into root):</em><br>
 
 Lightning Wallet HSM Encryption<br>
 &lt;password>
+
+
+Mempool MariaDB root - mempool database root user - password is created in the mempool installation section of this document.
+
+Mempool MariaDB mempool_usr - mempool database user - as per the above, password is created in the mempool installation section of this document.
 
 
 ### Media and Installation
@@ -139,6 +151,16 @@ root@debnode:~$ apt install python3-launchpadlib
 
 
 ### Debian Configuration
+
+
+#### Update and Upgrade
+
+Your system will need to be kept up to date to continue installing packages and to keep your node secure.  If packages fail to install, as well as being a regular maintenance routine, perform and upgrade and update.
+
+```console
+root@debnode:~$ apt upgrade
+root@debnode:~$ apt update
+```
 
 
 #### Only allow SSH from the local network
@@ -367,6 +389,7 @@ root@debnode:~$ adduser -disabled-password -gecos "" electrs
 root@debnode:~$ adduser -disabled-password -gecos "" lightning
 root@debnode:~$ adduser -disabled-password -gecos "" rtl
 root@debnode:~$ adduser -disabled-password -gecos "" btcrpcexplorer
+root@debnode:~$ adduser -disabled-password -gecos "" mempool
 ```
 
 
@@ -377,17 +400,20 @@ root@debnode:~$ adduser -disabled-password -gecos "" btcrpcexplorer
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_keygen.png "Putty Keygen")
 
 
-Save the resulting public key without any extension:
-
-
-![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/save_pubkey.png "Save Public Key")
-
+Saving the public key first saves the file without an extension.  Subsequently saving the private key overwrites that file with the private key.  By saving the private key first it will save with the extension, thereby allowing the public key to be saved without an extension and without overwriting the private key.  Alternatively ensure you add the .ppk extension for the private key.
 
 
 Save the private key after answering ‘Yes’ to whether you want to save it without a passphrase:
 
 
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/save_privkey.png "Save Private Key")
+
+
+Save the resulting public key without any extension:
+
+
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/save_pubkey.png "Save Public Key")
+
 
 
 In Putty Key Generator, copy the text produced in the Public Key text field, this will be pasted into a new file on the node.
@@ -1511,3 +1537,135 @@ RestartSec=30
 WantedBy=multi-user.target
 ```
 
+#### Mempool Explorer
+
+##### Add mempool User to the bitcoin Group
+
+```console
+root@debnode:~$ adduser mempool bitcoin
+```
+
+##### Symbolically Link the .bitcoin Directory
+
+```console
+mempool@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
+```
+
+##### Install MariaDB
+
+```console
+root@debnode:~$ apt install mariadb-server mariadb-client
+```
+
+###### Secure the Database
+
+```console
+root@debnode:~$ mysql_secure_installation
+```
+
+For this new install, press Enter for the current root password.  For this installation you will then receive the message that root is already protected, so enter 'n' for switch to unix socket authentication.
+
+Enter Y to change the root password.
+
+In a separate ssh session logged in as mempool, generate a random password:
+
+```console
+mempool@debnode:~$ openssl rand -base64 36
+```
+
+Copy the resulting password to the clipboard and record it along with your other stored credentials that you began with at the start of this document.
+
+Back in the root terminal, answer 'Y' to change the root password and paste the generated password from the clipboard.
+
+For the remaining questions, press enter to accept the default for each one through to completion.
+
+###### Create the Database
+
+Run the MariaDB cli:
+
+```console
+root@debnode:~$ mariadb
+```
+
+```console
+MariaDB [(none)]> CREATE DATABASE mempool;
+# expected output:
+Query OK, 1 row affected (0.000 sec)
+```
+
+As per the MariaDB root user password, in the separate ssh session logged in as mempool, generate a random password for mempool_usr:
+
+```console
+mempool@debnode:~$ openssl rand -base64 36
+```
+
+Copy the generated password to the clipboard and store it along with the other credentials created at the beginning of this document.
+
+```console
+MariaDB [(none)]> CREATE DATABASE mempool;
+GRANT ALL PRIVILEGES ON mempool.* TO 'mempool_usr'@'localhost' IDENTIFIED BY '\<paste mempool_usr generated password here\>';
+# expected output:
+Query OK, 1 row affected (0.000 sec)
+```
+
+Press CTRL-D to exit the MariaDB cli.
+
+##### Clone the Github Repository and Install
+
+From [https://github.com/mempool/mempool](https://github.com/mempool/mempool) click on the Code dropdown and copy the .git address to the clipboard.  Take note of the latest release version, at the time of writing this is v3.0.0 and will be used for illustration purposes moving forward.
+
+```console
+# use the .git address you copied to the clipboard:
+mempool@debnode:~$ git clone https://github.com/mempool/mempool.git
+mempool@debnode:~$ cd mempool
+# change the version number you identified as the latest release above:
+mempool@debnode:~$ git checkout v3.0.0
+```
+
+###### Signature Verification
+
+####### Verification Prior to Key Import
+
+```console
+mempool@debnode:~$ git verify v3.0.0
+# expected output should be similar to the following, in particular the RSA key:
+gpg: directory '/home/mempool/.gnupg' created
+gpg: keybox '/home/mempool/.gnupg/pubring.kbx' created
+gpg: Signature made Sat 24 Aug 2024 20:07:33 AEST
+gpg:                using RSA key 913C5FF1F579B66CA10378DBA394E332255A6173
+gpg: Can't check signature: No public key
+```
+
+####### Import the Key and Verify
+
+In the contributors section of the mempool github page, locate user 'wiz' who is the project maintainer and click their profile.  Click on their pinned PGP Key.  Click the RAW button on the resulting page to get to the raw PGP Key file.  Copy the URL to the clipboard.
+
+Import the key:
+
+```console
+# use the .git address you copied to the clipboard:
+mempool@debnode:~$ curl \<paste raw PGP Key URL here\> | gpg --import
+# expected output should resemble the following:
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  4608  100  4608    0     0   8914      0 --:--:-- --:--:-- --:--:--  8912
+gpg: /home/mempool/.gnupg/trustdb.gpg: trustdb created
+gpg: key A394E332255A6173: public key "J. Maurice (wiz) <j@wiz.biz>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+```
+
+Run the verification again:
+
+```console
+mempool@debnode:~$ git verify v3.0.0
+# expected output should be similar to the following, in particular the RSA key:
+gpg: Signature made Sat 24 Aug 2024 20:07:33 AEST
+gpg:                using RSA key 913C5FF1F579B66CA10378DBA394E332255A6173
+gpg: Good signature from "J. Maurice (wiz) <j@wiz.biz>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 913C 5FF1 F579 B66C A103  78DB A394 E332 255A 6173
+```
+
+This time we should see 'Good signature' in the verification output.
