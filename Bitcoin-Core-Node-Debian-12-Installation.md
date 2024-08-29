@@ -1669,3 +1669,102 @@ Primary key fingerprint: 913C 5FF1 F579 B66C A103  78DB A394 E332 255A 6173
 ```
 
 This time we should see 'Good signature' in the verification output.
+
+###### Install the Backend
+
+####### Update rustc
+
+For this install, as a result of the previous installations, we likely ended up with an old version of rustc which breaks the npm installation down further.  Before resorting to these steps, attempt the npm install under the Install Backend heading below.  If an error indicates that we can't build regex because of the rustc version requirement, then proceed to follow these steps.
+
+```console
+root@debnode:~$ apt remove rustc
+root@debnode:~$ curl --proto '=https' --tlsv1.3 https://sh.rustup.rs -sSf | sh
+# press Enter to accept the default installation method
+
+# add .cargo to the path
+root@debnode:~$ source "$HOME/.cargo/env"
+
+# copy the install to the mempool user
+root@debnode:~$ cp -r .cargo /home/mempool
+root@debnode:~$ cp .profile /home/mempool
+```
+
+Now, in the mempool ssh instance, run rustup to complete the install:
+
+```console
+# first, add it to the mempool user's path
+mempool@debnode:~$ source "$HOME/.cargo/env"
+mempool@debnode:~$ rustup default stable
+mempool@debnode:~$ rustc --version
+
+# expected output should resemble the following (with the latest stable version):
+rustc 1.80.1 (3f5fd8dd4 2024-08-06)
+```
+
+####### Install Backend
+
+```console
+mempool@debnode:~$ cd backend
+mempool@debnode:~$ npm install
+mempool@debnode:~$ npm run build
+```
+
+Now create the config (still in the backend directory):
+
+```console
+mempool@debnode:~$ cd backend
+mempool@debnode:~$ nano mempool-config.json
+```
+
+We will use the sample configuration provided by 402 Payment Required:
+
+```console
+{
+  "MEMPOOL": {
+    "NETWORK": "mainnet",
+    "BACKEND": "electrum",
+    "HTTP_PORT": 8999,
+    "SPAWN_CLUSTER_PROCS": 0,
+    "API_URL_PREFIX": "/api/v1/",
+    "POLL_RATE_MS": 2000,
+    "CACHE_DIR": "./cache",
+    "CLEAR_PROTECTION_MINUTES": 20,
+    "RECOMMENDED_FEE_PERCENTILE": 50,
+    "BLOCK_WEIGHT_UNITS": 4000000,
+    "INITIAL_BLOCKS_AMOUNT": 8,
+    "MEMPOOL_BLOCKS_AMOUNT": 8,
+    "PRICE_FEED_UPDATE_INTERVAL": 3600,
+    "USE_SECOND_NODE_FOR_MINFEE": false,
+    "EXTERNAL_ASSETS": []
+  },
+  "CORE_RPC": {
+    "HOST": "127.0.0.1",
+    "PORT": 8332,
+    "USERNAME": "",
+    "PASSWORD": ""
+  },
+  "ELECTRUM": {
+    "HOST": "127.0.0.1",
+    "PORT": 50002,
+    "TLS_ENABLED": true
+  },
+  "DATABASE": {
+    "ENABLED": true,
+    "HOST": "127.0.0.1",
+    "PORT": 3306,
+    "USERNAME": "",
+    "PASSWORD": "",
+    "DATABASE": ""
+  },
+  "SOCKS5PROXY": {
+    "ENABLED": true,
+    "USE_ONION": true,
+    "HOST": "127.0.0.1",
+    "PORT": 9050
+  },
+  "PRICE_DATA_SERVER": {
+    "TOR_URL": "http://wizpriceje6q5tdrxkyiazsgu7irquiqjy2dptezqhrtu7l2qelqktid.onion/getAllMarketPrices"
+  }
+}
+```
+
