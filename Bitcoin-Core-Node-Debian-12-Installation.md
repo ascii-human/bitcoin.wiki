@@ -1394,17 +1394,19 @@ root@debnode:~$ systemctl start lightningd
 
 #### BTC RPC Explorer
 
-Add the user created earlier to the bitcoin group:
+##### Add btcrpcexplorer User to the bitcoin Group
 
 ```console
 root@debnode:~$ adduser btcrpcexplorer bitcoin
 ```
 
-Symbolically link the .bitcoin directory:
+##### Symbolically Link the .bitcoin Directory
 
 ```console
 btcrpcexplorer@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
 ```
+
+##### Clone the Github Repository and Install
 
 Temporarily set the version to the latest github release (https://github.com/janoside/btc-rpc-explorer), download the code and install:
 
@@ -1414,7 +1416,7 @@ btcrpcexplorer@debnode:~$ cd btc-rpc-explorer
 btcrpcexplorer@debnode:~$ npm install
 ```
 
-Create the .env configuration file:
+##### Create the .env Configuration File
 
 ```console
 btcrpcexplorer@debnode:~$ cp .env-sample .env
@@ -1441,6 +1443,8 @@ BTCEXP_SLOW_DEVICE_MODE=false
 
 BTCEXP_PRIVACY_MODE=true
 ```
+
+##### Setup NGINX Reverse Proxy
 
 Setup the NGINX reverse proxy configuration for routing encrypted HTTPS traffic external to the node internally to BTC RPC Explorer:
 
@@ -1472,7 +1476,7 @@ root@debnode:~$ ufw allow 4000/tcp comment 'allow BTC RPC Explorer SSL'
 root@debnode:~$ ufw status
 ```
 
-Now test run btc-rpc-explorer:
+##### Test and Run
 
 ```console
 btcrpcexplorer@debnode:~$ cd ~/btc-rpc-explorer
