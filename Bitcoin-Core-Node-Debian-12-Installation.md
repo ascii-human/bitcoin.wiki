@@ -1709,10 +1709,17 @@ mempool@debnode:~$ npm install
 mempool@debnode:~$ npm run build
 ```
 
-Now create the config (still in the backend directory):
+Symbolically link the .bitcoin directory:
 
 ```console
-mempool@debnode:~$ cd backend
+mempool@debnode:~$ cd ~
+mempool@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
+```
+
+Now create the config:
+
+```console
+mempool@debnode:~$ cd ~/mempool/backend
 mempool@debnode:~$ nano mempool-config.json
 ```
 
@@ -1740,8 +1747,8 @@ We will use the sample configuration provided by 402 Payment Required:
   "CORE_RPC": {
     "HOST": "127.0.0.1",
     "PORT": 8332,
-    "USERNAME": "",
-    "PASSWORD": ""
+    "COOKIE": true,
+    "COOKIE_PATH": "/home/mempool/.bitcoin/.cookie"
   },
   "ELECTRUM": {
     "HOST": "127.0.0.1",
@@ -1752,9 +1759,9 @@ We will use the sample configuration provided by 402 Payment Required:
     "ENABLED": true,
     "HOST": "127.0.0.1",
     "PORT": 3306,
-    "USERNAME": "",
-    "PASSWORD": "",
-    "DATABASE": ""
+    "USERNAME": "mempool_usr",
+    "PASSWORD": "\<use the password you generated for MariaDB mempool_usr earlier\>",
+    "DATABASE": "mempool"
   },
   "SOCKS5PROXY": {
     "ENABLED": true,
@@ -1766,5 +1773,11 @@ We will use the sample configuration provided by 402 Payment Required:
     "TOR_URL": "http://wizpriceje6q5tdrxkyiazsgu7irquiqjy2dptezqhrtu7l2qelqktid.onion/getAllMarketPrices"
   }
 }
+```
+
+Make the config only accessible to the mempool user:
+
+```console
+mempool@debnode:~$ chmod 600 mempool-config.json
 ```
 
