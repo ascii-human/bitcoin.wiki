@@ -1954,6 +1954,7 @@ root@debnode:~$ systemctl status nginx
 
 ####### Create the Mempool Service
 
+```console
 root@debnode:~$ nano /etc/systemd/system/mempool.service
 
 # use the '402 Payment Required' example configuration:
@@ -1993,3 +1994,19 @@ Now test mempool explorer access from a browser on the same network, enter this 
 https://\<node ip\>:4081
 
 The mempool explorer should now be loaded into the browser and working.
+
+####### Updating
+
+As per '402 Payment Required' Youtube channel, follow these steps for updating Mempool Explorer:
+
+```console
+1. ssh to node as user mempool
+2. cd mempool
+3. git pull
+4. git checkout TAG (latest stable)
+5. build backend
+6. modify mempool-config.json to reflect new changes
+7. build frontend
+8. replace the files in /var/www/mempool as originally copied above with the updated files
+9. systemctl restart nginx.service
+```
