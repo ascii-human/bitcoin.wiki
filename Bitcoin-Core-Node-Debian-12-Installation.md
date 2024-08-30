@@ -101,6 +101,11 @@ This is more a sideline configuration if your network and your computer supports
 ```console
 # check that your wifi device has the disable_11ax capability:
 root@debnode:~$ modinfo -p iwlwifi
+
+# you should expect to see similar to the following at the end of the output, otherwise don't proceed further:
+disable_11ax:Disable HE capabilities (default: false) (bool)
+
+# edit the iwlwifi configuration to set disable_11ax to 1:
 root@debnode:~$ nano /etc/modprobe.d/iwlwifi.conf
 
 # add this configuration and save the file:
