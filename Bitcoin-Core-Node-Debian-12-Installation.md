@@ -1781,3 +1781,215 @@ Make the config only accessible to the mempool user:
 mempool@debnode:~$ chmod 600 mempool-config.json
 ```
 
+####### Install Frontend
+
+```console
+mempool@debnode:~$ cd ~/mempool/frontend
+mempool@debnode:~$ npm install
+mempool@debnode:~$ npm run build
+```
+
+If this fails with Error: getaddrinfo EAI_AGAIN, try running npm run build again.  You may have to attempt this at a later time if it persists.
+
+####### Configure nginx Web Server
+
+```console
+# copy the built mempool frontend to the nginx web root directory
+root@debnode:~$ cp -r /home/mempool/mempool/frontend/dist/mempool /var/www/mempool
+```
+
+Change the ownership of that directory to the nginx www-data user:
+
+```console
+root@debnode:~$ chown -R www-data:www-data /var/www/mempool/
+```
+
+Write the nginx configuration for sites available:
+
+```console
+root@debnode:~$ nano /etc/nginx/sites-available/mempool-ssl.conf
+
+# use the '402 Payment Required' sample configuration:
+
+        proxy_read_timeout 300;
+        proxy_connect_timeout 300;
+        proxy_send_timeout 300;
+  
+        map $http_accept_language $header_lang {
+                default en-US;
+                ~*^en-US en-US;
+                ~*^en en-US;
+                ~*^ar ar;
+                ~*^ca ca;
+                ~*^cs cs;
+                ~*^de de;
+                ~*^es es;
+                ~*^fa fa;
+                ~*^fr fr;
+                ~*^ko ko;
+                ~*^it it;
+                ~*^he he;
+                ~*^ka ka;
+                ~*^hu hu;
+                ~*^mk mk;
+                ~*^nl nl;
+                ~*^ja ja;
+                ~*^nb nb;
+                ~*^pl pl;
+                ~*^pt pt;
+                ~*^ro ro;
+                ~*^ru ru;
+                ~*^sl sl;
+                ~*^fi fi;
+                ~*^sv sv;
+                ~*^th th;
+                ~*^tr tr;
+                ~*^uk uk;
+                ~*^vi vi;
+                ~*^zh zh;
+                ~*^hi hi;
+        }
+  
+        map $cookie_lang $lang {
+                default $header_lang;
+                ~*^en-US en-US;
+                ~*^en en-US;
+                ~*^ar ar;
+                ~*^ca ca;
+                ~*^cs cs;
+                ~*^de de;
+                ~*^es es;
+                ~*^fa fa;
+                ~*^fr fr;
+                ~*^ko ko;
+                ~*^it it;
+                ~*^he he;
+                ~*^ka ka;
+                ~*^hu hu;
+                ~*^mk mk;
+                ~*^nl nl;
+                ~*^ja ja;
+                ~*^nb nb;
+                ~*^pl pl;
+                ~*^pt pt;
+                ~*^ro ro;
+                ~*^ru ru;
+                ~*^sl sl;
+                ~*^fi fi;
+                ~*^sv sv;
+                ~*^th th;
+                ~*^tr tr;
+                ~*^uk uk;
+                ~*^vi vi;
+                ~*^zh zh;
+                ~*^hi hi;
+        }
+  
+server {
+    listen 4081 ssl;
+    listen [::]:4081 ssl;
+    server_name _;
+    ssl_certificate /etc/ssl/certs/nginx.crt;
+    ssl_certificate_key /etc/ssl/private/nginx.key;
+    ssl_session_timeout 4h;
+    ssl_protocols TLSv1.3;
+    ssl_prefer_server_ciphers on;
+  
+    include /etc/nginx/snippets/nginx-mempool.conf;
+}
+
+# save and exit the config
+```
+
+Copy the snippets configuration file:
+
+```console
+root@debnode:~$ cp /home/mempool/mempool/nginx-mempool.conf /etc/nginx/snippets
+```
+
+Create a symbolic link to that file in the sites-enabled directory:
+
+```console
+root@debnode:~$ ln -s /etc/nginx/sites-available/mempool-ssl.conf /etc/nginx/sites-enabled
+```
+
+Edit the nginx configuration and add a http section:
+
+```console
+root@debnode:~$ nano /etc/nginx/nginx.conf
+
+# add this http section after the events section:
+
+http {
+        sendfile on;
+        tcp_nopush on;
+        tcp_nodelay on;
+        keepalive_timeout 65;
+        types_hash_max_size 2048;
+        server_tokens off;
+        include /etc/nginx/mime.types;
+        default_type application/octet-stream;
+        ssl_protocols TLSv1.3;
+        ssl_prefer_server_ciphers on;
+        access_log /var/log/nginx/access.log;
+        error_log /var/log/nginx/error.log;
+        gzip on;
+        include /etc/nginx/conf.d/*.conf;
+        include /etc/nginx/sites-enabled/*;
+}
+
+# save and exit the file
+
+# test the configuration:
+root@debnode:~$ nginx -t
+
+# this is the output we are interested in:
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+# restart the nginx service:
+root@debnode:~$ systemctl restart nginx
+root@debnode:~$ systemctl status nginx
+```
+
+####### Create the Mempool Service
+
+root@debnode:~$ nano /etc/systemd/system/mempool.service
+
+# use the '402 Payment Required' example configuration:
+
+[Unit]
+Description=mempool
+After=bitcoind.service
+
+[Service]
+WorkingDirectory=/home/mempool/mempool/backend
+ExecStart=/usr/bin/node --max-old-space-size=2048 dist/index.js
+User=mempool
+
+Restart=on-failure
+RestartSec=600
+
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
+
+# save and exit the file
+
+# enable and start the service
+root@debnode:~$ systemctl enable --now mempool.service
+root@debnode:~$ systemctl status mempool.service
+
+# allow connections from the local network to port 4081 that we configured via nginx
+root@debnode:~$ ufw allow from \<router ip\>/24 to any port 4081 comment 'Allow MEMPOOL from local network'
+```
+
+Now test mempool explorer access from a browser on the same network, enter this address in the browser:
+
+https://\<node ip\>:4081
+
+The mempool explorer should now be loaded into the browser and working.
