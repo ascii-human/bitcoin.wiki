@@ -91,6 +91,7 @@ root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
 root@debnode:~$ systemctl <stop/start/restart/status> electrs.service
 root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
 root@debnode:~$ systemctl <stop/start/restart/status> btcrpcexplorer.service
+root@debnode:~$ systemctl <stop/start/restart/status> mempool.service
 ```
 
 #### Force Wifi 5GHz
