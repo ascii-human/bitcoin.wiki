@@ -735,6 +735,9 @@ daemon=1
 txindex=1
 coinstatsindex=1
 blockfilterindex=1
+# uncomment if installing kibo
+# or reindex after uncommenting and restarting the service if adding kibo to an existing installation
+#blocksxor=0
 
 # filter spam
 permitbaremultisig=0
