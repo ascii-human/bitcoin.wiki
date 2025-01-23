@@ -50,7 +50,7 @@ Obtain the installation media, select amd64 minimal for a _network install_:
 Use Balena Etcher to write the image to a USB stick.
 
 
-### During the install:
+### Installation Options
 
 
 
