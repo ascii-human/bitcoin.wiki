@@ -4,7 +4,7 @@
 / \  to have its heart
 ```
 
-# Bitcoin Node
+# Bitcoin Node - PC Debian 12 Installation
 
 ## Introduction
 
@@ -16,13 +16,10 @@ Whilst many sources have been referenced for the installations, a large portion 
 
 Tutorials in video form can be difficult to back reference, and over time many of the commands and requirements become deprecated.  Adding to this, many tutorials focus on Ubuntu so the installation procedure can significantly vary from a Debian 12 install which is the focus here.
 
-
-## PC - Debian 12
-
 This tutorial focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the tutorial and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
 
 
-### Users
+## Users
 
 Before you start, nominate usernames and their associated passwords.
 
@@ -41,10 +38,10 @@ Mempool MariaDB root - mempool database root user - password is created in the m
 Mempool MariaDB mempool_usr - mempool database user - as per the above, password is created in the mempool installation section of this document.
 
 
-### Media and Installation
+## Media and Installation
 
 
-#### Media
+### Media
 
 Obtain the installation media, select amd64 minimal for a _network install_:
 
@@ -53,7 +50,7 @@ Obtain the installation media, select amd64 minimal for a _network install_:
 Use Balena Etcher to write the image to a USB stick.
 
 
-#### During the install:
+### During the install:
 
 
 
@@ -67,9 +64,9 @@ Use Balena Etcher to write the image to a USB stick.
 ### 
 
 
-### General Notes on Debian 12
+## General Notes on Debian 12
 
-#### System Power Commands
+### System Power Commands
 
 ```console
 # power off
@@ -79,7 +76,7 @@ root@debnode:~$ systemctl poweroff
 root@debnode:~$ systemctl reboot
 ```
 
-#### Services Commands
+### Services Commands
 
 ```console
 # reload the services configuration
@@ -94,7 +91,7 @@ root@debnode:~$ systemctl <stop/start/restart/status> btcrpcexplorer.service
 root@debnode:~$ systemctl <stop/start/restart/status> mempool.service
 ```
 
-#### Force Wifi 5GHz
+### Force Wifi 5GHz
 
 This is more a sideline configuration if your network and your computer supports it.  Devices such as microwave ovens can severely disrupt 2.4GHz wifi and this can be mitigated by configuring iwlwifi to disable 11ax.
 
@@ -112,10 +109,10 @@ root@debnode:~$ nano /etc/modprobe.d/iwlwifi.conf
 options iwlwifi disable_11ax=1
 ```
 
-### General Dependencies
+## General Dependencies
 
 
-#### Prepare the SSH Working Environment
+### Prepare the SSH Working Environment
 
 On the host computer that will be used to remotely operate the node, open two instances of putty and stack them vertically.  In the top one, login as &lt;user>, but switch to su once logged in.  Leave the lower instance, leave it logged in as &lt;user>.  From this point forward, commands will be prefixed referring to the su instance:
 
@@ -137,7 +134,7 @@ user@debnode:~$ user commands
 
 
 
-#### Install GPG
+### Install GPG
 
 
 
@@ -156,10 +153,10 @@ root@debnode:~$ apt install python3-launchpadlib
 #### 
 
 
-### Debian Configuration
+## Debian Configuration
 
 
-#### Update and Upgrade
+### Update and Upgrade
 
 Your system will need to be kept up to date to continue installing packages and to keep your node secure.  If packages fail to install, as well as being a regular maintenance routine, perform and upgrade and update.
 
@@ -169,7 +166,7 @@ root@debnode:~$ apt update
 ```
 
 
-#### Only allow SSH from the local network
+### Only allow SSH from the local network
 
 
 
@@ -183,7 +180,7 @@ root@debnode:~$ ufw status
 
 
 
-#### Prevent brute force attack
+### Prevent brute force attack
 
 
 
@@ -211,7 +208,7 @@ root@debnode:~$ systemctl status fail2ban
 
 
 
-#### Disable tunneled clear text passwords
+### Disable tunneled clear text passwords
 
 ```console
 root@debnode:~$ nano /etc/ssh/sshd_config
@@ -226,7 +223,7 @@ PasswordAuthentication no
 
 
 
-#### Install the TOR daemon
+### Install the TOR daemon
 
 
 
@@ -249,7 +246,7 @@ root@debnode:~$ apt install tor deb.torproject.org-keyring
 
 
 
-#### Install the I2P daemon
+### Install the I2P daemon
 
 
 ```console
@@ -265,7 +262,7 @@ root@debnode:~$ systemctl enable i2pd
 #### 
 
 
-#### Install nginx
+### Install nginx
 
 
 
@@ -312,7 +309,7 @@ root@debnode:~$ nginx -t
 #### 
 
 
-#### Check TOR
+### Check TOR
 
 
 
@@ -328,7 +325,7 @@ root@debnode:~$ systemctl status tor
 
 
 
-#### Check i2PD
+### Check i2PD
 
 
 
@@ -356,7 +353,7 @@ lines 1-14/14 (END)
 
 
 
-#### Check nginx
+### Check nginx
 
 
 ```console
@@ -385,7 +382,7 @@ Mar 21 19:09:16 debnode systemd[1]: Started nginx.service - A high performance w
 
 
 
-#### Add Users
+### Add Users
 
 
 
@@ -400,7 +397,7 @@ root@debnode:~$ adduser -disabled-password -gecos "" mempool
 
 
 
-##### Setup SSH Keys
+#### Setup SSH Keys
 
 
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_keygen.png "Putty Keygen")
@@ -452,7 +449,7 @@ Set the auto login username under Connection->Data:
 Now when you open the connection it will be logged in as user electrs.  Repeat this for the other users **including the &lt;user> and root accounts**.  Later, we will login as those users via public/private keys in order to setup their respective services.
 
 
-##### Set Root Colors
+#### Set Root Colors
 
 By default root colors won't display in the shell for root, so change the root shell default config:
 
@@ -466,14 +463,14 @@ Uncomment the options under the instruction that looks like:
 # You may uncomment the following lines if you want `ls' to be colorized:
 ```
 
-### Install Core
+## Install Core
 
 Go to here to find the latest binaries:
 
 [Bitcoin Core Binaries](https://bitcoincore.org/bin/)
 
 
-#### Download, Verify and Install, Assuming Bitcoin v26.0 For Example
+### Download, Verify and Install, Assuming Bitcoin v26.0 For Example
 
 Download the matching binary, e.g., for Bitcoin 26.0 installed on an Intel i5 Debian 12 pc, copy the link:
 
@@ -521,7 +518,7 @@ user@debnode:~$ bitcoind --version
 ```
 
 
-### Electrs
+## Electrs
 
 
 ```console
@@ -552,7 +549,7 @@ root@debnode:~$ apt install -y autoconf automake build-essential git libtool lib
 ### 
 
 
-### Lightning
+## Lightning
 
 
 
@@ -652,10 +649,10 @@ user@debnode:~$ ls -l /usr/local/bin
 ### 
 
 
-### Services
+## Services
 
 
-#### Allow the bitcoin user to access tor
+### Allow the bitcoin user to access tor
 
 ```console
 root@debnode:~$ nano /etc/tor/torrc
@@ -694,7 +691,7 @@ root@debnode:~$ chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
 
 
 
-#### Setup RPC Authentication
+### Setup RPC Authentication
 
 
 
@@ -723,7 +720,7 @@ bitcoin@debnode:~$ ls -la
 
 
 
-#### Setup Bitcoin Config
+### Setup Bitcoin Config
 
 
 ```console
@@ -780,7 +777,7 @@ bitcoin@debnode:~$ chmod 640 bitcoin.conf
 ```
 
 
-#### Check TOR, I2PD and Bitcoin Status
+### Check TOR, I2PD and Bitcoin Status
 
 ```console
 # final check that the services are running as expected
@@ -828,7 +825,7 @@ bitcoin@debnode:~$ chmod g+rx /home/bitcoin
 
 
 
-#### Create the Bitcoin Service
+### Create the Bitcoin Service
 
 
 
@@ -867,7 +864,7 @@ root@debnode:~$ adduser <user> bitcoin
 
 
 
-#### Authorise &lt;user> Permission for RPC Server
+### Authorise &lt;user> Permission for RPC Server
 
 
 
@@ -919,10 +916,10 @@ user@debnode:~$ bitcoin-cli -getinfo
 
 
 
-#### Electrum Server
+### Electrum Server
 
 
-##### Add the electrs User to Group bitcoin
+#### Add the electrs User to Group bitcoin
 
 
 ```console
@@ -938,7 +935,7 @@ user@debnode:~$ id electrs
 
 
 
-##### Setup electrs Configuration
+#### Setup electrs Configuration
 
 
 ```console
@@ -968,7 +965,7 @@ electrs@debnode:~$ ln -s /home/bitcoin/.bitcoin/electrsdb ./.electrs/db
 
 
 
-##### Allow the Electrum User to Write to the Symbolically Linked db Directory
+#### Allow the Electrum User to Write to the Symbolically Linked db Directory
 
 
 ```console
@@ -978,7 +975,7 @@ root@debnode:~$ chmod -R 770 /home/bitcoin/.bitcoin/electrsdb
 
 
 
-##### Run electrs
+#### Run electrs
 
 ```console
 electrs@debnode:~$ electrs --conf .electrs/electrs.conf
@@ -987,7 +984,7 @@ electrs@debnode:~$ electrs --conf .electrs/electrs.conf
 
 
 
-##### Electrum Server Reverse Proxy Configuration for Nginx
+#### Electrum Server Reverse Proxy Configuration for Nginx
 
 ```console
 root@debnode:~$ cd /etc/nginx
@@ -1022,7 +1019,7 @@ root@debnode:~$ nano /etc/systemd/system/electrs.service
 
 
 
-##### Enable and Start Electrum Server Service
+#### Enable and Start Electrum Server Service
 
 ```console
 root@debnode:~$ systemctl enable electrs.service
@@ -1071,7 +1068,7 @@ root@debnode:~$ ufw status
 
 
 
-#### Electrum on Windows
+### Electrum on Windows
 
 Configure Electrum on Windows:
 
@@ -1088,7 +1085,7 @@ You should now be able to see the details of your wallet
 #### 
 
 
-#### Lightning
+### Lightning
 
 
 ```console
@@ -1193,7 +1190,7 @@ lightning-cli stop
 
 
 
-##### Run Core Lightning as a Service
+#### Run Core Lightning as a Service
 
 
 ```console
@@ -1289,7 +1286,7 @@ lightning@debnode:~$ lightning-cli getinfo
 
 
 
-##### Allow &lt;user> to Access Lightning
+#### Allow &lt;user> to Access Lightning
 
 
 ```console
@@ -1301,7 +1298,7 @@ root@debnode:~$ ln -s /home/lightning/.lightning /home/<user>/.lightning
 user@debnode:~$ lightning-cli --help
 ```
 
-##### Give the lightning user access to lightning-rpc
+#### Give the lightning user access to lightning-rpc
 
 
 ```console
@@ -1348,7 +1345,7 @@ lightning@debnode:~/.lightning$ chmod 660 lightning.log
 ```
 
 
-##### Run Ride The Lightning (RTL) as a Service
+#### Run Ride The Lightning (RTL) as a Service
 
 
 ```console
@@ -1427,21 +1424,21 @@ root@debnode:~$ systemctl start lightningd
 ```
 
 
-#### BTC RPC Explorer
+### BTC RPC Explorer
 
-##### Add btcrpcexplorer User to the bitcoin Group
+#### Add btcrpcexplorer User to the bitcoin Group
 
 ```console
 root@debnode:~$ adduser btcrpcexplorer bitcoin
 ```
 
-##### Symbolically Link the .bitcoin Directory
+#### Symbolically Link the .bitcoin Directory
 
 ```console
 btcrpcexplorer@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
 ```
 
-##### Clone the Github Repository and Install
+#### Clone the Github Repository and Install
 
 Temporarily set the version to the latest github release (https://github.com/janoside/btc-rpc-explorer), download the code and install:
 
@@ -1451,7 +1448,7 @@ btcrpcexplorer@debnode:~$ cd btc-rpc-explorer
 btcrpcexplorer@debnode:~$ npm install
 ```
 
-##### Create the .env Configuration File
+#### Create the .env Configuration File
 
 ```console
 btcrpcexplorer@debnode:~$ cp .env-sample .env
@@ -1479,7 +1476,7 @@ BTCEXP_SLOW_DEVICE_MODE=false
 BTCEXP_PRIVACY_MODE=true
 ```
 
-##### Setup NGINX Reverse Proxy
+#### Setup NGINX Reverse Proxy
 
 Setup the NGINX reverse proxy configuration for routing encrypted HTTPS traffic external to the node internally to BTC RPC Explorer:
 
@@ -1511,7 +1508,7 @@ root@debnode:~$ ufw allow 4000/tcp comment 'allow BTC RPC Explorer SSL'
 root@debnode:~$ ufw status
 ```
 
-##### Test and Run
+#### Test and Run
 
 ```console
 btcrpcexplorer@debnode:~$ cd ~/btc-rpc-explorer
@@ -1522,7 +1519,7 @@ Access BTC RPC Explorer from a browser using the assigned NGINX port and accessi
 
 https://\<node-ip\>:4000
 
-##### Create the Service
+#### Create the Service
 
 ```console
 root@debnode:~$ nano /etc/systemd/system/btcrpcexplorer.service
@@ -1546,27 +1543,27 @@ RestartSec=30
 WantedBy=multi-user.target
 ```
 
-#### Mempool Explorer
+### Mempool Explorer
 
-##### Add mempool User to the bitcoin Group
+#### Add mempool User to the bitcoin Group
 
 ```console
 root@debnode:~$ adduser mempool bitcoin
 ```
 
-##### Symbolically Link the .bitcoin Directory
+#### Symbolically Link the .bitcoin Directory
 
 ```console
 mempool@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
 ```
 
-##### Install MariaDB
+#### Install MariaDB
 
 ```console
 root@debnode:~$ apt install mariadb-server mariadb-client
 ```
 
-###### Secure the Database
+##### Secure the Database
 
 ```console
 root@debnode:~$ mysql_secure_installation
@@ -1588,7 +1585,7 @@ Back in the root terminal, answer 'Y' to change the root password and paste the 
 
 For the remaining questions, press enter to accept the default for each one through to completion.
 
-###### Create the Database
+##### Create the Database
 
 Run the MariaDB cli:
 
@@ -1619,7 +1616,7 @@ Query OK, 1 row affected (0.000 sec)
 
 Press CTRL-D to exit the MariaDB cli.
 
-##### Clone the Github Repository and Install
+#### Clone the Github Repository and Install
 
 From [https://github.com/mempool/mempool](https://github.com/mempool/mempool) click on the Code dropdown and copy the .git address to the clipboard.  Take note of the latest release version, at the time of writing this is v3.0.0 and will be used for illustration purposes moving forward.
 
@@ -1631,9 +1628,9 @@ mempool@debnode:~$ cd mempool
 mempool@debnode:~$ git checkout v3.0.0
 ```
 
-###### Signature Verification
+##### Signature Verification
 
-####### Verification Prior to Key Import
+###### Verification Prior to Key Import
 
 ```console
 mempool@debnode:~$ git verify v3.0.0
@@ -1645,7 +1642,7 @@ gpg:                using RSA key 913C5FF1F579B66CA10378DBA394E332255A6173
 gpg: Can't check signature: No public key
 ```
 
-####### Import the Key and Verify
+###### Import the Key and Verify
 
 In the contributors section of the mempool github page, locate user 'wiz' who is the project maintainer and click their profile.  Click on their pinned PGP Key.  Click the RAW button on the resulting page to get to the raw PGP Key file.  Copy the URL to the clipboard.
 
@@ -1679,9 +1676,9 @@ Primary key fingerprint: 913C 5FF1 F579 B66C A103  78DB A394 E332 255A 6173
 
 This time we should see 'Good signature' in the verification output.
 
-###### Install the Backend
+##### Install the Backend
 
-####### Update rustc
+###### Update rustc
 
 For this install, as a result of the previous installations, we likely ended up with an old version of rustc which breaks the npm installation down further.  Before resorting to these steps, attempt the npm install under the Install Backend heading below.  If an error indicates that we can't build regex because of the rustc version requirement, then proceed to follow these steps.
 
@@ -1710,7 +1707,7 @@ mempool@debnode:~$ rustc --version
 rustc 1.80.1 (3f5fd8dd4 2024-08-06)
 ```
 
-####### Install Backend
+###### Install Backend
 
 ```console
 mempool@debnode:~$ cd backend
@@ -1790,7 +1787,7 @@ Make the config only accessible to the mempool user:
 mempool@debnode:~$ chmod 600 mempool-config.json
 ```
 
-####### Install Frontend
+###### Install Frontend
 
 ```console
 mempool@debnode:~$ cd ~/mempool/frontend
@@ -1800,7 +1797,7 @@ mempool@debnode:~$ npm run build
 
 If this fails with Error: getaddrinfo EAI_AGAIN, try running npm run build again.  You may have to attempt this at a later time if it persists.
 
-####### Configure nginx Web Server
+###### Configure nginx Web Server
 
 ```console
 # copy the built mempool frontend to the nginx web root directory
