@@ -8,7 +8,7 @@
 
 ## Introduction
 
-There are many instructions available on the internet in video and text form for building your very own full node.  Many of those are fine for assisting you with achieving a running full node, this is just another option available to you.  This page will be updated over time to include more resources and optimizations.  There are multiple sources for this build, and as any bitcoiner should, verify, don't trust - try to understand the information presented to you.
+There are many guides available on the internet in video and text form for building your very own full node.  Many of those are fine for assisting you with achieving a running full node, this is just another option available to you.  This page will be updated over time to include more resources and optimizations.  There are multiple sources for this build, and as any bitcoiner should, verify, don't trust - try to understand the information presented to you.
 
 Whilst many sources have been referenced for the installations, a large portion can be recognized as originating from the 402 Payment Required Youtube channel - thank you to the wonderful creator(s):
 
