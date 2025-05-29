@@ -743,13 +743,15 @@ datacarriersize=0
 dns=0
 dnsseed=0
 
-debug=tor
+printtoconsole=1
+
+#debug=tor
 listen=1
 onlynet=onion
 bind=127.0.0.1
 proxy=127.0.0.1:9050
 
-debug=i2p
+#debug=i2p
 onlynet=i2p
 i2psam=127.0.0.1:7656
 i2pacceptincoming=1
