@@ -83,10 +83,9 @@ root@debnode:~$ systemctl reboot
 root@debnode:~$ systemctl daemon-reload
 
 # stop/start/display status of services
-root@debnode:~$ systemctl <stop/start/restart/status> lightningd.service
 root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
 root@debnode:~$ systemctl <stop/start/restart/status> electrs.service
-root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
+root@debnode:~$ systemctl <stop/start/restart/status> lightningd.service
 root@debnode:~$ systemctl <stop/start/restart/status> btcrpcexplorer.service
 root@debnode:~$ systemctl <stop/start/restart/status> mempool.service
 ```
