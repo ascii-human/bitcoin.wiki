@@ -746,8 +746,6 @@ datacarriersize=0
 dns=0
 dnsseed=0
 
-printtoconsole=1
-
 #debug=tor
 listen=1
 onlynet=onion
