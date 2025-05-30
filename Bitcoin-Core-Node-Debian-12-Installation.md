@@ -83,6 +83,9 @@ root@debnode:~$ systemctl reboot
 root@debnode:~$ systemctl daemon-reload
 
 # stop/start/display status of services
+
+Note: When shutting down bitcoind.service, stop these other services first, otherwise their dependency on bitcoind.service will cause it to keep restarting while you are attempting maintenance.
+
 root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
 root@debnode:~$ systemctl <stop/start/restart/status> electrs.service
 root@debnode:~$ systemctl <stop/start/restart/status> lightningd.service
