@@ -112,6 +112,10 @@ root@debnode:~$ nano /etc/modprobe.d/iwlwifi.conf
 options iwlwifi disable_11ax=1
 ```
 
+## Data Drive
+
+You will want a data drive for the blockchain data and indexes used for our available services.  This drive should have a 2TB EXT4 partition available for mounting later.
+
 ## General Dependencies
 
 
@@ -671,7 +675,7 @@ CookieAuthFileGroupReadable 1
 root@debnode:~$ adduser bitcoin debian-tor
 root@debnode:~$ systemctl restart tor@default
 
-# using a separate drive for the blockchain
+# using a separate drive for the blockchain with a 2TB partition available (for example) at sda1
 root@debnode:~$ fdisk -l
 # in this case our blockchain drive is listed as /dev/sda1
 # for consistency with documentation, place the blockchain in
