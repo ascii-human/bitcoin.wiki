@@ -767,17 +767,6 @@ i2pacceptincoming=1
 # persist .cookie so permissions are retained
 startupnotify=chmod g+r /home/bitcoin/.bitcoin/.cookie
 
-addnode=qymtyb3jr5dcdfxrollomfc47m6d26zb6fimch2vquu57ohmnm4bggqd.onion
-addnode=ibl4vd3oroohjnqbfifnvzmqe3wx4ndvbt6rwrjlq5dnw5gfrox7diid.onion
-addnode=tyj6766rt52lg55vgckovncqixix2ks4hozkmxzao3gs7o34pzogzfad.onion
-addnode=3gel4s6h7hvdcedmgcccgn2cf4stiujh3pad74oc2xawq3h6anygfdad.onion
-addnode=7whfpvckeujkakxitpl3hupxjwbzvktwlbkcfux3ofkj3ia4tgtggzyd.onion
-addnode=fztze67r6sq4eysnyx5oam6i35s4iwg4ffqx57jucrjjgppj4wqx3yid.onion
-addnode=lasdk54cwhyzwyykl3giuiqqwfzx7jc3opr7b3ysokvoz3tmrffcldid.onion
-addnode=xzoyoujmunmbf53zlruufdkcq7lvm35zf22zqpgfwjt3gl5hexrq.b32.i2p
-addnode=dbm4jht7uyxgy5h4kpp4t65dwqjykv5kltitbzuhtjm4ccqnrpha.b32.i2p
-addnode=pri25k5fagjnwhceb4io6sl2oio4ssw7juhpt2iebwnkkuuc2ihq.b32.i2p
-addnode=liu75cvktv4icbctg72w7nxbk4eibt7wamizfdii4omz7gcke5vq.b32.i2p
 
 # save and exit bitcoin.conf
 
