@@ -471,7 +471,7 @@ Uncomment the options under the instruction that looks like:
 # You may uncomment the following lines if you want `ls' to be colorized:
 ```
 
-## Install Core
+## Install Bitcoin Core
 
 Go to here to find the latest binaries:
 
