@@ -741,7 +741,7 @@ txindex=1
 coinstatsindex=1
 blockfilterindex=1
 # uncomment if installing kibo
-# or reindex if setting this after blocks have been synced
+# reindex if setting this after blocks have been synced
 #blocksxor=0
 
 # filter spam
