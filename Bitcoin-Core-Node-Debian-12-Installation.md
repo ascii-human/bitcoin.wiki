@@ -168,11 +168,17 @@ root@debnode:~$ apt install python3-launchpadlib
 
 ### Update and Upgrade
 
-Your system will need to be kept up to date to continue installing packages and to keep your node secure.  If packages fail to install, as well as being a regular maintenance routine, perform and upgrade and update.
+Your system will need to be kept up to date to continue installing packages and to keep your node secure.  If packages fail to install, as well as being a regular maintenance routine, perform and update and upgrade.
 
 ```console
-root@debnode:~$ apt upgrade
 root@debnode:~$ apt update
+
+# it is possible you may see a signature verification error from an expired signature, beginning with this:
+# An error occurred during the signature verification
+# you may need to update the expired key, see the relevant services section below relating to retrieving the current key, starting with the command:
+# wget -qO- 
+
+root@debnode:~$ apt upgrade
 ```
 
 
@@ -243,8 +249,8 @@ root@debnode:~$ dpkg -print-architecture
 
 root@debnode:~$ nano /etc/apt/sources.list.d/tor.list
 #change <architecture> to the output of print-architecture
-deb     [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org jammy main
-deb-src [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org jammy main
+deb     [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org bookworm main
+deb-src [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org bookworm main
 
 # save and exit tor.list
 
