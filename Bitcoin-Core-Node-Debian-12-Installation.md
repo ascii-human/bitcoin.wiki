@@ -38,6 +38,7 @@ Mempool MariaDB root - mempool database root user - password is created in the m
 Mempool MariaDB mempool_usr - mempool database user - as per the above, password is created in the mempool installation section of this document.
 
 Set in the .env file for Bitcoin RPC Explorer, user defaults to admin.  Password will be required when making requests to the Bitcoin RPC Explorer:
+
 BTCEXP_BASIC_AUTH_PASSWORD
 
 ## Media and Installation
