@@ -2066,4 +2066,8 @@ root@debnode:~$ cp -r /home/mempool/mempool/frontend/dist/mempool/* /var/www/mem
 Change the ownership of that directory to the nginx www-data user:
 
 root@debnode:~$ chown -R www-data:www-data /var/www/mempool/
+
+# start the services
+root@debnode:~$ systemctl start mempool.service
+root@debnode:~$ systemctl start nginx.service
 ```
