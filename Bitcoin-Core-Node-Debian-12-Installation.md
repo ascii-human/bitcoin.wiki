@@ -2004,7 +2004,7 @@ https://\<node ip\>:4081
 
 The mempool explorer should now be loaded into the browser and working.
 
-###### Updating
+#### Updating
 
 Follow these steps for updating Mempool Explorer, open two ssh sessions, one logged in as root, the other as user mempool:
 
