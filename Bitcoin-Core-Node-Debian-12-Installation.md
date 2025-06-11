@@ -1961,7 +1961,7 @@ root@debnode:~$ systemctl restart nginx
 root@debnode:~$ systemctl status nginx
 ```
 
-####### Create the Mempool Service
+###### Create the Mempool Service
 
 ```console
 root@debnode:~$ nano /etc/systemd/system/mempool.service
@@ -2004,7 +2004,7 @@ https://\<node ip\>:4081
 
 The mempool explorer should now be loaded into the browser and working.
 
-####### Updating
+###### Updating
 
 Follow these steps for updating Mempool Explorer, open two ssh sessions, one logged in as root, the other as user mempool:
 
