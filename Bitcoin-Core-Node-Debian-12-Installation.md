@@ -1475,7 +1475,7 @@ BTCEXP_SLOW_DEVICE_MODE=false
 
 BTCEXP_PRIVACY_MODE=true
 
-# accessing Bitcoin RPC Explorer will require a password, set it here (user is defaulted to admin):
+# accessing the RPC Browser and RPC Terminal will require a password, set it here (user is defaulted to admin):
 BTCEXP_BASIC_AUTH_PASSWORD=my_secure_password
 ```
 
