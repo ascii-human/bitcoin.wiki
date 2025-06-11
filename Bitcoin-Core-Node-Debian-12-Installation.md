@@ -2006,16 +2006,64 @@ The mempool explorer should now be loaded into the browser and working.
 
 ####### Updating
 
-As per '402 Payment Required' Youtube channel, follow these steps for updating Mempool Explorer:
+Follow these steps for updating Mempool Explorer, open two ssh sessions, one logged in as root, the other as user mempool:
 
 ```console
-1. ssh to node as user mempool
-2. cd mempool
-3. git pull
-4. git checkout TAG (latest stable)
-5. build backend
-6. modify mempool-config.json to reflect new changes
-7. build frontend
-8. replace the files in /var/www/mempool as originally copied above with the updated files
-9. systemctl restart nginx.service
+# stop the service
+root@debnode:~$ systemctl stop mempool.service
+root@debnode:~$ systemctl stop nginx.service
+
+# retrieve the latest mempool release
+mempool@debnode:~$ cd mempool
+
+# revert the package-lock.json file which may be modified during build
+mempool@debnode:~$ git restore backend/package-lock.json
+
+mempool@debnode:~$ git checkout master
+mempool@debnode:~$ git pull origin master
+mempool@debnode:~$ git checkout tags/v<latest release version>
+
+# build the backend
+mempool@debnode:~$ cd backend
+mempool@debnode:~$ npm install
+mempool@debnode:~$ npm audit
+
+# the audit may highlight packages with vulnerabilities
+# some of those will have a recommended action of npm audit fix, and others may recommend
+# adding the --force switch.
+# packages reporting breaking changes should be left as-is, although you should be
+# aware of remaining vulnerabilities.
+# run the audit fix first:
+mempool@debnode:~$ npm audit fix
+
+# npm should now report any remaining vulnerabilities.  If there are any listed with a
+# recommended action of using the --force switch, and there are not breaking changes,
+# then you can evaluate whether the package needs updating, and whether it will cause
+# any adverse effects to the mempool installation.
+# if you choose to update individual packages, then use the following methodology:
+# find the currently installed package version
+mempool@debnode:~$ grep <package-name> package.json
+mempool@debnode:~$ npm install <package-name>@<package-version>
+
+# repeat that for each of the identified packages
+# if issues arise later, then the noted package versions can be reinstalled with npm install
+
+# complete building the backend
+mempool@debnode:~$ npm run build
+
+# build the frontend
+mempool@debnode:~$ cd ~/mempool/frontend
+mempool@debnode:~$ npm install
+
+# repeat the steps above for the backend npm install, the same procedure must be followed for the frontend
+
+# complete building the frontend
+mempool@debnode:~$ npm run build
+
+# as the root user copy the built mempool frontend to the nginx web root directory
+root@debnode:~$ cp -r /home/mempool/mempool/frontend/dist/mempool/* /var/www/mempool
+
+Change the ownership of that directory to the nginx www-data user:
+
+root@debnode:~$ chown -R www-data:www-data /var/www/mempool/
 ```
