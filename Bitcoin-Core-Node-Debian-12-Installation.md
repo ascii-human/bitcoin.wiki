@@ -2077,3 +2077,61 @@ root@debnode:~$ chown -R www-data:www-data /var/www/mempool/
 root@debnode:~$ systemctl start mempool.service
 root@debnode:~$ systemctl start nginx.service
 ```
+# Clients - WSL 2 and Debian WSL v2 with WSLg
+
+While the focus is on Debian 12, we can also extend this to WSL V2 on Windows 10 or Windows 11.  With Debian on WSL 2 or a standalone Debian install the installation instructions can remain consistent as well as the experience.  WSLg is Microsoft's Linux GUI integration with WSL which allows these applications to run like any Windows program with some copy/paste support across the system.  Although some software is natively available on Windows, Linux generally has better support and security in terms of Bitcoin, and the documentation is simplified back to a single operating system.
+
+## Setting up Debian on Windows
+
+In the Windows Store, install Debian:
+
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/store_debian_search.png "Windows Store Debian Install")
+
+If you have not used WSL previously you will get an error which simply indicates you need to press a key to continue installing WSL:
+
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/wsl_not_installed.png "WSL Not Installed")
+
+After that there is a requirement to reboot before continuing.
+
+Run the Debian application from your Start menu and let it complete the install.  Now you need to complete the username and password for your Debian Linux install:
+
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/wsl_not_installed.png "WSL Not Installed")
+
+For terminal commands for this documentation, we will use user <code>@debuser</code>
+
+You can verify you are running Debian on WSL 2 via an elevated command prompt:
+
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/WSL-Update.png "WSL Update and Status")
+
+## Install Nautilus
+
+All being well, in your Debian WSL terminal you can install Nautilus file explorer to test that WSLg integration is working as expected:
+
+```console
+# update and upgrade before we start
+debuser@debianwsl:~$ sudo apt update
+debuser@debianwsl:~$ sudo apt upgrade
+
+# install Nautilus
+debuser@debianwsl:~$ sudo apt install nautilus -y
+```
+
+After some time installation will complete.  Now, with the WSL integration in Windows there will be a new application called Files (Debian):
+
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/files_debian.png "Files (Debian)")
+
+When you run it, it will run within Debian WSL 2 as a GUI application in Windows with copy/paste capability with the system.
+
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/nautilus.png "Nautilus")
+
+## install Electrum Bitcoin Wallet
+
+We will follow the installation guidelines and download files from electrum.org as advised to ensure the integrity of the files:
+
+[https://electrum.org/#download](https://electrum.org/#download)
+
+In the WSL Debian terminal, install Electrum so that it is available as an app in Windows:
+
+```console
+debuser@debianwsl:~$ sudo apt install electrum -y
+```
