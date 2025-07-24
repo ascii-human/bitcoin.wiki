@@ -2205,6 +2205,9 @@ debuser@debianwsl:~$ source ~/electrum-venv/bin/activate
 (electrum-venv) debuser@debianwsl:~$ wget https://raw.githubusercontent.com/spesmilo/electrum/master/pubkeys/ThomasV.asc && gpg --import ThomasV.asc)
 (electrum-venv) debuser@debianwsl:~$ gpg --verify Electrum-4.6.0.tar.gz.asc Electrum-4.6.0.tar.gz
 
+# now have a look at the fingerprint for Thomas Voegtlin and ensure it matches his published fingerprint here, pausing at the given timestamp:
+# https://youtu.be/hjYCXOyDy7Y?t=11
+
 # install dependencies
 (electrum-venv) debuser@debianwsl:~$ sudo apt install libsecp256k1-dev build-essential autoconf automake libtool python3-cryptography python3-pyqt6
 
