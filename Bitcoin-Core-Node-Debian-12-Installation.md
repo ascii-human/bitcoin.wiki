@@ -2209,7 +2209,13 @@ debuser@debianwsl:~/trezor-firmware$ git submodule update --init --recursive
 debuser@debianwsl:~/trezor-firmware$ poetry install
 
 debuser@debianwsl:~/trezor-firmware$ cd ~
+```
 
+
+
+### Electrum
+
+``` console
 # create an electrum virtual environment
 debuser@debianwsl:~$ python3 -m venv --system-site-packages ~/electrum-venv
 
