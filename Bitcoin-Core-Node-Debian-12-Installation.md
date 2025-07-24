@@ -2158,26 +2158,32 @@ C:\Windows\System32>usbipd attach --wsl --busid <your device bus id>
 
 On the debian terminal:
 ```console
+# install usbutils to assist connecting the hardware wallet
+debuser@debianwsl:~$ sudo apt install usbutils -y
+
 # list the usb devices
 debuser@debianwsl:~$ lsusb
 
 # you should see your hardware device listed
 
-# install usbutils to assist connecting the hardware wallet
-# Trezor
-debuser@debianwsl:~$ sudo apt install usbutils -y
+# install our installation helpers
+debuser@debianwsl:~$ sudo apt install git pipx
+debuser@debianwsl:~$ pipx install poetry
+```
+### Trezor
+```console
 debuser@debianwsl:~$ wget https://data.trezor.io/udev/51-trezor.rules
 debuser@debianwsl:~$ sudo cp 51-trezor.rules /etc/udev/rules.d/
 debuser@debianwsl:~$ sudo udevadm control --reload-rules
 debuser@debianwsl:~$ sudo udevadm trigger
 debuser@debianwsl:~$ sudo adduser $USER plugdev
-debuser@debianwsl:~$ sudo apt install git
-debuser@debianwsl:~$ sudo apt install pipx
-debuser@debianwsl:~$ pipx install poetry
-
+```
 # Ledger
+```console
 debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
+```
 
+```console
 # ensure ./local/bin is in the PATH environment variable, automatically add it if it is not
 debuser@debianwsl:~$ pipx ensurepath
 # close and re-open the terminal to make the path active
