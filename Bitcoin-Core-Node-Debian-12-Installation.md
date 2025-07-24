@@ -2079,7 +2079,7 @@ root@debnode:~$ systemctl start nginx.service
 ```
 # Clients - WSL 2 and Debian WSL v2 with WSLg
 
-While the focus is on Debian 12, we can also extend this to WSL V2 on Windows 10 or Windows 11.  With Debian on WSL 2 or a standalone Debian install the installation instructions can remain consistent as well as the experience.  WSLg is Microsoft's Linux GUI integration with WSL which allows these applications to run like any Windows program with some copy/paste support across the system.  Although some software is natively available on Windows, Linux generally has better support and security in terms of Bitcoin, and the documentation is simplified back to a single operating system.
+While the focus is on Debian 12, we can also extend this to WSL V2 on Windows 10 or Windows 11.  With Debian on WSL 2 or a standalone Debian install the installation steps can remain consistent as well as the experience.  WSLg is Microsoft's Linux GUI integration with WSL which allows these applications to run like any Windows program with some copy/paste support across the system.  Although some software is natively available on Windows, Linux generally has better support and security in terms of bitcoin, and the documentation is simplified back to a single operating system.  To maintain security, the best practise is to sign on-chain transactions on a completely offline device rather than attempting to secure a connected device.
 
 ## Setting up Debian on Windows
 
@@ -2130,8 +2130,105 @@ We will follow the installation guidelines and download files from electrum.org 
 
 [https://electrum.org/#download](https://electrum.org/#download)
 
-In the WSL Debian terminal, install Electrum so that it is available as an app in Windows:
-
 ```console
-debuser@debianwsl:~$ sudo apt install electrum -y
+# install usbutils to assist connecting the hardware wallet
+debuser@debianwsl:~$ sudo apt install usbutils -y
+```
+
+Now if you have a USB hardware device, we will share this to WSL from Windows:
+
+Elevated Windows Console:
+```console
+C:\Windows\System32>winget install --interactive --exact dorssel.usbipd-win
+C:\Windows\System32>usbipd list
+# note the BUSID of the hardware device.
+
+C:\Windows\System32>usbipd bind --busid <your device bus id>
+
+# attach the device to the running WSL instance
+C:\Windows\System32>usbipd attach --wsl --busid <your device bus id>
+
+# output should resemble the following:
+
+  usbipd: info: Using WSL distribution 'Debian' to attach; the device will be available in all WSL 2 distributions.
+  usbipd: info: Loading vhci_hcd module.
+  usbipd: info: Detected networking mode 'nat'.
+  usbipd: info: Using IP address <ip> to reach the host.
+```
+
+On the debian terminal:
+```console
+# list the usb devices
+debuser@debianwsl:~$ lsusb
+
+# you should see your hardware device listed
+
+# install usbutils to assist connecting the hardware wallet
+# Trezor
+debuser@debianwsl:~$ sudo apt install usbutils -y
+debuser@debianwsl:~$ wget https://data.trezor.io/udev/51-trezor.rules
+debuser@debianwsl:~$ sudo cp 51-trezor.rules /etc/udev/rules.d/
+debuser@debianwsl:~$ sudo udevadm control --reload-rules
+debuser@debianwsl:~$ sudo udevadm trigger
+debuser@debianwsl:~$ sudo adduser $USER plugdev
+debuser@debianwsl:~$ sudo apt install git
+debuser@debianwsl:~$ sudo apt install pipx
+debuser@debianwsl:~$ pipx install poetry
+
+# ensure ./local/bin is in the PATH environment variable, automatically add it if it is not
+debuser@debianwsl:~$ pipx ensurepath
+# close and re-open the terminal to make the path active
+
+debuser@debianwsl:~$ git clone https://github.com/trezor/trezor-firmware
+debuser@debianwsl:~$ cd trezor-firmware
+
+# populate the submodule
+debuser@debianwsl:~/trezor-firmware$ git submodule update --init --recursive
+
+# install the trezor libraries
+debuser@debianwsl:~/trezor-firmware$ poetry install
+
+# activate the environment
+debuser@debianwsl:~/trezor-firmware$ source ~/trezor-firmware/.venv/bin/activate
+
+debuser@debianwsl:~/trezor-firmware$ cd ~
+
+# create an electrum virtual environment
+debuser@debianwsl:~$ python3 -m venv --system-site-packages ~/electrum-venv
+
+# use this to activate the virtual environment first before running electrum in the future
+debuser@debianwsl:~$ source ~/electrum-venv/bin/activate
+
+# look on electrum.org for the latest version
+(electrum-venv) debuser@debianwsl:~$ wget https://download.electrum.org/4.6.0/Electrum-x.x.x.tar.gz
+(electrum-venv) debuser@debianwsl:~$ wget https://download.electrum.org/4.6.0/Electrum-4.6.0.tar.gz.asc
+(electrum-venv) debuser@debianwsl:~$ wget https://raw.githubusercontent.com/spesmilo/electrum/master/pubkeys/ThomasV.asc && gpg --import ThomasV.asc)
+(electrum-venv) debuser@debianwsl:~$ gpg --verify Electrum-4.6.0.tar.gz.asc Electrum-4.6.0.tar.gz
+
+# install dependencies
+(electrum-venv) debuser@debianwsl:~$ sudo apt install libsecp256k1-dev build-essential autoconf automake libtool python3-cryptography python3-pyqt6
+
+# install electrum
+(electrum-venv) debuser@debianwsl:~$ pip install Electrum-4.6.0.tar.gz
+
+# extract so we can install the requirements
+(electrum-venv) debuser@debianwsl:~$ tar -xvf Electrum-4.6.0.tar.gz
+
+# install requirements
+(electrum-venv) debuser@debianwsl:~$ cd Electrum-4.6.0
+# general dependencies
+(electrum-venv) debuser@debianwsl:~/Electrum-4.6.0$ pip install -r contrib/requirements/requirements.txt
+# hardware dependencies (install libraries for various hardware wallets)
+(electrum-venv) debuser@debianwsl:~/Electrum-4.6.0$ pip install -r contrib/requirements/requirements-hw.txt
+(electrum-venv) debuser@debianwsl:~/Electrum-4.6.0$ cd ~
+(electrum-venv) debuser@debianwsl:~$ pip install Electrum-4.6.0.tar.gz
+
+# now finally run electrum
+# remember to run <code>source ~/electrum-venv/bin/activate</code> before running electrum from the terminal in future
+(electrum-venv) debuser@debianwsl:~$ electrum
+
+# the electrum GUI is now running from the virtual environment as a GUI application on Windows
+
+# Ledger
+debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
 ```
