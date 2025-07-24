@@ -2156,6 +2156,9 @@ C:\Windows\System32>usbipd attach --wsl --busid <your device bus id>
   usbipd: info: Using IP address <ip> to reach the host.
 ```
 
+
+
+
 On the debian terminal:
 ```console
 # install usbutils to assist connecting the hardware wallet
@@ -2170,6 +2173,10 @@ debuser@debianwsl:~$ lsusb
 debuser@debianwsl:~$ sudo apt install git pipx
 debuser@debianwsl:~$ pipx install poetry
 ```
+
+
+
+
 ### Trezor
 ```console
 debuser@debianwsl:~$ wget https://data.trezor.io/udev/51-trezor.rules
@@ -2178,7 +2185,11 @@ debuser@debianwsl:~$ sudo udevadm control --reload-rules
 debuser@debianwsl:~$ sudo udevadm trigger
 debuser@debianwsl:~$ sudo adduser $USER plugdev
 ```
-# Ledger
+
+
+
+
+### Ledger
 ```console
 debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
 ```
