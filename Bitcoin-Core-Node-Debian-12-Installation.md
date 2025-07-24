@@ -2175,6 +2175,9 @@ debuser@debianwsl:~$ sudo apt install git
 debuser@debianwsl:~$ sudo apt install pipx
 debuser@debianwsl:~$ pipx install poetry
 
+# Ledger
+debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
+
 # ensure ./local/bin is in the PATH environment variable, automatically add it if it is not
 debuser@debianwsl:~$ pipx ensurepath
 # close and re-open the terminal to make the path active
@@ -2231,7 +2234,4 @@ debuser@debianwsl:~$ source ~/electrum-venv/bin/activate
 (electrum-venv) debuser@debianwsl:~$ electrum
 
 # the electrum GUI is now running from the virtual environment as a GUI application on Windows
-
-# Ledger
-debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
 ```
