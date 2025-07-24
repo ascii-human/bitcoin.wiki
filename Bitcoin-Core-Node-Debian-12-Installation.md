@@ -2208,9 +2208,6 @@ debuser@debianwsl:~/trezor-firmware$ git submodule update --init --recursive
 # install the trezor libraries
 debuser@debianwsl:~/trezor-firmware$ poetry install
 
-# activate the environment
-debuser@debianwsl:~/trezor-firmware$ source ~/trezor-firmware/.venv/bin/activate
-
 debuser@debianwsl:~/trezor-firmware$ cd ~
 
 # create an electrum virtual environment
