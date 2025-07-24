@@ -2124,7 +2124,7 @@ When you run it, it will run within Debian WSL 2 as a GUI application in Windows
 
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/nautilus.png "Nautilus")
 
-## install Electrum Bitcoin Wallet
+## Install Electrum Bitcoin Wallet
 
 We will follow the installation guidelines and download files from electrum.org as advised to ensure the integrity of the files:
 
@@ -2224,7 +2224,7 @@ debuser@debianwsl:~$ source ~/electrum-venv/bin/activate
 (electrum-venv) debuser@debianwsl:~$ pip install Electrum-4.6.0.tar.gz
 
 # now finally run electrum
-# remember to run <code>source ~/electrum-venv/bin/activate</code> before running electrum from the terminal in future
+# remember to run 'source ~/electrum-venv/bin/activate' before running electrum from the terminal in future
 (electrum-venv) debuser@debianwsl:~$ electrum
 
 # the electrum GUI is now running from the virtual environment as a GUI application on Windows
