@@ -343,7 +343,6 @@ root@debnode:~$ systemctl status tor.service
 ```
 
 
-
 ### Check i2PD
 
 
@@ -564,6 +563,19 @@ root@debnode:~$ ln -s /home/electrs/electrs/target/release/electrs /usr/local/bi
 root@debnode:~$ apt install -y autoconf automake build-essential git libtool libgmp-dev libsqlite3-dev python3 python3-pip net-tools zlib1g-dev libsodium-dev gettext python3-venv
 ```
 
+#### Find Your TOR Address
+
+Your TOR address can be used later to access services on your node remotely.
+
+```console
+root@debnode:~$ cat /var/lib/tor/electrs/hostname
+# output should resemble the following:
+ ● tor.service - Anonymizing overlay network for TCP (multi-instance-master)
+     Loaded: loaded (/lib/systemd/system/tor.service; enabled; preset: enabled)
+     Active: active (exited) since Sun 2024-03-17 20:43:34 AEST; 3 days ago
+   Main PID: 11852 (code=exited, status=0/SUCCESS)
+        CPU: 1ms
+```
 
 
 ### 
@@ -1075,6 +1087,15 @@ root@debnode:~$ ufw status
   50002                      ALLOW       172.16.0.0/24              # Allow electrs from LAN
 ```
 
+#### Find Your Electrum Server TOR Address
+
+Your TOR address can be used later to access services on your node remotely.
+
+```console
+root@debnode:~$ cat /var/lib/tor/electrs/hostname
+# output should resemble the following:
+<tor address>.onion
+```
 
 
 ### Electrum on Windows
