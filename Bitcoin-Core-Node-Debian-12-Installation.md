@@ -21,12 +21,12 @@ This tutorial focuses on an intel PC install using a separate drive for the bitc
 
 ## Users
 
-Before you start, nominate usernames and their associated passwords.
+Before you start, nominate usernames and their associated passwords.  SSH login users will have passwords removed and will be replace with public/private keys.
 
 &lt;user> (nominated system user name)<br>
 &lt;password>
 
-_root_ (always use <code>su -</code> to go into root):</em><br>
+_root_:<br>
 &lt;password>
 
 Lightning Wallet HSM Encryption<br>
@@ -95,6 +95,9 @@ root@debnode:~$ systemctl <stop/start/restart/status> electrs.service
 root@debnode:~$ systemctl <stop/start/restart/status> lightningd.service
 root@debnode:~$ systemctl <stop/start/restart/status> btcrpcexplorer.service
 root@debnode:~$ systemctl <stop/start/restart/status> mempool.service
+root@debnode:~$ systemctl <stop/start/restart/status> tor.service
+root@debnode:~$ systemctl <stop/start/restart/status> i2pd.service
+root@debnode:~$ systemctl <stop/start/restart/status> nginx.service
 ```
 
 ### Force Wifi 5GHz
@@ -154,7 +157,7 @@ root@debnode:~$ apt install git
 root@debnode:~$ apt install gpg
 root@debnode:~$ apt install curl
 root@debnode:~$ apt install software-properties-common
-root@debnode:~$ apt install pthon3
+root@debnode:~$ apt install python3
 root@debnode:~$ apt install python3-launchpadlib
 ```
 
@@ -245,7 +248,7 @@ PasswordAuthentication no
 
 ```console
 # note the output
-root@debnode:~$ dpkg -print-architecture
+root@debnode:~$ dpkg --print-architecture
 
 root@debnode:~$ nano /etc/apt/sources.list.d/tor.list
 #change <architecture> to the output of print-architecture
@@ -330,7 +333,7 @@ root@debnode:~$ nginx -t
 
 
 ```console
-root@debnode:~$ systemctl status tor
+root@debnode:~$ systemctl status tor.service
 # output should resemble the following:
  ● tor.service - Anonymizing overlay network for TCP (multi-instance-master)
      Loaded: loaded (/lib/systemd/system/tor.service; enabled; preset: enabled)
@@ -787,8 +790,8 @@ bitcoin@debnode:~$ chmod 640 bitcoin.conf
 
 ```console
 # final check that the services are running as expected
-bitcoin@debnode:~$ systemctl status tor
-bitcoin@debnode:~$ systemctl status i2pd
+bitcoin@debnode:~$ systemctl status tor.service
+bitcoin@debnode:~$ systemctl status i2pd.service
 bitcoin@debnode:~$ bitcoind
 bitcoin@debnode:~$ tail -f debug.log
 # look for any errors, observe the blockchain sync progress
@@ -1963,8 +1966,8 @@ nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 
 # restart the nginx service:
-root@debnode:~$ systemctl restart nginx
-root@debnode:~$ systemctl status nginx
+root@debnode:~$ systemctl restart nginx.service
+root@debnode:~$ systemctl status nginx.service
 ```
 
 ###### Create the Mempool Service
