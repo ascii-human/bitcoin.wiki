@@ -488,6 +488,8 @@ Go to here to find the latest binaries:
 
 [Bitcoin Core Binaries](https://bitcoincore.org/bin/)
 
+Worthy of its own separate study, as a bitcoiner you decide on the bitcoin core version that both meets your needs and what you are prepared to support consensus-wise.  Consensus of sovereign individuals is the deciding factor of the Bitcoin protocol so you should be prepared to educate yourself on the nuances of Core releases, any potential controversies, key talking points, potential vulnerabilities (and their fixes), and desirable or undesirable longer term consequences of these individual releases.  This is fundamental to being your own bank and defining your own rules of engagement with your bank.  This differs from most traditional software where often the best practise is to remain up to date.  To put this into perspective, there are live nodes still running Core 0.5.4, we can't know what their motivations are but all the same they contribute to Bitcoin's consensus mechanism and will still be an effective self-hosted bank.  While there are many opinions on this, the only opinion that matters is your own and your participation in the network relies on the fundamental consensus rules set out by the Bitcoin protocol itself and agreed upon by participants to create the longest chain.
+
 
 ### Download, Verify and Install, Assuming Bitcoin v26.0 For Example
 
