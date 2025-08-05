@@ -69,6 +69,8 @@ Use Balena Etcher to write the image to a USB stick.
 
 ## General Notes on Debian 12
 
+Currently, after rebooting, services may take several minutes to successfully initialize.  Checking service status in the meantime can report errors or not running.  Ensure sufficient time is given for startup before proceeding to try to troubleshoot.
+
 ### System Power Commands
 
 ```console
@@ -840,10 +842,64 @@ bitcoin@debnode:~$ chmod g+rx /home/bitcoin
 
 ```console
 root@debnode:~$ bitcoin-cli stop
-root@debnode:~$ sudo nano /etc/systemd/system/bitcoind.service
+root@debnode:~$ nano /etc/systemd/system/bitcoind.service
 
 # paste contents from here:
 # bitcoind.service
+
+[Unit]
+Description=Bitcoin daemon
+After=network.target tor.service i2p.service
+
+[Service]
+
+# Service execution
+###################
+
+ExecStart=/usr/local/bin/bitcoind -daemon \
+                                  -pid=/run/bitcoind/bitcoind.pid \
+                                  -conf=/home/bitcoin/.bitcoin/bitcoin.conf \
+                                  -datadir=/home/bitcoin/.bitcoin \
+
+# Process management
+####################
+Type=forking
+PIDFile=/run/bitcoind/bitcoind.pid
+Restart=on-failure
+TimeoutSec=300
+RestartSec=30
+
+# Directory creation and permissions
+####################################
+User=bitcoin
+UMask=0027
+
+# /run/bitcoind
+RuntimeDirectory=bitcoind
+RuntimeDirectoryMode=0710
+
+# Hardening measures
+####################
+# Provide a private /tmp and /var/tmp.
+PrivateTmp=true
+
+# Mount /usr, /boot/ and /etc read-only for the process.
+ProtectSystem=full
+
+# Disallow the process and all of its children to gain
+# new privileges through execve().
+NoNewPrivileges=true
+
+# Use a new /dev namespace only populated with API pseudo devices
+# such as /dev/null, /dev/zero and /dev/random.
+PrivateDevices=true
+
+# Deny the creation of writable and executable memory mappings.
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
+
 
 # save and exit bitcoind.service
 
