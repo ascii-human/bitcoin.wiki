@@ -242,7 +242,7 @@ PasswordAuthentication no
 
 
 
-### Install the TOR daemon
+## Install the TOR daemon
 
 
 
