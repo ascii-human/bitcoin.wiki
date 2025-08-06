@@ -69,37 +69,37 @@ Use Balena Etcher to write the image to a USB stick.
 
 ## General Notes on Debian 12
 
-Currently, after rebooting, services may take several minutes to successfully initialize.  Checking service status in the meantime can report errors or not running.  Ensure sufficient time is given for startup before proceeding to try to troubleshoot.
+Currently, after rebooting, services may take several minutes to successfully initialize.  Checking service status in the meantime can report errors or not running.  Ensure sufficient time is given for startup before proceeding to try to troubleshoot.  An example error is access denied accessing .cookie in the bitcoin data root folder.  After startup services might not be able to read the .cookie until it has been recreated, then the service will resume as normal automatically.
 
 ### System Power Commands
 
 ```console
 # power off
-root@debnode:~$ systemctl poweroff
+root@debnode:~# systemctl poweroff
 
 # reboot
-root@debnode:~$ systemctl reboot
+root@debnode:~# systemctl reboot
 ```
 
 ### Services Commands
 
 ```console
 # reload the services configuration
-root@debnode:~$ systemctl daemon-reload
+root@debnode:~# systemctl daemon-reload
 
 # stop/start/display status of services
 
 # Note: When shutting down bitcoind.service, stop these other services first, otherwise their 
 # dependency on bitcoind.service will cause it to keep restarting while you are attempting maintenance.
 
-root@debnode:~$ systemctl <stop/start/restart/status> bitcoind.service
-root@debnode:~$ systemctl <stop/start/restart/status> electrs.service
-root@debnode:~$ systemctl <stop/start/restart/status> lightningd.service
-root@debnode:~$ systemctl <stop/start/restart/status> btcrpcexplorer.service
-root@debnode:~$ systemctl <stop/start/restart/status> mempool.service
-root@debnode:~$ systemctl <stop/start/restart/status> tor.service
-root@debnode:~$ systemctl <stop/start/restart/status> i2pd.service
-root@debnode:~$ systemctl <stop/start/restart/status> nginx.service
+root@debnode:~# systemctl <stop/start/restart/status> bitcoind.service
+root@debnode:~# systemctl <stop/start/restart/status> electrs.service
+root@debnode:~# systemctl <stop/start/restart/status> lightningd.service
+root@debnode:~# systemctl <stop/start/restart/status> btcrpcexplorer.service
+root@debnode:~# systemctl <stop/start/restart/status> mempool.service
+root@debnode:~# systemctl <stop/start/restart/status> tor.service
+root@debnode:~# systemctl <stop/start/restart/status> i2pd.service
+root@debnode:~# systemctl <stop/start/restart/status> nginx.service
 ```
 
 ### Force Wifi 5GHz
@@ -108,13 +108,13 @@ This is more a sideline configuration if your network and your computer supports
 
 ```console
 # check that your wifi device has the disable_11ax capability:
-root@debnode:~$ modinfo -p iwlwifi
+root@debnode:~# modinfo -p iwlwifi
 
 # you should expect to see similar to the following at the end of the output, otherwise don't proceed further:
 disable_11ax:Disable HE capabilities (default: false) (bool)
 
 # edit the iwlwifi configuration to set disable_11ax to 1:
-root@debnode:~$ nano /etc/modprobe.d/iwlwifi.conf
+root@debnode:~# nano /etc/modprobe.d/iwlwifi.conf
 
 # add this configuration and save the file:
 options iwlwifi disable_11ax=1
@@ -134,7 +134,7 @@ On the host computer that will be used to remotely operate the node, open two in
 
 ```console
 user@debnode:~$ su -
-root@debnode:~$ <commands>
+root@debnode:~# <commands>
 ```
 
 
@@ -145,22 +145,6 @@ And the user instance:
 
 ```console
 user@debnode:~$ user commands
-```
-
-
-
-### Install GPG
-
-
-
-```console
-root@debnode:~$ apt update
-root@debnode:~$ apt install git
-root@debnode:~$ apt install gpg
-root@debnode:~$ apt install curl
-root@debnode:~$ apt install software-properties-common
-root@debnode:~$ apt install python3
-root@debnode:~$ apt install python3-launchpadlib
 ```
 
 
@@ -176,15 +160,29 @@ root@debnode:~$ apt install python3-launchpadlib
 Your system will need to be kept up to date to continue installing packages and to keep your node secure.  If packages fail to install, as well as being a regular maintenance routine, perform and update and upgrade.
 
 ```console
-root@debnode:~$ apt update
+root@debnode:~# apt update
 
 # it is possible you may see a signature verification error from an expired signature, beginning with this:
 # An error occurred during the signature verification
 # you may need to update the expired key, see the relevant services section below relating to retrieving the current key, starting with the command:
 # wget -qO- 
 
-root@debnode:~$ apt upgrade
+root@debnode:~# apt upgrade
 ```
+
+### Install GPG
+
+
+
+```console
+root@debnode:~# apt install -y git \
+  gpg \
+  curl \
+  software-properties-common \
+  python3 \
+  python3-launchpadlib
+```
+
 
 
 ### Only allow SSH from the local network
@@ -192,11 +190,11 @@ root@debnode:~$ apt upgrade
 
 
 ```console
-root@debnode:~$ apt install ufw
-root@debnode:~$ # use your ip 1st 3 digit sets:
-root@debnode:~$ ufw allow from <ip1.ip2.ip3.0/24> to any port ssh comment 'Allow SSH for LAN'
-root@debnode:~$ ufw enable
-root@debnode:~$ ufw status
+root@debnode:~# apt install -y ufw
+root@debnode:~# # use your ip 1st 3 digit sets:
+root@debnode:~# ufw allow from <ip1.ip2.ip3.0/24> to any port ssh comment 'Allow SSH for LAN'
+root@debnode:~# ufw enable
+root@debnode:~# ufw status
 ```
 
 
@@ -206,9 +204,9 @@ root@debnode:~$ ufw status
 
 
 ```console
-root@debnode:~$ apt install fail2ban
-root@debnode:~$ cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
-root@debnode:~$ nano /etc/fail2ban/jail.local
+root@debnode:~# apt install -y fail2ban
+root@debnode:~# cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+root@debnode:~# nano /etc/fail2ban/jail.local
 
 #towards the end of the file is an uncommented [sshd] section
 [sshd]
@@ -221,10 +219,10 @@ backend=systemd
 
 #save and exit
 
-root@debnode:~$ systemctl restart fail2ban
+root@debnode:~# systemctl restart fail2ban
 
 #observe this output for errors:
-root@debnode:~$ systemctl status fail2ban
+root@debnode:~# systemctl status fail2ban
 ```
 
 
@@ -232,7 +230,7 @@ root@debnode:~$ systemctl status fail2ban
 ### Disable tunneled clear text passwords
 
 ```console
-root@debnode:~$ nano /etc/ssh/sshd_config
+root@debnode:~# nano /etc/ssh/sshd_config
 
 #use ctrl-w to find PasswordAuthentication, uncomment it and change it to no:
 PasswordAuthentication no
@@ -250,19 +248,19 @@ PasswordAuthentication no
 
 ```console
 # note the output
-root@debnode:~$ dpkg --print-architecture
+root@debnode:~# dpkg --print-architecture
 
-root@debnode:~$ nano /etc/apt/sources.list.d/tor.list
+root@debnode:~# nano /etc/apt/sources.list.d/tor.list
 #change <architecture> to the output of print-architecture
 deb     [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org bookworm main
 deb-src [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.gpg] https://deb.torproject.org/torproject.org bookworm main
 
 # save and exit tor.list
 
-root@debnode:~$ wget -qO- https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | gpg --dearmor | tee /usr/share/keyrings/tor-archive-keyring.gpg >/dev/null
+root@debnode:~# wget -qO- https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | gpg --dearmor | tee /usr/share/keyrings/tor-archive-keyring.gpg >/dev/null
 
-root@debnode:~$ apt update
-root@debnode:~$ apt install tor deb.torproject.org-keyring
+root@debnode:~# apt update
+root@debnode:~# apt install -y tor deb.torproject.org-keyring
 ```
 
 
@@ -271,11 +269,8 @@ root@debnode:~$ apt install tor deb.torproject.org-keyring
 
 
 ```console
-root@debnode:~$ apt install python3-launchpadlib
-root@debnode:~$ apt-get install apt-transport-https
-root@debnode:~$ apt-get update
-root@debnode:~$ apt install i2pd
-root@debnode:~$ systemctl enable i2pd
+root@debnode:~# apt install -y python3-launchpadlib apt-transport-https i2pd
+root@debnode:~# systemctl enable i2pd
 ```
 
 
@@ -288,8 +283,8 @@ root@debnode:~$ systemctl enable i2pd
 
 
 ```console
-root@debnode:~$ apt install nginx-extras
-root@debnode:~$ nano /etc/nginx/nginx.conf
+root@debnode:~# apt install -y nginx-extras
+root@debnode:~# nano /etc/nginx/nginx.conf
 
 # remove all the existing config and replace it with the following:
 user www-data;
@@ -314,12 +309,12 @@ stream {
 }
 # save and exit nginx.conf
 
-root@debnode:~$ openssl req -x509 -newkey rsa:4096 -days 365 -keyout /etc/ssl/private/nginx.key -out /etc/ssl/certs/nginx.crt -nodes -subj "/CN=localhost"
+root@debnode:~# openssl req -x509 -newkey rsa:4096 -days 365 -keyout /etc/ssl/private/nginx.key -out /etc/ssl/certs/nginx.crt -nodes -subj "/CN=localhost"
 
-root@debnode:~$ nginx -s reload
-root@debnode:~$ service nginx restart
+root@debnode:~# nginx -s reload
+root@debnode:~# service nginx restart
 
-root@debnode:~$ nginx -t
+root@debnode:~# nginx -t
 # output should be similar to the following:
   nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
   nginx: configuration file /etc/nginx/nginx.conf test is successful
@@ -335,7 +330,7 @@ root@debnode:~$ nginx -t
 
 
 ```console
-root@debnode:~$ systemctl status tor.service
+root@debnode:~# systemctl status tor.service
 # output should resemble the following:
  ● tor.service - Anonymizing overlay network for TCP (multi-instance-master)
      Loaded: loaded (/lib/systemd/system/tor.service; enabled; preset: enabled)
@@ -350,7 +345,7 @@ root@debnode:~$ systemctl status tor.service
 
 
 ```console
-root@debnode:~$ systemctl status i2pd.service
+root@debnode:~# systemctl status i2pd.service
 # output should resemble the following:
 ● i2pd.service - I2P Router written in C++
      Loaded: loaded (/lib/systemd/system/i2pd.service; enabled; preset: enabled)
@@ -377,7 +372,7 @@ lines 1-14/14 (END)
 
 
 ```console
-root@debnode:~$ systemctl status nginx.service
+root@debnode:~# systemctl status nginx.service
 
 # output should resemble the following:
 ● nginx.service - A high performance web server and a reverse proxy server
@@ -407,12 +402,12 @@ Mar 21 19:09:16 debnode systemd[1]: Started nginx.service - A high performance w
 
 
 ```console
-root@debnode:~$ adduser -disabled-password -gecos "" bitcoin
-root@debnode:~$ adduser -disabled-password -gecos "" electrs
-root@debnode:~$ adduser -disabled-password -gecos "" lightning
-root@debnode:~$ adduser -disabled-password -gecos "" rtl
-root@debnode:~$ adduser -disabled-password -gecos "" btcrpcexplorer
-root@debnode:~$ adduser -disabled-password -gecos "" mempool
+root@debnode:~# adduser -disabled-password -gecos "" bitcoin
+root@debnode:~# adduser -disabled-password -gecos "" electrs
+root@debnode:~# adduser -disabled-password -gecos "" lightning
+root@debnode:~# adduser -disabled-password -gecos "" rtl
+root@debnode:~# adduser -disabled-password -gecos "" btcrpcexplorer
+root@debnode:~# adduser -disabled-password -gecos "" mempool
 ```
 
 
@@ -453,10 +448,10 @@ On the client:
 
 
 ```console
-root@debnode:~$ cd /home/electrs
-root@debnode:~$ mkdir .ssh
-root@debnode:~$ cd .ssh
-root@debnode:~$ nano authorized_keys
+root@debnode:~# cd /home/electrs
+root@debnode:~/home/electrs# mkdir .ssh
+root@debnode:~/home/electrs# cd .ssh
+root@debnode:~/home/electrs/.ssh# nano authorized_keys
 # paste the public key copied from the putty key generator text field
 # save and exit the authorized_keys file
 ```
@@ -470,18 +465,26 @@ Set the auto login username under Connection->Data:
 Now when you open the connection it will be logged in as user electrs.  Repeat this for the other users **including the &lt;user> and root accounts**.  Later, we will login as those users via public/private keys in order to setup their respective services.
 
 
-#### Set Root Colors
+#### Set Root Terminal Colors
 
-By default root colors won't display in the shell for root, so change the root shell default config:
+By default root terminal colors won't display in the shell for root, so change the root shell default config:
 
 ```console
-root@debnode:~$ nano .bashrc
+root@debnode:~# nano ~/.bashrc
 ```
 
 Uncomment the options under the instruction that looks like:
 
 ```console
 # You may uncomment the following lines if you want `ls' to be colorized:
+```
+
+#### Set Other User Terminal Colors
+
+Very similar to root, login as the user and edit ~/.bashrc and uncomment this line:
+
+```console
+force_color_prompt=yes
 ```
 
 ## Install Bitcoin Core
@@ -530,7 +533,7 @@ user@debnode:~$ tar -xzf bitcoin-26.0-x86_64-linux-gnu.tar.gz
 
 
 ```console
-root@debnode:~$ cp /home/<user>/bitcoin-26.0/bin/* /usr/local/bin
+root@debnode:~# cp /home/<user>/bitcoin-26.0/bin/* /usr/local/bin
 ```
 
 ```console
@@ -545,7 +548,7 @@ user@debnode:~$ bitcoind --version
 
 
 ```console
-root@debnode:~$ apt install cargo clang cmake
+root@debnode:~# apt install -y cargo clang cmake
 ```
 
 ```console
@@ -553,18 +556,32 @@ electrs@debnode:~$ git clone https://github.com/romanz/electrs.git
 electrs@debnode:~$ curl https://romanzey.de/pgp.txt | gpg --import
 
 electrs@debnode:~$ cd electrs
-electrs@debnode:~$ git tag | sort -V
+electrs@debnode:~/electrs$ git tag | sort -V
 
-electrs@debnode:~$ git checkout v0.10.4 # or latest version
-electrs@debnode:~$ git verify-tag v0.10.4
+electrs@debnode:~/electrs$ git checkout v0.10.4 # or latest version
+electrs@debnode:~/electrs$ git verify-tag v0.10.4
 
-electrs@debnode:~$ cargo build --locked --release
+electrs@debnode:~/electrs$ cargo build --locked --release
 ```
 
 ```console
-root@debnode:~$ ln -s /home/electrs/electrs/target/release/electrs /usr/local/bin/electrs
+root@debnode:~# ln -s /home/electrs/electrs/target/release/electrs /usr/local/bin/electrs
 
-root@debnode:~$ apt install -y autoconf automake build-essential git libtool libgmp-dev libsqlite3-dev python3 python3-pip net-tools zlib1g-dev libsodium-dev gettext python3-venv
+root@debnode:~# apt install -y \
+  autoconf \
+  automake \
+  build-essential \
+  git \
+  libtool \
+  libgmp-dev \
+  libsqlite3-dev \
+  python3 \
+  python3-pip \
+  net-tools \
+  zlib1g-dev \
+  libsodium-dev \
+  gettext \
+  python3-venv
 ```
 
 
@@ -586,19 +603,19 @@ lightning@debnode:~$ curl https://raw.githubusercontent.com/ElementsProject/ligh
 
 lightning@debnode:~$ cd lightning
 
-lightning@debnode:~$ git tag | sort -V
-lightning@debnode:~$ git checkout v24.02.1 # replace with latest version
+lightning@debnode:~/lightning$ git tag | sort -V
+lightning@debnode:~/lightning$ git checkout v24.02.1 # replace with latest version
 
-lightning@debnode:~$ git verify-tag v24.02.1
-lightning@debnode:~$ gpg --receive-keys <RSA key from previous command>
+lightning@debnode:~/lightning$ git verify-tag v24.02.1
+lightning@debnode:~/lightning$ gpg --receive-keys <RSA key from previous command>
 
-lightning@debnode:~$ curl -sSL https://install.python-poetry.org | python3 -
-lightning@debnode:~$ . .profile
-lightning@debnode:~$ poetry -version
+lightning@debnode:~/lightning$ curl -sSL https://install.python-poetry.org | python3 -
+lightning@debnode:~/lightning$ . .profile
+lightning@debnode:~/lightning$ poetry -version
 
-lightning@debnode:~$ poetry install
-lightning@debnode:~$ ./configure
-lightning@debnode:~$ poetry run make
+lightning@debnode:~/lightning$ poetry install
+lightning@debnode:~/lightning$ ./configure
+lightning@debnode:~/lightning$ poetry run make
 ```
 
 ```console
@@ -607,7 +624,7 @@ root@debnode:~$ ln -s /home/lightning/lightning/cli/lightning-cli /usr/local/bin
 root@debnode:~$ ln -s /home/lightning/lightning/tools/hsmtool /usr/local/bin/hsmtools
 
 root@debnode:~$ curl -sL https://deb.nodesource.com/setup_18.x | bash -
-root@debnode:~$ apt install nodejs
+root@debnode:~$ apt install -y nodejs
 ```
 
 
@@ -624,15 +641,15 @@ Re-open the putty lightning session.
 ```console
 lightning@debnode:~$ git clone https://github.com/Ride-The-Lightning/c-lightning-REST.git
 lightning@debnode:~$ curl https://keybase.io/suheb/pgp_keys.asc | gpg --import
-lightning@debnode:~$ cd c-lightning-REST/
+lightning@debnode:~$ cd c-lightning-REST
 
-lightning@debnode:~$ git tag | sort -V
+lightning@debnode:~/c-lightning-REST$ git tag | sort -V
 
 # substitute with latest version
-lightning@debnode:~$ git checkout v0.10.7
-lightning@debnode:~$ git verify-tag v0.10.7
+lightning@debnode:~/c-lightning-REST$ git checkout v0.10.7
+lightning@debnode:~/c-lightning-REST$ git verify-tag v0.10.7
 
-lightning@debnode:~$ npm install
+lightning@debnode:~/c-lightning-REST$ npm install
 ```
 
 
@@ -641,13 +658,13 @@ rtl@debnode:~$ git clone https://github.com/Ride-The-Lightning/RTL.git
 rtl@debnode:~$ curl https://keybase.io/suheb/pgp_keys.asc | gpg --import
 
 rtl@debnode:~$ cd RTL
-rtl@debnode:~$ git tag | sort -V
+rtl@debnode:~/RTL$ git tag | sort -V
 
-rtl@debnode:~$ # substitute with latest version
-rtl@debnode:~$ git checkout v0.15.0
-rtl@debnode:~$ git verify-tag v0.15.0
+# substitute with latest version
+rtl@debnode:~/RTL$ git checkout v0.15.0
+rtl@debnode:~/RTL$ git verify-tag v0.15.0
 
-rtl@debnode:~$ npm install --only-prod --legacy-peer-deps
+rtl@debnode:~/RTL$ npm install --only-prod --legacy-peer-deps
 ```
 
 ```console
@@ -677,7 +694,7 @@ user@debnode:~$ ls -l /usr/local/bin
 ### Allow the bitcoin user to access tor
 
 ```console
-root@debnode:~$ nano /etc/tor/torrc
+root@debnode:~# nano /etc/tor/torrc
 
 # add the following lines to the end of torrc:
 ControlPort 9051
@@ -686,19 +703,19 @@ CookieAuthFileGroupReadable 1
 
 # save and exit torrc
 
-root@debnode:~$ adduser bitcoin debian-tor
-root@debnode:~$ systemctl restart tor@default
+root@debnode:~# adduser bitcoin debian-tor
+root@debnode:~# systemctl restart tor@default
 
 # using a separate drive for the blockchain with a 2TB partition available (for example) at sda1
-root@debnode:~$ fdisk -l
+root@debnode:~# fdisk -l
 # in this case our blockchain drive is listed as /dev/sda1
 # for consistency with documentation, place the blockchain in
 # /home/bitcoin/.bitcoin
-root@debnode:~$ mkdir /home/bitcoin/.bitcoin
-root@debnode:~$ mount /dev/sda1 /home/bitcoin/.bitcoin
+root@debnode:~# mkdir /home/bitcoin/.bitcoin
+root@debnode:~# mount /dev/sda1 /home/bitcoin/.bitcoin
 
 # persist the mount for future reboots
-root@debnode:~$ nano /etc/fstab
+root@debnode:~# nano /etc/fstab
 # add these lines to the end, substitute sda1 with the drive you mounted
 #device        mountpoint             fstype    options  dump   fsck
 /dev/sda1    /home/bitcoin/.bitcoin    ext4    defaults    0    1
@@ -706,7 +723,7 @@ root@debnode:~$ nano /etc/fstab
 # save and exit fstab
 
 # set ownership to the bitcoin group
-root@debnode:~$ chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
+root@debnode:~# chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
 ```
 
 
@@ -722,20 +739,20 @@ root@debnode:~$ chown -R bitcoin:bitcoin /home/bitcoin/.bitcoin
 bitcoin@debnode:~$ chmod 750 .bitcoin/
 bitcoin@debnode:~$ cd .bitcoin
 
-bitcoin@debnode:~$ wget https://raw.githubusercontent.com/bitcoin/bitcoin/master/share/rpcauth/rpcauth.py
+bitcoin@debnode:~/.bitcoin$ wget https://raw.githubusercontent.com/bitcoin/bitcoin/master/share/rpcauth/rpcauth.py
 
-bitcoin@debnode:~$ python3 rpcauth.py bitcoin
+bitcoin@debnode:~/.bitcoin$ python3 rpcauth.py bitcoin
 # copy all the output to the clipboard, including the line 'String to be appended to bitcoin.conf'
 
-bitcoin@debnode:~$ nano rpcauth.passwd
+bitcoin@debnode:~/.bitcoin$ nano rpcauth.passwd
 # paste the contents of the clipboard
 # save and close rpcauth.passwd
 
-bitcoin@debnode:~$ rm rpcauth.py
+bitcoin@debnode:~/.bitcoin$ rm rpcauth.py
 
-bitcoin@debnode:~$ chmod 400 rpcauth.passwd
+bitcoin@debnode:~/.bitcoin$ chmod 400 rpcauth.passwd
 
-bitcoin@debnode:~$ ls -la
+bitcoin@debnode:~/.bitcoin$ ls -la
 # rpcauth.passwd should now look like:
   -r-------- 1 bitcoin bitcoin      153 Mar 24 13:30 rpcauth.passwd
 ```
@@ -746,7 +763,7 @@ bitcoin@debnode:~$ ls -la
 
 
 ```console
-bitcoin@debnode:~$ nano bitcoin.conf
+bitcoin@debnode:~/.bitcoin$ nano bitcoin.conf
 # paste the following:
 server=1
 daemon=1
@@ -784,7 +801,7 @@ startupnotify=chmod g+r /home/bitcoin/.bitcoin/.cookie
 
 # save and exit bitcoin.conf
 
-bitcoin@debnode:~$ chmod 640 bitcoin.conf
+bitcoin@debnode:~/.bitcoin$ chmod 640 bitcoin.conf
 ```
 
 
@@ -841,8 +858,8 @@ bitcoin@debnode:~$ chmod g+rx /home/bitcoin
 
 
 ```console
-root@debnode:~$ bitcoin-cli stop
-root@debnode:~$ nano /etc/systemd/system/bitcoind.service
+root@debnode:~# bitcoin-cli stop
+root@debnode:~# nano /etc/systemd/system/bitcoind.service
 
 # paste contents from here:
 # bitcoind.service
@@ -903,8 +920,8 @@ WantedBy=multi-user.target
 
 # save and exit bitcoind.service
 
-root@debnode:~$ systemctl start bitcoind.service
-root@debnode:~$ systemctl status bitcoind.service
+root@debnode:~# systemctl start bitcoind.service
+root@debnode:~# systemctl status bitcoind.service
 # expected output should resemble the following:
   ● bitcoind.service - Bitcoin daemon
      Loaded: loaded (/etc/systemd/system/bitcoind.service; disabled; preset: enabled)
@@ -917,12 +934,12 @@ root@debnode:~$ systemctl status bitcoind.service
     CGroup: /system.slice/bitcoind.service
              └─51623 /usr/local/bin/bitcoind -daemon -pid=/run/bitcoind/bitcoind.pid -conf=/home/bitcoin/.bitcoin/bitcoin.conf -datadir=/home/bitcoin/.bitcoin
 
-root@debnode:~$ journalctl -fu bitcoind
+root@debnode:~# journalctl -fu bitcoind
 
 # you can also verify the service is running as user bitcoin:
-root@debnode:~$ systemctl show -pUser,UID bitcoind.service
+root@debnode:~# systemctl show -pUser,UID bitcoind.service
 # add <user> to group bitcoin
-root@debnode:~$ adduser <user> bitcoin
+root@debnode:~# adduser <user> bitcoin
 ```
 
 
@@ -942,13 +959,12 @@ user@debnode:~$ tail /etc/group
 
 ```console
 # allow <user> to read bitcoin.conf
-root@debnode:~$ chmod 660 /home/bitcoin/.bitcoin/bitcoin.conf
+root@debnode:~# chmod 660 /home/bitcoin/.bitcoin/bitcoin.conf
 ```
 
 
 
 ```console
-user@debnode:~$ cd ~
 user@debnode:~$ bitcoin-cli -getinfo
 # expected output should resemble the following:
   error: Could not locate RPC credentials. No authentication cookie could be found, and
@@ -988,7 +1004,7 @@ user@debnode:~$ bitcoin-cli -getinfo
 
 
 ```console
-root@debnode:~$ adduser electrs bitcoin
+root@debnode:~# adduser electrs bitcoin
 ```
 
 ```console
@@ -1034,8 +1050,8 @@ electrs@debnode:~$ ln -s /home/bitcoin/.bitcoin/electrsdb ./.electrs/db
 
 
 ```console
-root@debnode:~$ chown -R :bitcoin /home/bitcoin/.bitcoin/electrsdb
-root@debnode:~$ chmod -R 770 /home/bitcoin/.bitcoin/electrsdb
+root@debnode:~# chown -R :bitcoin /home/bitcoin/.bitcoin/electrsdb
+root@debnode:~# chmod -R 770 /home/bitcoin/.bitcoin/electrsdb
 ```
 
 
@@ -1052,9 +1068,9 @@ electrs@debnode:~$ electrs --conf .electrs/electrs.conf
 #### Electrum Server Reverse Proxy Configuration for Nginx
 
 ```console
-root@debnode:~$ cd /etc/nginx
-root@debnode:~$ mkdir streams-enabled
-root@debnode:~$ nano streams-enabled/electrs.conf
+root@debnode:~# cd /etc/nginx
+root@debnode:/etc/nginx# mkdir streams-enabled
+root@debnode:/etc/nginx# nano streams-enabled/electrs.conf
 
 # add this to electrs.conf
 upstream electrs {
@@ -1067,16 +1083,16 @@ server {
 }
 # save and exit electrs.conf
 
-root@debnode:~$ nginx -t
+root@debnode:/etc/nginx# nginx -t
 # output should resemble the following:
     nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
     nginx: configuration file /etc/nginx/nginx.conf test is successful
 
-root@debnode:~$ systemctl restart nginx.service
+root@debnode:/etc/nginx# systemctl restart nginx.service
 
-root@debnode:~$ cd
+root@debnode:/etc/nginx# cd
 
-root@debnode:~$ nano /etc/systemd/system/electrs.service
+root@debnode:~# nano /etc/systemd/system/electrs.service
 
 # copy the content from here
 # save and exit electrs.service
@@ -1087,8 +1103,8 @@ root@debnode:~$ nano /etc/systemd/system/electrs.service
 #### Enable and Start Electrum Server Service
 
 ```console
-root@debnode:~$ systemctl enable electrs.service
-root@debnode:~$ systemctl start electrs.service
+root@debnode:~# systemctl enable electrs.service
+root@debnode:~# systemctl start electrs.service
 # output should resemble the following:
     ● electrs.service - Electrs daemon
      Loaded: loaded (/etc/systemd/system/electrs.service; enabled; preset: 
@@ -1121,8 +1137,8 @@ electrs@debnode:~$ lsof -i -P -n | grep LISTEN
 ```
 
 ```console
-root@debnode:~$ ufw allow from 172.16.0.0/24 to any port 50002 comment 'Allow electrs from LAN'
-root@debnode:~$ ufw status
+root@debnode:~# ufw allow from 172.16.0.0/24 to any port 50002 comment 'Allow electrs from LAN'
+root@debnode:~# ufw status
 # output should resemble the following
   Status: active
   To                         Action      From
@@ -1136,7 +1152,7 @@ root@debnode:~$ ufw status
 Your TOR address can be used later to access services on your node remotely.
 
 ```console
-root@debnode:~$ cat /var/lib/tor/electrs/hostname
+root@debnode:~# cat /var/lib/tor/electrs/hostname
 # output should resemble the following:
 <tor address>.onion
 ```
@@ -1163,9 +1179,9 @@ You should now be able to see the details of your wallet
 
 
 ```console
-root@debnode:~$ adduser lightning bitcoin
-root@debnode:~$ adduser lightning debian-tor
-root@debnode:~$ ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
+root@debnode:~# adduser lightning bitcoin
+root@debnode:~# adduser lightning debian-tor
+root@debnode:~# ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
 ```
 
 
@@ -1242,10 +1258,10 @@ lightning@debnode:~$ lightning-cli getinfo
 lightning@debnode:~$ lightning-cli stop
 lightning@debnode:~$ cd .lightning/bitcoin
 
-lightning@debnode:~$ hsmtools encrypt hsm_secret
+lightning@debnode:~/.lightning/bitcoin$ hsmtools encrypt hsm_secret
 
-lightning@debnode:~$ cd ..
-lightning@debnode:~$ nano config
+lightning@debnode:~/.lightning/bitcoin$ cd ..
+lightning@debnode:~/.lightning$ nano config
 
 # add the following to the end of config:
 # wallet
@@ -1268,7 +1284,7 @@ lightning-cli stop
 
 
 ```console
-lightning@debnode:~$ cd ~
+lightning@debnode:~/.lightning$ cd ~
 lightning@debnode:~$ nano .cln-passwd
 # enter the hsm_secret passphrase
 # save and exit .cln-passwd
@@ -1279,7 +1295,7 @@ lightning@debnode:~$ chmod 400 .cln-passwd
 
 
 ```console
-root@debnode:~$ nano /etc/systemd/system/lightningd.service
+root@debnode:~# nano /etc/systemd/system/lightningd.service
 
 # copy and paste the sample configuration:
 [Unit]
@@ -1322,9 +1338,9 @@ WantedBy=multi-user.target
 
 # this first phase of setting up the service demonstrates a failure due to no encryption password provided
 
-root@debnode:~$ systemctl enable lightningd.service
-root@debnode:~$ systemctl start lightningd.service
-root@debnode:~$ systemctl status lightningd.service
+root@debnode:~# systemctl enable lightningd.service
+root@debnode:~# systemctl start lightningd.service
+root@debnode:~# systemctl status lightningd.service
 # output should resemble the following:
 ● lightningd.service - CLN daemon
      Loaded: loaded (/etc/systemd/system/lightningd.service; enabled; preset: enabled)
@@ -1351,7 +1367,7 @@ root@debnode:~$ systemctl status lightningd.service
              ├─63317 /home/lightning/lightning/plugins/sql
 
 
-root@debnode:~$ journalctl -fu lightningd
+root@debnode:~# journalctl -fu lightningd
 ```
 
 ```console
@@ -1364,8 +1380,8 @@ lightning@debnode:~$ lightning-cli getinfo
 
 
 ```console
-root@debnode:~$ adduser <user> lightning
-root@debnode:~$ ln -s /home/lightning/.lightning /home/<user>/.lightning
+root@debnode:~# adduser <user> lightning
+root@debnode:~# ln -s /home/lightning/.lightning /home/<user>/.lightning
 ```
 
 ```console
@@ -1376,8 +1392,8 @@ user@debnode:~$ lightning-cli --help
 
 
 ```console
-root@debnode:~$ systemctl stop lightningd.service
-root@debnode:~$ nano /etc/systemd/system/lightningd.service
+root@debnode:~# systemctl stop lightningd.service
+root@debnode:~# nano /etc/systemd/system/lightningd.service
 ```
 
 Modify ExecStart to allow access for group members to /home/lightning/lightning/lightning-rpc:
@@ -1392,11 +1408,11 @@ ExecStart=/bin/sh -c ' (cat /home/lightning/.cln-passwd;echo;cat /home/lightning
 
 # save and exit lightningd.service
 
-root@debnode:~$ systemctl daemon-reload
-root@debnode:~$ systemctl start lightningd.service
+root@debnode:~# systemctl daemon-reload
+root@debnode:~# systemctl start lightningd.service
 
 # give group users access to /home/lightning/.lightning/bitcoin
-root@debnode:~$ chmod g+rx /home/lightning/.lightning/bitcoin
+root@debnode:~# chmod g+rx /home/lightning/.lightning/bitcoin
 ```
 
 Test access:
@@ -1424,7 +1440,7 @@ lightning@debnode:~/.lightning$ chmod 660 lightning.log
 
 ```console
 rtl@debnode:~$ cd RTL
-rtl@bitcorn:~/RTL$ nano RTL-Config.json
+rtl@debnode:~/RTL$ nano RTL-Config.json
 ```
 
 Enter the RTL config, nominating your own password for multiPass and save & exit the file:
@@ -1465,36 +1481,36 @@ Enter the RTL config, nominating your own password for multiPass and save & exit
 Setup the backup directory:
 
 ```console
-rtl@bitcorn:~/RTL$ cd
-rtl@bitcorn:~$ mkdir backup-rtl
+rtl@debnode:~/RTL$ cd
+rtl@debnode:~$ mkdir backup-rtl
 ```
 
 Copy the REST server macaroon to avoid permissions to that location:
 
 ```console
-root@debnode:~$ cp /home/lightning/.lightning/plugins-available/c-lightning-REST/certs/access.macaroon /home/rtl
-root@bitcorn:~# cd /home/rtl
-root@bitcorn:/home/rtl$ chown rtl:rtl access.macaroon
+root@debnode:~# cp /home/lightning/.lightning/plugins-available/c-lightning-REST/certs/access.macaroon /home/rtl
+root@debnode:~# cd /home/rtl
+root@debnode:/home/rtl# chown rtl:rtl access.macaroon
 ```
 
 Restrict macaroon file access to the owner:
 
 ```console
-root@bitcorn:/home/rtl$ chmod 400 /home/lightning/.lightning/plugins-available/c-lightning-REST/certs/access.macaroon
-root@bitcorn:/home/rtl$ chmod 400 /home/rtl/access.macaroon
+root@debnode:/home/rtl# chmod 400 /home/lightning/.lightning/plugins-available/c-lightning-REST/certs/access.macaroon
+root@debnode:/home/rtl# chmod 400 /home/rtl/access.macaroon
 ```
 
 Install the CLNRest plugin to core lightning:
 
 ```console
 # installing the plugin with --break-system-packages is less than ideal but is a placeholder for now
-lightning@debnode:~$ pip install -r ./lightning/plugins/clnrest/requirements.txt --break-system-packages
+lightning@debnode:~/.lightning$ pip install -r ./lightning/plugins/clnrest/requirements.txt --break-system-packages
 ```
 
 ```console
-root@debnode:~$ systemctl stop lightningd
-root@debnode:~$ systemctl daemon-reload
-root@debnode:~$ systemctl start lightningd
+root@debnode:~/home/rtl# systemctl stop lightningd
+root@debnode:~/home/rtl# systemctl daemon-reload
+root@debnode:~/home/rtl# systemctl start lightningd
 ```
 
 
@@ -1503,7 +1519,7 @@ root@debnode:~$ systemctl start lightningd
 #### Add btcrpcexplorer User to the bitcoin Group
 
 ```console
-root@debnode:~$ adduser btcrpcexplorer bitcoin
+root@debnode:~/home/rtl# adduser btcrpcexplorer bitcoin
 ```
 
 #### Symbolically Link the .bitcoin Directory
@@ -1519,14 +1535,14 @@ Temporarily set the version to the latest github release (https://github.com/jan
 ```console
 btcrpcexplorer@debnode:~$ VERSION=3.4.0
 btcrpcexplorer@debnode:~$ cd btc-rpc-explorer
-btcrpcexplorer@debnode:~$ npm install
+btcrpcexplorer@debnode:~/btc-rpc-explorer$ npm install
 ```
 
 #### Create the .env Configuration File
 
 ```console
-btcrpcexplorer@debnode:~$ cp .env-sample .env
-btcrpcexplorer@debnode:~$ nano .env
+btcrpcexplorer@debnode:~/btc-rpc-explorer$ cp .env-sample .env
+btcrpcexplorer@debnode:~/btc-rpc-explorer$ nano .env
 ```
 
 Uncomment and modify these lines as required:
@@ -1558,7 +1574,7 @@ BTCEXP_BASIC_AUTH_PASSWORD=my_secure_password
 Setup the NGINX reverse proxy configuration for routing encrypted HTTPS traffic external to the node internally to BTC RPC Explorer:
 
 ```console
-root@debnode:~$ nano /etc/nginx/streams-enabled/btcrpcexplorer-reverse-proxy.conf
+root@debnode:~# nano /etc/nginx/streams-enabled/btcrpcexplorer-reverse-proxy.conf
 
 # add the following to the config and save it:
 upstream btcrpcexplorer {
@@ -1574,22 +1590,21 @@ server {
 Test the configuration and reload NGINX:
 
 ```console
-root@debnode:~$ nginx -t
-root@debnode:~$ systemctl reload nginx
+root@debnode:~# nginx -t
+root@debnode:~# systemctl reload nginx
 ```
 
 Allow HTTPS requests through the firewall:
 
 ```console
-root@debnode:~$ ufw allow 4000/tcp comment 'allow BTC RPC Explorer SSL'
-root@debnode:~$ ufw status
+root@debnode:~# ufw allow 4000/tcp comment 'allow BTC RPC Explorer SSL'
+root@debnode:~# ufw status
 ```
 
 #### Test and Run
 
 ```console
-btcrpcexplorer@debnode:~$ cd ~/btc-rpc-explorer
-btcrpcexplorer@debnode:~$ npm run start
+btcrpcexplorer@debnode:~/btc-rpc-explorer$ npm run start
 ```
 
 Access BTC RPC Explorer from a browser using the assigned NGINX port and accessing via https:
@@ -1599,7 +1614,7 @@ https://\<node-ip\>:4000
 #### Create the Service
 
 ```console
-root@debnode:~$ nano /etc/systemd/system/btcrpcexplorer.service
+root@debnode:~# nano /etc/systemd/system/btcrpcexplorer.service
 
 # add the service configuration and save the service file:
 
@@ -1625,7 +1640,7 @@ WantedBy=multi-user.target
 #### Add mempool User to the bitcoin Group
 
 ```console
-root@debnode:~$ adduser mempool bitcoin
+root@debnode:~# adduser mempool bitcoin
 ```
 
 #### Symbolically Link the .bitcoin Directory
@@ -1637,13 +1652,13 @@ mempool@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
 #### Install MariaDB
 
 ```console
-root@debnode:~$ apt install mariadb-server mariadb-client
+root@debnode:~# apt install -y mariadb-server mariadb-client
 ```
 
 ##### Secure the Database
 
 ```console
-root@debnode:~$ mysql_secure_installation
+root@debnode:~# mysql_secure_installation
 ```
 
 For this new install, press Enter for the current root password.  For this installation you will then receive the message that root is already protected, so enter 'n' for switch to unix socket authentication.
@@ -1667,7 +1682,7 @@ For the remaining questions, press enter to accept the default for each one thro
 Run the MariaDB cli:
 
 ```console
-root@debnode:~$ mariadb
+root@debnode:~# mariadb
 ```
 
 ```console
@@ -1702,7 +1717,7 @@ From [https://github.com/mempool/mempool](https://github.com/mempool/mempool) cl
 mempool@debnode:~$ git clone https://github.com/mempool/mempool.git
 mempool@debnode:~$ cd mempool
 # change the version number you identified as the latest release above:
-mempool@debnode:~$ git checkout v3.0.0
+mempool@debnode:~/mempool$ git checkout v3.0.0
 ```
 
 ##### Signature Verification
@@ -1710,7 +1725,7 @@ mempool@debnode:~$ git checkout v3.0.0
 ###### Verification Prior to Key Import
 
 ```console
-mempool@debnode:~$ git verify v3.0.0
+mempool@debnode:~/mempool$ git verify v3.0.0
 # expected output should be similar to the following, in particular the RSA key:
 gpg: directory '/home/mempool/.gnupg' created
 gpg: keybox '/home/mempool/.gnupg/pubring.kbx' created
@@ -1727,7 +1742,7 @@ Import the key:
 
 ```console
 # use the .git address you copied to the clipboard:
-mempool@debnode:~$ curl \<paste raw PGP Key URL here\> | gpg --import
+mempool@debnode:~/mempool$ curl \<paste raw PGP Key URL here\> | gpg --import
 # expected output should resemble the following:
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -1741,7 +1756,7 @@ gpg:               imported: 1
 Run the verification again:
 
 ```console
-mempool@debnode:~$ git verify v3.0.0
+mempool@debnode:~/mempool$ git verify v3.0.0
 # expected output should be similar to the following, in particular the RSA key:
 gpg: Signature made Sat 24 Aug 2024 20:07:33 AEST
 gpg:                using RSA key 913C5FF1F579B66CA10378DBA394E332255A6173
@@ -1760,25 +1775,25 @@ This time we should see 'Good signature' in the verification output.
 For this install, as a result of the previous installations, we likely ended up with an old version of rustc which breaks the npm installation down further.  Before resorting to these steps, attempt the npm install under the Install Backend heading below.  If an error indicates that we can't build regex because of the rustc version requirement, then proceed to follow these steps.
 
 ```console
-root@debnode:~$ apt remove rustc
-root@debnode:~$ curl --proto '=https' --tlsv1.3 https://sh.rustup.rs -sSf | sh
+root@debnode:~# apt remove rustc
+root@debnode:~# curl --proto '=https' --tlsv1.3 https://sh.rustup.rs -sSf | sh
 # press Enter to accept the default installation method
 
 # add .cargo to the path
-root@debnode:~$ source "$HOME/.cargo/env"
+root@debnode:~# source "$HOME/.cargo/env"
 
 # copy the install to the mempool user
-root@debnode:~$ cp -r .cargo /home/mempool
-root@debnode:~$ cp .profile /home/mempool
+root@debnode:~# cp -r .cargo /home/mempool
+root@debnode:~# cp .profile /home/mempool
 ```
 
 Now, in the mempool ssh instance, run rustup to complete the install:
 
 ```console
 # first, add it to the mempool user's path
-mempool@debnode:~$ source "$HOME/.cargo/env"
-mempool@debnode:~$ rustup default stable
-mempool@debnode:~$ rustc --version
+mempool@debnode:~/mempool$ source "$HOME/.cargo/env"
+mempool@debnode:~/mempool$ rustup default stable
+mempool@debnode:~/mempool$ rustc --version
 
 # expected output should resemble the following (with the latest stable version):
 rustc 1.80.1 (3f5fd8dd4 2024-08-06)
@@ -1787,23 +1802,21 @@ rustc 1.80.1 (3f5fd8dd4 2024-08-06)
 ###### Install Backend
 
 ```console
-mempool@debnode:~$ cd backend
-mempool@debnode:~$ npm install
-mempool@debnode:~$ npm run build
+mempool@debnode:~/mempool$ cd backend
+mempool@debnode:~/mempool/backend$ npm install
+mempool@debnode:~/mempool/backend$ npm run build
 ```
 
 Symbolically link the .bitcoin directory:
 
 ```console
-mempool@debnode:~$ cd ~
-mempool@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
+mempool@debnode:~$ ln -s /home/bitcoin/.bitcoin ~/.bitcoin
 ```
 
 Now create the config:
 
 ```console
-mempool@debnode:~$ cd ~/mempool/backend
-mempool@debnode:~$ nano mempool-config.json
+mempool@debnode:~/mempool/backend$ nano mempool-config.json
 ```
 
 We will use the sample configuration provided by 402 Payment Required:
@@ -1861,15 +1874,15 @@ We will use the sample configuration provided by 402 Payment Required:
 Make the config only accessible to the mempool user:
 
 ```console
-mempool@debnode:~$ chmod 600 mempool-config.json
+mempool@debnode:~/mempool/backend$ chmod 600 mempool-config.json
 ```
 
 ###### Install Frontend
 
 ```console
-mempool@debnode:~$ cd ~/mempool/frontend
-mempool@debnode:~$ npm install
-mempool@debnode:~$ npm run build
+mempool@debnode:~/mempool/backend$ cd ~/mempool/frontend
+mempool@debnode:~/mempool/frontend$ npm install
+mempool@debnode:~/mempool/frontend$ npm run build
 ```
 
 If this fails with Error: getaddrinfo EAI_AGAIN, try running npm run build again.  You may have to attempt this at a later time if it persists.
@@ -1878,19 +1891,19 @@ If this fails with Error: getaddrinfo EAI_AGAIN, try running npm run build again
 
 ```console
 # copy the built mempool frontend to the nginx web root directory
-root@debnode:~$ cp -r /home/mempool/mempool/frontend/dist/mempool /var/www/mempool
+root@debnode:~# cp -r /home/mempool/mempool/frontend/dist/mempool /var/www/mempool
 ```
 
 Change the ownership of that directory to the nginx www-data user:
 
 ```console
-root@debnode:~$ chown -R www-data:www-data /var/www/mempool/
+root@debnode:~# chown -R www-data:www-data /var/www/mempool/
 ```
 
 Write the nginx configuration for sites available:
 
 ```console
-root@debnode:~$ nano /etc/nginx/sites-available/mempool-ssl.conf
+root@debnode:~# nano /etc/nginx/sites-available/mempool-ssl.conf
 
 # use the '402 Payment Required' sample configuration:
 
@@ -1987,19 +2000,19 @@ server {
 Copy the snippets configuration file:
 
 ```console
-root@debnode:~$ cp /home/mempool/mempool/nginx-mempool.conf /etc/nginx/snippets
+root@debnode:~# cp /home/mempool/mempool/nginx-mempool.conf /etc/nginx/snippets
 ```
 
 Create a symbolic link to that file in the sites-enabled directory:
 
 ```console
-root@debnode:~$ ln -s /etc/nginx/sites-available/mempool-ssl.conf /etc/nginx/sites-enabled
+root@debnode:~# ln -s /etc/nginx/sites-available/mempool-ssl.conf /etc/nginx/sites-enabled
 ```
 
 Edit the nginx configuration and add a http section:
 
 ```console
-root@debnode:~$ nano /etc/nginx/nginx.conf
+root@debnode:~# nano /etc/nginx/nginx.conf
 
 # add this http section after the events section:
 
@@ -2024,21 +2037,21 @@ http {
 # save and exit the file
 
 # test the configuration:
-root@debnode:~$ nginx -t
+root@debnode:~# nginx -t
 
 # this is the output we are interested in:
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 
 # restart the nginx service:
-root@debnode:~$ systemctl restart nginx.service
-root@debnode:~$ systemctl status nginx.service
+root@debnode:~# systemctl restart nginx.service
+root@debnode:~# systemctl status nginx.service
 ```
 
 ###### Create the Mempool Service
 
 ```console
-root@debnode:~$ nano /etc/systemd/system/mempool.service
+root@debnode:~# nano /etc/systemd/system/mempool.service
 
 # use the '402 Payment Required' example configuration:
 
@@ -2065,11 +2078,11 @@ WantedBy=multi-user.target
 # save and exit the file
 
 # enable and start the service
-root@debnode:~$ systemctl enable --now mempool.service
-root@debnode:~$ systemctl status mempool.service
+root@debnode:~# systemctl enable --now mempool.service
+root@debnode:~# systemctl status mempool.service
 
 # allow connections from the local network to port 4081 that we configured via nginx
-root@debnode:~$ ufw allow from \<router ip\>/24 to any port 4081 comment 'Allow MEMPOOL from local network'
+root@debnode:~# ufw allow from \<router ip\>/24 to any port 4081 comment 'Allow MEMPOOL from local network'
 ```
 
 Now test mempool explorer access from a browser on the same network, enter this address in the browser:
@@ -2084,23 +2097,23 @@ Follow these steps for updating Mempool Explorer, open two ssh sessions, one log
 
 ```console
 # stop the service
-root@debnode:~$ systemctl stop mempool.service
-root@debnode:~$ systemctl stop nginx.service
+root@debnode:~# systemctl stop mempool.service
+root@debnode:~# systemctl stop nginx.service
 
 # retrieve the latest mempool release
-mempool@debnode:~$ cd mempool
+mempool@debnode:~$ cd ~/mempool
 
 # revert the package-lock.json file which may be modified during build
-mempool@debnode:~$ git restore backend/package-lock.json
+mempool@debnode:~/mempool$ git restore backend/package-lock.json
 
-mempool@debnode:~$ git checkout master
-mempool@debnode:~$ git pull origin master
-mempool@debnode:~$ git checkout tags/v<latest release version>
+mempool@debnode:~/mempool$ git checkout master
+mempool@debnode:~/mempool$ git pull origin master
+mempool@debnode:~/mempool$ git checkout tags/v<latest release version>
 
 # build the backend
-mempool@debnode:~$ cd backend
-mempool@debnode:~$ npm install
-mempool@debnode:~$ npm audit
+mempool@debnode:~/mempool$ cd backend
+mempool@debnode:~/mempool/backend$ npm install
+mempool@debnode:~/mempool/backend$ npm audit
 
 # the audit may highlight packages with vulnerabilities
 # some of those will have a recommended action of npm audit fix, and others may recommend
@@ -2108,7 +2121,7 @@ mempool@debnode:~$ npm audit
 # packages reporting breaking changes should be left as-is, although you should be
 # aware of remaining vulnerabilities.
 # run the audit fix first:
-mempool@debnode:~$ npm audit fix
+mempool@debnode:~/mempool/backend$ npm audit fix
 
 # npm should now report any remaining vulnerabilities.  If there are any listed with a
 # recommended action of using the --force switch, and there are not breaking changes,
@@ -2116,34 +2129,34 @@ mempool@debnode:~$ npm audit fix
 # any adverse effects to the mempool installation.
 # if you choose to update individual packages, then use the following methodology:
 # find the currently installed package version
-mempool@debnode:~$ grep <package-name> package.json
-mempool@debnode:~$ npm install <package-name>@<package-version>
+mempool@debnode:~/mempool/backend$ grep <package-name> package.json
+mempool@debnode:~/mempool/backend$ npm install <package-name>@<package-version>
 
 # repeat that for each of the identified packages
 # if issues arise later, then the noted package versions can be reinstalled with npm install
 
 # complete building the backend
-mempool@debnode:~$ npm run build
+mempool@debnode:~/mempool/backend$ npm run build
 
 # build the frontend
-mempool@debnode:~$ cd ~/mempool/frontend
-mempool@debnode:~$ npm install
+mempool@debnode:~/mempool/backend$ cd ~/mempool/frontend
+mempool@debnode:~/mempool/frontend$ npm install
 
 # repeat the steps above for the backend npm install, the same procedure must be followed for the frontend
 
 # complete building the frontend
-mempool@debnode:~$ npm run build
+mempool@debnode:~/mempool/frontend$ npm run build
 
 # as the root user copy the built mempool frontend to the nginx web root directory
-root@debnode:~$ cp -r /home/mempool/mempool/frontend/dist/mempool/* /var/www/mempool
+root@debnode:~# cp -r /home/mempool/mempool/frontend/dist/mempool/* /var/www/mempool
 
 Change the ownership of that directory to the nginx www-data user:
 
-root@debnode:~$ chown -R www-data:www-data /var/www/mempool/
+root@debnode:~# chown -R www-data:www-data /var/www/mempool/
 
 # start the services
-root@debnode:~$ systemctl start mempool.service
-root@debnode:~$ systemctl start nginx.service
+root@debnode:~# systemctl start mempool.service
+root@debnode:~# systemctl start nginx.service
 ```
 # Clients - WSL 2 and Debian WSL v2 with WSLg
 
@@ -2181,7 +2194,7 @@ debuser@debianwsl:~$ sudo apt update
 debuser@debianwsl:~$ sudo apt upgrade
 
 # install Nautilus
-debuser@debianwsl:~$ sudo apt install nautilus -y
+debuser@debianwsl:~$ sudo apt install -y nautilus
 ```
 
 After some time installation will complete.  Now, with the WSL integration in Windows there will be a new application called Files (Debian):
@@ -2200,7 +2213,7 @@ We will follow the installation guidelines and download files from electrum.org 
 
 ```console
 # install usbutils to assist connecting the hardware wallet
-debuser@debianwsl:~$ sudo apt install usbutils -y
+debuser@debianwsl:~$ sudo apt install -y usbutils
 ```
 
 Now if you have a USB hardware device, we will share this to WSL from Windows:
@@ -2230,7 +2243,7 @@ C:\Windows\System32>usbipd attach --wsl --busid <your device bus id>
 On the debian terminal:
 ```console
 # install usbutils to assist connecting the hardware wallet
-debuser@debianwsl:~$ sudo apt install usbutils -y
+debuser@debianwsl:~$ sudo apt install -y usbutils
 
 # list the usb devices
 debuser@debianwsl:~$ lsusb
@@ -2238,7 +2251,7 @@ debuser@debianwsl:~$ lsusb
 # you should see your hardware device listed
 
 # install our installation helpers
-debuser@debianwsl:~$ sudo apt install git pipx
+debuser@debianwsl:~$ sudo apt install -y git pipx
 debuser@debianwsl:~$ pipx install poetry
 ```
 
@@ -2300,7 +2313,7 @@ debuser@debianwsl:~$ source ~/electrum-venv/bin/activate
 # https://youtu.be/hjYCXOyDy7Y?t=11
 
 # install dependencies
-(electrum-venv) debuser@debianwsl:~$ sudo apt install libsecp256k1-dev build-essential autoconf automake libtool python3-cryptography python3-pyqt6
+(electrum-venv) debuser@debianwsl:~$ sudo apt install -y libsecp256k1-dev build-essential autoconf automake libtool python3-cryptography python3-pyqt6
 
 # install electrum
 (electrum-venv) debuser@debianwsl:~$ pip install Electrum-4.6.0.tar.gz
