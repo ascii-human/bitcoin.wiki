@@ -1021,7 +1021,7 @@ user@debnode:~$ id electrs
 
 ```console
 electrs@debnode:~$ mkdir .electrs
-electrs@debnode:~$ nano .electrs/electrs.conf
+electrs@debnode:~$ nano electrs.conf
 
 # add the configuration
 network = "bitcoin"
@@ -1034,7 +1034,6 @@ db_dir = "/home/electrs/.electrs/db"
 index_lookup_limit = 1000
 
 log_filters = "INFO"
-timestamp = true
 
 # save and exit electrs.conf
 
