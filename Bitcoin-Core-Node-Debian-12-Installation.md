@@ -1018,7 +1018,12 @@ user@debnode:~$ id electrs
 
 #### Setup electrs Configuration
 
+As the bitcoin user, create the electrsdb directory before we create the symbolic link further down:
+```console
+bitcoin@debnode:~$ mkdir .bitcoin/electrsdb
+```
 
+electrs configuration as electrs user:
 ```console
 electrs@debnode:~$ mkdir .electrs
 electrs@debnode:~$ nano electrs.conf
