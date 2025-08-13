@@ -1099,6 +1099,49 @@ root@debnode:/etc/nginx# cd
 root@debnode:~# nano /etc/systemd/system/electrs.service
 
 # copy the content from here
+
+[Unit]
+Description=Electrs daemon
+Wants=bitcoind.service
+After=bitcoind.service
+
+[Service]
+
+# Service execution
+###################
+ExecStart=/usr/local/bin/electrs --conf /home/electrs/.electrs/electrs.conf
+
+# Process management
+####################
+Type=simple
+Restart=always
+TimeoutSec=120
+RestartSec=30
+KillMode=process
+
+# Directory creation and permissions
+####################################
+User=electrs
+
+# /run/electrs
+RuntimeDirectory=electrs
+RuntimeDirectoryMode=0710
+
+# Hardening measures
+####################
+# Provide a private /tmp and /var/tmp.
+PrivateTmp=true
+
+# Use a new /dev namespace only populated with API pseudo devices
+# such as /dev/null, /dev/zero and /dev/random.
+PrivateDevices=true
+
+# Deny the creation of writable and executable memory mappings.
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
+
 # save and exit electrs.service
 ```
 
