@@ -1184,14 +1184,14 @@ electrs@debnode:~$ lsof -i -P -n | grep LISTEN
 ```
 
 ```console
-root@debnode:~# ufw allow from 172.16.0.0/24 to any port 50002 comment 'Allow electrs from LAN'
+root@debnode:~# ufw allow from <your local network.0 - e.g. 192.168.1.0>/24 to any port 50002 comment 'Allow electrs from LAN'
 root@debnode:~# ufw status
 # output should resemble the following
   Status: active
   To                         Action      From
   --                         ------      ----
-  22/tcp                     ALLOW       172.16.0.0/24              # Allow SSH for LAN
-  50002                      ALLOW       172.16.0.0/24              # Allow electrs from LAN
+  22/tcp                     ALLOW       <local network>/24              # Allow SSH for LAN
+  50002                      ALLOW       <local netowrk>/24              # Allow electrs from LAN
 ```
 
 ### Lightning
