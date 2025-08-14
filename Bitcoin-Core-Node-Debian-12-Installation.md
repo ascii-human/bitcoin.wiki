@@ -1152,6 +1152,7 @@ WantedBy=multi-user.target
 ```console
 root@debnode:~# systemctl enable electrs.service
 root@debnode:~# systemctl start electrs.service
+root@debnode:~# systemctl status electrs.service
 # output should resemble the following:
     ● electrs.service - Electrs daemon
      Loaded: loaded (/etc/systemd/system/electrs.service; enabled; preset: 
