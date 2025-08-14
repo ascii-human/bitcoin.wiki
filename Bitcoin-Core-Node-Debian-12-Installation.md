@@ -1265,7 +1265,7 @@ lightning@debnode:~$ mkdir -p .lightning/plugins-available
 # run the REST server as a plugin
 lightning@debnode:~$ mv c-lightning-REST/ .lightning/plugins-available/
 
-lightning@debnode:~$ ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/clnrest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
+lightning@debnode:~$ ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/cln-rest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
 
 lightning@debnode:~$ lightningd
 # output should be a stream of ...+++ ending with 'writing RSA key'
