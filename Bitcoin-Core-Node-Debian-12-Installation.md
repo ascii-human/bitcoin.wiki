@@ -191,7 +191,7 @@ root@debnode:~# apt install -y git \
 
 ```console
 root@debnode:~# apt install -y ufw
-root@debnode:~# # use your ip 1st 3 digit sets:
+root@debnode:~# # use your node subnet ip 1st 3 digit sets:
 root@debnode:~# ufw allow from <ip1.ip2.ip3.0/24> to any port ssh comment 'Allow SSH for LAN'
 root@debnode:~# ufw enable
 root@debnode:~# ufw status
@@ -1185,7 +1185,8 @@ electrs@debnode:~$ lsof -i -P -n | grep LISTEN
 ```
 
 ```console
-root@debnode:~# ufw allow from <your local network.0 - e.g. 192.168.1.0>/24 to any port 50002 comment 'Allow electrs from LAN'
+root@debnode:~# # use your node subnet ip 1st 3 digit sets:
+root@debnode:~# ufw allow from <your node subnet.0 - e.g. 192.168.1.0>/24 to any port 50002 comment 'Allow electrs from LAN'
 root@debnode:~# ufw status
 # output should resemble the following
   Status: active
@@ -1423,7 +1424,7 @@ ExecStart=/bin/sh -c ' (cat /home/lightning/.cln-passwd;echo;cat /home/lightning
                        /usr/local/bin/lightningd \
                        --conf=/home/lightning/.lightning/config \
                        --daemon \
-                       --pid-file=/run/lightningd/lightningd.pid' \
+                       --pid-file=/run/lightningd/lightningd.pid \
                        --rpc-file-mode=0660'
 
 # save and exit lightningd.service
@@ -1678,7 +1679,7 @@ root@debnode:~# apt install -y mariadb-server mariadb-client
 ##### Secure the Database
 
 ```console
-root@debnode:~# mysql_secure_installation
+root@debnode:~# mariadb-secure-installation
 ```
 
 For this new install, press Enter for the current root password.  For this installation you will then receive the message that root is already protected, so enter 'n' for switch to unix socket authentication.
@@ -2102,7 +2103,8 @@ root@debnode:~# systemctl enable --now mempool.service
 root@debnode:~# systemctl status mempool.service
 
 # allow connections from the local network to port 4081 that we configured via nginx
-root@debnode:~# ufw allow from \<router ip\>/24 to any port 4081 comment 'Allow MEMPOOL from local network'
+root@debnode:~# # use your node subnet ip 1st 3 digit sets:
+root@debnode:~# ufw allow from \<ip1.ip2.ip3.0\>/24 to any port 4081 comment 'Allow MEMPOOL from local network'
 ```
 
 Now test mempool explorer access from a browser on the same network, enter this address in the browser:
@@ -2289,6 +2291,13 @@ debuser@debianwsl:~$ sudo apt install -y git pipx
 debuser@debianwsl:~$ pipx install poetry
 ```
 
+### Allow Connection to Core from LAN
+Wallets such as sparrow require access to core RPC via port 8332:
+
+```console
+root@debnode:~# # use your node subnet ip 1st 3 digit sets:
+root@debnode:~$ ufw allow from <ip1.ip2.ip3.0>/24 to any port 8332 comment 'Allow to connect to Core from LAN'
+```
 
 
 
