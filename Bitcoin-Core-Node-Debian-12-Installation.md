@@ -19,6 +19,23 @@ Tutorials in video form can be difficult to back reference, and over time many o
 This guide focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the guide and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
 
 
+## Short Note on Node and Wallet Security
+
+Why all this trouble to install a node when I can download a pre-packaged node?  Holding your own bitcoin is generally as secure as you make it, and generally it is very secure using a minimal set of tools and configuration.  This changes somewhat when you trust a 3rd party to package your node, you cannot be sure of services isolation and what services may lurk in your installation either by design, accidental, or malicious.  Building your node eliminates much of that doubt, enabling you to test each step against known security practises/knowledge bases.  Likewise the wallet you use to store your bitcoin is a critical component, and once again can be made generally very secure without many steps.  The crucial part is the ability to see all aspects of the wallet build from hardware and software.  Seek to introduce complete isolation from the internet for signing transactions so that vulnerabilities have little to no chance of signing a malicious transaction on your behalf (i.e., never allowing your wallet to be exposed to the internet, bluetooth, NFC or any other mode of communication).  One way (not the only way) this is achieved is via SD Card signing.  At the fundamental level, isolation is very secure.  While it can be easier to skip some of the security aspects when dealing with smaller value amounts, it can be easy to become complacent as you continue to accumulate sats on an unsecure platform.
+
+As your own bank with your own node and bitcoin wallet, your level of security will be proportional to the potential losses.  The beauty of bitcoin is it allows you to secure it to levels that cannot even be broken via coercion, you build your security around your circumstances.  Educate yourself around the various security options and review accounts of others who have lost funds to avoid their mistakes - usually it is something that could have easily been avoided with little to no effort.
+
+### Entropy
+
+This is a very short word on entropy and security your wallet, this is loosely provided as a prompt for you to educate yourself to become aware of your level of bitcoin security.  The intent is to introduce concepts for further investigation to better understand your bitcoin security and how others have failed at it.  You decide your minimum tolerance for your bitcoin security.
+
+Most consumer wallets will be based on BIP39, a 2048 word mnemonic word list that derives a 512bit seed (24 word phrase) number from 256 bits of entropy, or 256bit seed (12 word) number from 128 bits of entropy.  BIP39 exists for ease of use, though if poorly implemented can lead the bitcoiner into a false sense of security where a vulnerability may not come to light for years.
+
+In the interests of keeping this particular discussion short, the critical part is how you choose either your BIP39 words or the 64/32 digits representing your 256/128bits of entropy.  A reliable method is using balanced 6 sided dice to create your high entropy seed, using this method is considered very secure as long as you complete enough rolls to provide enough entropy - 99 dice rolls for 256bits of entropy.  The critical factor you need to consider is the first point of attack on your bitcoin is not access to your wallet, computer, or even seed phrase, it is low-entropy "sweeps".  Bad actors exist who are very well resourced using powerful computing installations to constantly 'sweep' bitcoin addresses seeking low entropy wallets that can be broken at less cost than the gain.  As unlikely as this appears, new bitcoiners who understand entropy basics poorly but insist on implementing their own security commonly fall victim to these attacks, their funds simply disappear from their wallet to a possibly untraceable (or unreachable) actor.  With enough entropy this attack vector becomes mathematically infeasible on human timescales and does not take much work to implement.
+
+While some wallets will generate a high entropy seed phrase for you as a simpler mechanism than having to source, then roll dice, you have to trust the algorithms/hardware the wallet manufacturer has implemented.
+
+
 ## Users
 
 Before you start, nominate usernames and their associated passwords.  SSH login users will have passwords removed and will be replace with public/private keys.
