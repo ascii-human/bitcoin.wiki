@@ -27,7 +27,7 @@ As your own bank with your own node and bitcoin wallet, your level of security w
 
 ### Entropy
 
-This is a very short word on entropy and security your wallet, this is loosely provided as a prompt for you to educate yourself to become aware of your level of bitcoin security.  The intent is to introduce concepts for further investigation to better understand your bitcoin security and how others have failed at it.  You decide your minimum tolerance for your bitcoin security.
+This is a very short word on entropy and security for your wallet, this is loosely provided as a prompt for you to educate yourself to become aware of your level of bitcoin security.  The intent is to introduce concepts for further investigation to better understand your bitcoin security and how others have failed at it.  You decide your minimum tolerance for your bitcoin security.
 
 Most consumer wallets will be based on BIP39, a 2048 word mnemonic word list that derives a 512bit seed (24 word phrase) number from 256 bits of entropy, or 256bit seed (12 word) number from 128 bits of entropy.  BIP39 exists for ease of use, though if poorly implemented can lead the bitcoiner into a false sense of security where a vulnerability may not come to light for years.
 
