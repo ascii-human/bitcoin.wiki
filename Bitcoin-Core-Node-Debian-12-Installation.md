@@ -19,7 +19,7 @@ Tutorials in video form can be difficult to back reference, and over time many o
 This guide focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the guide and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
 
 
-## A Short Note on Node and Wallet Security
+### A Short Note on Node and Wallet Security
 
 Why all this trouble to install a node when I can download a pre-packaged node?  Holding your own bitcoin is generally as secure as you make it, and generally it is very secure using a minimal set of tools and effort.  This changes somewhat when you trust a 3rd party to package your node, you cannot be certain what may lurk in your installation either by design, negligence, or malicious.  Building your node eliminates much of that doubt, enabling you to test each step against known security practises/knowledge bases.
 
@@ -27,7 +27,7 @@ As with your node, the wallet you choose to store your bitcoin is a critical com
 
 As your own bank with your own validation node and bitcoin wallet(s), your level of security will be proportional to your loss tolerance and potentially spread into security layers from cold storage to hot spending.  The beauty of bitcoin is when done properly, it allows you to secure it to levels that it cannot even be taken under coercion.  It is not difficult or complicated to secure your bitcoin though it takes diligence to ensure it is done effectively.  Educate yourself around the various security options and threat vectors, and review accounts of others who have lost funds to avoid their mistakes - usually it is something that could have easily been avoided with little to no effort.
 
-### Entropy
+#### Entropy
 
 This is a very short word on entropy and security for your wallet, this is loosely provided as a prompt for you to educate yourself to become aware of your level of bitcoin security.  The intent is to introduce concepts for further investigation to better understand your bitcoin security and how others have failed at it.  You decide your minimum tolerance for your bitcoin security.
 
