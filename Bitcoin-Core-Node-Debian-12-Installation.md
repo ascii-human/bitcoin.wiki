@@ -158,7 +158,7 @@ You will want a data drive for the blockchain data and indexes used for our avai
 
 ### Prepare the SSH Working Environment
 
-On the host computer that will be used to remotely operate the node, open two instances of putty and stack them vertically.  In the top one, login as &lt;user>, but switch to su once logged in.  Leave the lower instance, leave it logged in as &lt;user>.  From this point forward, commands will be prefixed referring to the su instance:
+On the host computer that will be used to remotely operate the node, open two instances of PuTTY and stack them vertically.  In the top one, login as &lt;user>, but switch to su once logged in.  Leave the lower instance, leave it logged in as &lt;user>.  From this point forward, commands will be prefixed referring to the su instance:
 
 
 ```console
@@ -443,10 +443,11 @@ root@debnode:~# adduser -disabled-password -gecos "" mempool
 
 #### Setup SSH Keys
 
-At the host computer run Putty Keygen:
+At the host computer run PuTTY Keygen:
 
-![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_keygen.png "Putty Keygen")
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_keygen.png "PuTTY Keygen")
 
+Click Generate, and follow the prompt to move your mouse over the grey area in PuTTY Key Generator.
 
 Saving the public key first saves the file without an extension.  Subsequently saving the private key overwrites that file with the private key.  By saving the private key first it will save with the extension, thereby allowing the public key to be saved without an extension and without overwriting the private key.  Alternatively ensure you add the .ppk extension for the private key.
 
@@ -464,13 +465,13 @@ Save the resulting public key without any extension:
 
 
 
-In Putty Key Generator, copy the text produced in the Public Key text field, this will be pasted into a new file on the node.
+In PuTTY Key Generator, copy the text produced in the Public Key text field, this will be pasted into a new file on the node.
 
 
-Starting with the electrs user, in putty, save a new profile for electrs and select the private key file created earlier:
+Starting with the electrs user, in PuTTY, save a new profile for electrs and select the private key file created earlier:
 
 
-![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_privkey.png "Save the private key to the putty ssh profile")
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_privkey.png "Save the private key to the PuTTY ssh profile")
 
 
 On the client:
@@ -481,14 +482,14 @@ root@debnode:~# cd /home/electrs
 root@debnode:~/home/electrs# mkdir .ssh
 root@debnode:~/home/electrs# cd .ssh
 root@debnode:~/home/electrs/.ssh# nano authorized_keys
-# paste the public key copied from the putty key generator text field
+# paste the public key copied from the PuTTY key generator text field
 # save and exit the authorized_keys file
 ```
 
 Set the auto login username under Connection->Data:
 
 
-![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_autologin_user.png "Set the auto login username in putty")
+![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/putty_autologin_user.png "Set the auto login username in PuTTY")
 
 
 Now when you open the connection it will be logged in as user electrs.  Repeat this for the other users **including the &lt;user> and root accounts**.  Later, we will login as those users via public/private keys in order to setup their respective services.
@@ -664,7 +665,7 @@ user@debnode:~$ export PATH="$HOME/.pm-global/bin:$PATH"
 ```
 
 
-Re-open the putty lightning session.
+Re-open the PuTTY lightning session.
 
 
 ```console
