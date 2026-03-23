@@ -1233,14 +1233,34 @@ root@debnode:~# ufw status
 root@debnode:~# adduser lightning bitcoin
 root@debnode:~# adduser lightning debian-tor
 root@debnode:~# ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
+
+# install rust
+root@bitcorn:~# apt update
+root@bitcorn:~# apt install -y cargo rustc protobuf-compiler pkg-config libssl-dev
 ```
 
 
 
 
 ```console
+lightning@bitcorn:~$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+lightning@bitcorn:~$ source "$HOME/.cargo/env"
+lightning@bitcorn:~$ echo 'source "$HOME/.cargo/env"' >> ~/.bashrc
+
+# update rustup
+lightning@bitcorn:~$ rustup --version
+lightning@bitcorn:~$ which rustup
+
+lightning@bitcorn:~$ rustup update stable
+lightning@bitcorn:~$ rustup default stable
+
+# lightning
 lightning@debnode:~$ mkdir .lightning
 lightning@debnode:~$ nano .lightning/config
+
+# verify the installs
+lightning@bitcorn:~$ rustc --version
+lightning@bitcorn:~$ cargo --version
 ```
 
 Paste the config, replacing my_alias with up to 32 bytes of UTF-8 characters avoiding personal identifiers:
@@ -1279,14 +1299,6 @@ rest-port=3001
 rest-docport=4001
 rest-protocol=https
 
-# CLNRest Plugin
-clnrest-port=3010
-clnrest-protocol=https
-clnrest-host=127.0.0.1
-
-# wallet
-encrypted-hsm
-
 # save and close config
 
 lightning@debnode:~$ mkdir cln-backup
@@ -1298,12 +1310,37 @@ lightning@debnode:~$ mv c-lightning-REST/ .lightning/plugins-available/
 
 lightning@debnode:~$ ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/clrest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
 
+lightning@bitcorn:~$ cd ~/lightning
+
+# cleanup & dependency update
+lightning@bitcorn:~/lightning$ rm -rf target/ Cargo.lock
+lightning@bitcorn:~/lightning$ rm -rf ~/.cargo/registry/index ~/.cargo/registry/cache ~/.cargo/git/db
+lightning@bitcorn:~/lightning$ cargo update
+
+lightning@bitcorn:~/lightning$ ./configure --disable-rust
+lightning@bitcorn:~/lightning$ uv sync --all-extras --all-groups --frozen
+lightning@bitcorn:~/lightning$ uv run make -j$(nproc)
+
+lightning@debnode:~$ nano .cln-passwd
+# enter your hsm_secret passphrase
+
+# save and exit the file
+
+lightning@bitcorn:~$ chmod 400 .cln-passwd
+
+# update symlinks
+root@bitcorn:~# ln -sf /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
+root@bitcorn:~# ln -sf /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
+
+# stop any existing install
+root@bitcorn:~# systemctl stop lightningd.service 2>/dev/null || true
+
 lightning@debnode:~$ lightningd
-# output should be a stream of ...+++ ending with 'writing RSA key'
+
+# wait around a minute
+lightning@bitcorn:~$ lightning-cli getinfo
 
 lightning@debnode:~$ tail -f .lightning/lightning.log
-
-lightning@debnode:~$ lightning-cli getinfo
 
 # encrypt the wallet
 lightning@debnode:~$ lightning-cli stop
@@ -1314,10 +1351,6 @@ lightning@debnode:~/.lightning/bitcoin$ hsmtools encrypt hsm_secret
 lightning@debnode:~/.lightning/bitcoin$ cd ..
 lightning@debnode:~/.lightning$ nano config
 
-# add the following to the end of config:
-# wallet
-encrypted-hsm
-# save and exit config
 
 lightningd
 # enter the passphrase used to encrypt hsm_secret
@@ -1360,6 +1393,7 @@ After=network-online.target
 ExecStart=/bin/sh -c ' (cat /home/lightning/.cln-passwd;echo;cat /home/lightning/.cln-passwd) | \
                        /usr/local/bin/lightningd \
                        --conf=/home/lightning/.lightning/config \
+                       --hsm-passphrase \
                        --daemon \
                        --pid-file=/run/lightningd/lightningd.pid'
 
