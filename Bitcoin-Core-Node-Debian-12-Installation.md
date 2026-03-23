@@ -705,13 +705,6 @@ lightning@bitcorn:~/lightning$ ./configure --disable-rust
 lightning@bitcorn:~/lightning$ uv sync --all-extras --all-groups --frozen
 lightning@bitcorn:~/lightning$ uv run make -j$(nproc)
 
-lightning@debnode:~$ nano .cln-passwd
-# enter your hsm_secret passphrase
-
-# save and exit the file
-
-lightning@bitcorn:~$ chmod 400 .cln-passwd
-
 # update symlinks
 root@bitcorn:~# ln -sf /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
 root@bitcorn:~# ln -sf /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
@@ -727,6 +720,7 @@ lightning@bitcorn:~$ lightning-cli getinfo
 lightning@debnode:~$ tail -f .lightning/lightning.log
 
 # encrypt the wallet
+# TODO: check against new version
 lightning@debnode:~$ lightning-cli stop
 lightning@debnode:~$ cd .lightning/bitcoin
 
@@ -746,7 +740,7 @@ lightning-cli stop
 ```
 
 
-
+Current tested process:
 
 ```console
 lightning@debnode:~/.lightning$ cd ~
