@@ -623,38 +623,138 @@ root@debnode:~# apt install -y \
 
 
 ```console
-lightning@debnode:~$ pip3 install --upgrade pip --break-system-packages
-
-lightning@debnode:~$ curl -sSL https://install.python-poetry.org | python3 -
-
-lightning@debnode:~$ git clone https://github.com/ElementsProject/lightning.git
-
-lightning@debnode:~$ curl https://raw.githubusercontent.com/ElementsProject/lightning/master/contrib/keys/rustyrussell.txt | gpg --import
-
-lightning@debnode:~$ cd lightning
-
-lightning@debnode:~/lightning$ git tag | sort -V
-lightning@debnode:~/lightning$ git checkout v24.02.1 # replace with latest version
-
-lightning@debnode:~/lightning$ git verify-tag v24.02.1
-lightning@debnode:~/lightning$ gpg --receive-keys <RSA key from previous command>
-
-lightning@debnode:~/lightning$ curl -sSL https://install.python-poetry.org | python3 -
-lightning@debnode:~/lightning$ . .profile
-lightning@debnode:~/lightning$ poetry -version
-
-lightning@debnode:~/lightning$ poetry install
-lightning@debnode:~/lightning$ ./configure
-lightning@debnode:~/lightning$ poetry run make
-```
 
 ```console
-root@debnode:~$ ln -s /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
-root@debnode:~$ ln -s /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
-root@debnode:~$ ln -s /home/lightning/lightning/tools/hsmtool /usr/local/bin/hsmtools
+root@debnode:~# adduser lightning bitcoin
+root@debnode:~# adduser lightning debian-tor
+root@debnode:~# ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
 
-root@debnode:~$ curl -sL https://deb.nodesource.com/setup_18.x | bash -
-root@debnode:~$ apt install -y nodejs
+# install rust
+root@bitcorn:~# apt update
+root@bitcorn:~# apt install -y cargo rustc protobuf-compiler pkg-config libssl-dev
+```
+
+
+
+
+```console
+lightning@bitcorn:~$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+lightning@bitcorn:~$ source "$HOME/.cargo/env"
+lightning@bitcorn:~$ echo 'source "$HOME/.cargo/env"' >> ~/.bashrc
+
+# update rustup
+lightning@bitcorn:~$ rustup update stable
+lightning@bitcorn:~$ rustup default stable
+
+# lightning
+lightning@debnode:~$ mkdir .lightning
+lightning@debnode:~$ nano .lightning/config
+
+```
+
+Paste the config, replacing my_alias with up to 32 bytes of UTF-8 characters avoiding personal identifiers:
+
+```console
+alias=<my_alias>
+rgb=000000
+
+daemon
+network=bitcoin
+log-file=/home/lightning/.lightning/lightning.log
+log-level=debug
+
+fee-base=1000
+fee-per-satoshi=1
+min-capacity-sat=5000000
+
+large-channels
+funding-confirms=2
+autocleaninvoice-cycle=86400
+autocleaninvoice-expired-by=86400
+
+proxy=127.0.0.1:9050
+bind-addr=0.0.0.0:9736
+addr=statictor:127.0.0.1:9051/torport=9736
+always-use-proxy=true
+
+# backup
+wallet=sqlite3:///home/lightning/.lightning/bitcoin/lightningd.sqlite3:/home/lightning/cln-backup/lightningd.sqlite3
+
+# plugins
+plugin-dir=/home/lightning/.lightning/plugins-enabled
+
+# save and close config
+
+lightning@debnode:~$ mkdir cln-backup
+lightning@debnode:~$ mkdir -p .lightning/plugins-enabled
+lightning@debnode:~$ mkdir -p .lightning/plugins-available
+
+# run the REST server as a plugin
+lightning@debnode:~$ mv c-lightning-REST/ .lightning/plugins-available/
+
+lightning@debnode:~$ ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/clrest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
+
+lightning@bitcorn:~$ cd ~/lightning
+
+# cleanup & dependency update
+lightning@bitcorn:~/lightning$ rm -rf target/ Cargo.lock
+lightning@bitcorn:~/lightning$ rm -rf ~/.cargo/registry/index ~/.cargo/registry/cache ~/.cargo/git/db
+lightning@bitcorn:~/lightning$ cargo update
+
+lightning@bitcorn:~/lightning$ ./configure --disable-rust
+lightning@bitcorn:~/lightning$ uv sync --all-extras --all-groups --frozen
+lightning@bitcorn:~/lightning$ uv run make -j$(nproc)
+
+lightning@debnode:~$ nano .cln-passwd
+# enter your hsm_secret passphrase
+
+# save and exit the file
+
+lightning@bitcorn:~$ chmod 400 .cln-passwd
+
+# update symlinks
+root@bitcorn:~# ln -sf /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
+root@bitcorn:~# ln -sf /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
+
+# stop any existing install
+root@bitcorn:~# systemctl stop lightningd.service 2>/dev/null || true
+
+lightning@debnode:~$ lightningd
+
+# wait around a minute
+lightning@bitcorn:~$ lightning-cli getinfo
+
+lightning@debnode:~$ tail -f .lightning/lightning.log
+
+# encrypt the wallet
+lightning@debnode:~$ lightning-cli stop
+lightning@debnode:~$ cd .lightning/bitcoin
+
+lightning@debnode:~/.lightning/bitcoin$ hsmtools encrypt hsm_secret
+
+lightning@debnode:~/.lightning/bitcoin$ cd ..
+lightning@debnode:~/.lightning$ nano config
+
+
+lightningd
+# enter the passphrase used to encrypt hsm_secret
+
+tail -f lightning.log
+lightning-cli getinfo
+
+lightning-cli stop
+```
+
+
+
+
+```console
+lightning@debnode:~/.lightning$ cd ~
+lightning@debnode:~$ nano .cln-passwd
+# enter the hsm_secret passphrase
+# save and exit .cln-passwd
+
+lightning@debnode:~$ chmod 400 .cln-passwd
 ```
 
 
@@ -1228,155 +1328,7 @@ root@debnode:~# ufw status
 
 ### Lightning
 
-
-```console
-root@debnode:~# adduser lightning bitcoin
-root@debnode:~# adduser lightning debian-tor
-root@debnode:~# ln -s /home/bitcoin/.bitcoin/ /home/lightning/.bitcoin
-
-# install rust
-root@bitcorn:~# apt update
-root@bitcorn:~# apt install -y cargo rustc protobuf-compiler pkg-config libssl-dev
-```
-
-
-
-
-```console
-lightning@bitcorn:~$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-lightning@bitcorn:~$ source "$HOME/.cargo/env"
-lightning@bitcorn:~$ echo 'source "$HOME/.cargo/env"' >> ~/.bashrc
-
-# update rustup
-lightning@bitcorn:~$ rustup --version
-lightning@bitcorn:~$ which rustup
-
-lightning@bitcorn:~$ rustup update stable
-lightning@bitcorn:~$ rustup default stable
-
-# lightning
-lightning@debnode:~$ mkdir .lightning
-lightning@debnode:~$ nano .lightning/config
-
-# verify the installs
-lightning@bitcorn:~$ rustc --version
-lightning@bitcorn:~$ cargo --version
-```
-
-Paste the config, replacing my_alias with up to 32 bytes of UTF-8 characters avoiding personal identifiers:
-
-```console
-alias=<my_alias>
-rgb=000000
-
-daemon
-network=bitcoin
-log-file=/home/lightning/.lightning/lightning.log
-log-level=debug
-
-fee-base=1000
-fee-per-satoshi=1
-min-capacity-sat=5000000
-
-large-channels
-funding-confirms=2
-autocleaninvoice-cycle=86400
-autocleaninvoice-expired-by=86400
-
-proxy=127.0.0.1:9050
-bind-addr=0.0.0.0:9736
-addr=statictor:127.0.0.1:9051/torport=9736
-always-use-proxy=true
-
-# backup
-wallet=sqlite3:///home/lightning/.lightning/bitcoin/lightningd.sqlite3:/home/lightning/cln-backup/lightningd.sqlite3
-
-# plugins
-plugin-dir=/home/lightning/.lightning/plugins-enabled
-
-# REST Server
-rest-port=3001
-rest-docport=4001
-rest-protocol=https
-
-# save and close config
-
-lightning@debnode:~$ mkdir cln-backup
-lightning@debnode:~$ mkdir -p .lightning/plugins-enabled
-lightning@debnode:~$ mkdir -p .lightning/plugins-available
-
-# run the REST server as a plugin
-lightning@debnode:~$ mv c-lightning-REST/ .lightning/plugins-available/
-
-lightning@debnode:~$ ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/clrest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
-
-lightning@bitcorn:~$ cd ~/lightning
-
-# cleanup & dependency update
-lightning@bitcorn:~/lightning$ rm -rf target/ Cargo.lock
-lightning@bitcorn:~/lightning$ rm -rf ~/.cargo/registry/index ~/.cargo/registry/cache ~/.cargo/git/db
-lightning@bitcorn:~/lightning$ cargo update
-
-lightning@bitcorn:~/lightning$ ./configure --disable-rust
-lightning@bitcorn:~/lightning$ uv sync --all-extras --all-groups --frozen
-lightning@bitcorn:~/lightning$ uv run make -j$(nproc)
-
-lightning@debnode:~$ nano .cln-passwd
-# enter your hsm_secret passphrase
-
-# save and exit the file
-
-lightning@bitcorn:~$ chmod 400 .cln-passwd
-
-# update symlinks
-root@bitcorn:~# ln -sf /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
-root@bitcorn:~# ln -sf /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
-
-# stop any existing install
-root@bitcorn:~# systemctl stop lightningd.service 2>/dev/null || true
-
-lightning@debnode:~$ lightningd
-
-# wait around a minute
-lightning@bitcorn:~$ lightning-cli getinfo
-
-lightning@debnode:~$ tail -f .lightning/lightning.log
-
-# encrypt the wallet
-lightning@debnode:~$ lightning-cli stop
-lightning@debnode:~$ cd .lightning/bitcoin
-
-lightning@debnode:~/.lightning/bitcoin$ hsmtools encrypt hsm_secret
-
-lightning@debnode:~/.lightning/bitcoin$ cd ..
-lightning@debnode:~/.lightning$ nano config
-
-
-lightningd
-# enter the passphrase used to encrypt hsm_secret
-
-tail -f lightning.log
-lightning-cli getinfo
-
-lightning-cli stop
-```
-
-
-
-
 #### Run Core Lightning as a Service
-
-
-```console
-lightning@debnode:~/.lightning$ cd ~
-lightning@debnode:~$ nano .cln-passwd
-# enter the hsm_secret passphrase
-# save and exit .cln-passwd
-
-lightning@debnode:~$ chmod 400 .cln-passwd
-```
-
-
 
 ```console
 root@debnode:~# nano /etc/systemd/system/lightningd.service
@@ -1472,9 +1424,6 @@ root@debnode:~# ln -s /home/lightning/.lightning /home/<user>/.lightning
 ```console
 user@debnode:~$ lightning-cli --help
 ```
-
-#### Give the lightning user access to lightning-rpc
-
 
 ```console
 root@debnode:~# systemctl stop lightningd.service
