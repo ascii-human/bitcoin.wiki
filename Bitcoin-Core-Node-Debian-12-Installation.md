@@ -50,7 +50,7 @@ While some wallets will generate a high entropy seed phrase for you as a simpler
 
 ## Users
 
-Before you start, nominate usernames and their associated passwords.  SSH login users will have passwords removed and will be replace with public/private keys.
+Before you start, nominate usernames and their associated passwords.  SSH login users will have passwords removed and will be replaced with public/private keys.
 
 &lt;user> (nominated system user name)<br>
 &lt;password>
