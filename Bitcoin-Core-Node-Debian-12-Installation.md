@@ -199,7 +199,7 @@ Your system will need to be kept up to date to continue installing packages and 
 👑root@debnode:~# apt upgrade
 ```
 
-### Install GPG
+### GPG
 
 
 
@@ -271,7 +271,7 @@ PasswordAuthentication no
 
 
 
-## Install the TOR daemon
+## TOR daemon
 
 
 
@@ -294,7 +294,7 @@ deb-src [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.g
 
 
 
-### Install the I2P daemon
+### I2P daemon
 
 
 ```console
@@ -307,7 +307,7 @@ deb-src [arch=<architecture> signed-by=/usr/share/keyrings/tor-archive-keyring.g
 #### 
 
 
-### Install nginx
+### nginx
 
 
 
@@ -517,7 +517,7 @@ Very similar to root, login as the user and edit ~/.bashrc and uncomment this li
 force_color_prompt=yes
 ```
 
-## Install Bitcoin Core
+## Bitcoin Core
 
 Go to here to find the latest binaries:
 
@@ -1645,7 +1645,7 @@ WantedBy=multi-user.target
 mempool@debnode:~$ ln -s /home/bitcoin/.bitcoin ./.bitcoin
 ```
 
-#### Install MariaDB
+#### MariaDB
 
 ```console
 👑root@debnode:~# apt install -y mariadb-server mariadb-client
@@ -2195,7 +2195,7 @@ You can verify you are running Debian on WSL 2 via an elevated command prompt:
 
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/WSL-Update.png "WSL Update and Status")
 
-## Install Nautilus
+## Nautilus
 
 All being well, in your Debian WSL terminal you can install Nautilus file explorer to test that WSLg integration is working as expected:
 
@@ -2216,7 +2216,7 @@ When you run it, it will run within Debian WSL 2 as a GUI application in Windows
 
 ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/nautilus.png "Nautilus")
 
-## Install Electrum Bitcoin Wallet
+## Electrum Bitcoin Wallet
 
 We will follow the installation guidelines and download files from electrum.org as advised to ensure the integrity of the files:
 
