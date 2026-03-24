@@ -620,10 +620,6 @@ electrs@debnode:~/electrs$ cargo build --locked --release
 
 ## Lightning
 
-
-
-```console
-
 ```console
 # clone, configure and build lightning
 lightning@bitcorn:~$ git clone https://github.com/ElementsProject/lightning.git
@@ -633,15 +629,6 @@ lightning@bitcorn:~/lightning$ git tag | sort -V
 # take the latest version
 lightning@bitcorn:~/lightning$ git checkout v25.12.1
 lightning@bitcorn:~/lightning$ git verify-tag v25.12.1
-```
-
-```console
-# lightning
-
-
-lightning@debnode:~$ mkdir cln-backup
-lightning@debnode:~$ mkdir -p .lightning/plugins-enabled
-lightning@debnode:~$ mkdir -p .lightning/plugins-available
 
 # run the REST server as a plugin
 lightning@debnode:~$ mv c-lightning-REST/ .lightning/plugins-available/
@@ -704,13 +691,14 @@ lightning@bitcorn:~$ mkdir cln-backup
 lightning@bitcorn:~$ mkdir -p .lightning/plugins-enabled
 lightning@bitcorn:~$ mkdir -p .lightning/plugins-available
 
+#TODO: hsm_secret procedure incomplete
 ### Encrypt hsm_secret (still required)
 
 lightning@bitcorn:~$ lightning-cli stop 2>/dev/null || true
 
 lightning@bitcorn:~$ cd ~/.lightning/bitcoin
-lightning@bitcorn:~/.lightning/bitcoin$ hsmtool encrypt hsm_secret
-# enter your HSM Passphrase you chose in the credentials section at the beginning
+lightning@bitcorn:~/.lightning/bitcoin$ cp hsm_secret hsm_secret.backup-mnemonic-$(date +%Y-%m-%d)
+lightning@bitcorn:~/.lightning/bitcoin$ ls -l hsm_secret*
 
 lightning@debnode:~/.lightning$ cd ~
 lightning@debnode:~$ nano .cln-passwd
