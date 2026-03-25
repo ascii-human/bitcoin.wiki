@@ -573,7 +573,7 @@ user@debnode:~$ bitcoind --version
 ```
 
 
-## Electrs
+## Electrs - Electrum Server
 
 
 ```console
