@@ -780,8 +780,9 @@ user@debnode:~$ ls -l /usr/local/bin
 
 ## Services
 
+### Electrum Server
 
-### Allow the bitcoin user to access tor
+#### Allow the bitcoin user to access tor
 
 ```console
 👑root@debnode:~# nano /etc/tor/torrc
@@ -820,7 +821,7 @@ CookieAuthFileGroupReadable 1
 
 
 
-### Setup RPC Authentication
+#### Setup RPC Authentication
 
 
 
@@ -849,7 +850,7 @@ bitcoin@debnode:~/.bitcoin$ ls -la
 
 
 
-### Setup Bitcoin Config
+#### Setup Bitcoin Config
 
 
 ```console
@@ -895,7 +896,7 @@ bitcoin@debnode:~/.bitcoin$ chmod 640 bitcoin.conf
 ```
 
 
-### Check TOR, I2PD and Bitcoin Status
+#### Check TOR, I2PD and Bitcoin Status
 
 ```console
 # final check that the services are running as expected
@@ -943,7 +944,7 @@ bitcoin@debnode:~$ chmod g+rx /home/bitcoin
 
 
 
-### Create the Bitcoin Service
+#### Create the Bitcoin Service
 
 
 
@@ -1036,7 +1037,7 @@ WantedBy=multi-user.target
 
 
 
-### Authorise &lt;user> Permission for RPC Server
+#### Authorise &lt;user> Permission for RPC Server
 
 
 
