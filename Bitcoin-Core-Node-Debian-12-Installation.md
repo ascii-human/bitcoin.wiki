@@ -4,9 +4,7 @@
 / \  to have its heart
 ```
 
-# Bitcoin Node - PC Debian 12 Installation
-
-## Introduction
+# Introduction
 
 There are many guides available on the internet in video and text form for building your very own full node.  Many of those are fine for assisting you with achieving a running full node, this is just another option available to you.  This page will be updated over time to include more resources and optimizations.  There are multiple sources for this build, and as any bitcoiner should, verify, don't trust - try to understand the information presented to you.
 
@@ -47,6 +45,7 @@ In the interests of keeping this particular discussion short, the critical part 
 
 While some wallets will generate a high entropy seed phrase for you as a simpler mechanism than having to source, then roll dice, you have to trust the algorithms/hardware the wallet manufacturer has implemented.
 
+# Bitcoin Node - PC Debian 12 Installation
 
 ## Users
 
