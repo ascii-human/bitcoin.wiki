@@ -1119,7 +1119,8 @@ bitcoin@debnode:~$ mkdir .bitcoin/electrsdb
 electrs configuration as electrs user:
 ```console
 electrs@debnode:~$ mkdir .electrs
-electrs@debnode:~$ nano electrs.conf
+electrs@debnode:~$ cd .electrs
+electrs@debnode:~/.electrs$ nano electrs.conf
 
 # add the configuration
 network = "bitcoin"
@@ -1136,6 +1137,7 @@ log_filters = "INFO"
 # save and exit electrs.conf
 
 # assuming we will use the mounted bitcoin data drive which will hold the electrum database in electrumdb
+electrs@debnode:~$ cd ~
 electrs@debnode:~$ ln -s /home/bitcoin/.bitcoin/electrsdb ./.electrs/db
 ```
 
