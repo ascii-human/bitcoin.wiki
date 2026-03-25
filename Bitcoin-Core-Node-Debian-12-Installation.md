@@ -780,7 +780,7 @@ user@debnode:~$ ls -l /usr/local/bin
 
 ## Services
 
-### Electrum Server
+### Bitcoin Server
 
 #### Allow the bitcoin user to access tor
 
