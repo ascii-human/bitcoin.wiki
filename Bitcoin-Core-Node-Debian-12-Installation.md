@@ -780,7 +780,7 @@ user@debnode:~$ ls -l /usr/local/bin
 
 ## Services
 
-### Bitcoin Server
+### Bitcoin Core
 
 #### Allow the bitcoin user to access tor
 
