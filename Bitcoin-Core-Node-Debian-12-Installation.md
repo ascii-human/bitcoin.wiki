@@ -622,29 +622,29 @@ electrs@debnode:~/electrs$ cargo build --locked --release
 
 ```console
 # clone, configure and build lightning
-lightning@bitcorn:~$ git clone https://github.com/ElementsProject/lightning.git
-lightning@bitcorn:~$ cd lightning
+lightning@debnode:~$ git clone https://github.com/ElementsProject/lightning.git
+lightning@debnode:~$ cd lightning
 
-lightning@bitcorn:~/lightning$ git tag | sort -V
+lightning@debnode:~/lightning$ git tag | sort -V
 # take the latest version
-lightning@bitcorn:~/lightning$ git checkout v25.12.1
-lightning@bitcorn:~/lightning$ git verify-tag v25.12.1
+lightning@debnode:~/lightning$ git checkout v25.12.1
+lightning@debnode:~/lightning$ git verify-tag v25.12.1
 
 # run the REST server as a plugin
 lightning@debnode:~$ mv c-lightning-REST/ .lightning/plugins-available/
 
 lightning@debnode:~$ ln -s /home/lightning/.lightning/plugins-available/c-lightning-REST/clrest.js /home/lightning/.lightning/plugins-enabled/cln-rest.js
 
-lightning@bitcorn:~$ cd ~/lightning
+lightning@debnode:~$ cd ~/lightning
 
-lightning@bitcorn:~/lightning$ uv sync --all-extras --all-groups --frozen
-lightning@bitcorn:~/lightning$ ./configure --disable-rust
-lightning@bitcorn:~/lightning$ uv run make -j$(nproc)
+lightning@debnode:~/lightning$ uv sync --all-extras --all-groups --frozen
+lightning@debnode:~/lightning$ ./configure --disable-rust
+lightning@debnode:~/lightning$ uv run make -j$(nproc)
 
 # set symlinks
-👑root@bitcorn:~# ln -sf /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
-👑root@bitcorn:~# ln -sf /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
-👑root@bitcorn:~# ln -sf /home/lightning/lightning/tools/hsmtool /usr/local/bin/hsmtool
+👑root@debnode:~# ln -sf /home/lightning/lightning/lightningd/lightningd /usr/local/bin/lightningd
+👑root@debnode:~# ln -sf /home/lightning/lightning/cli/lightning-cli /usr/local/bin/lightning-cli
+👑root@debnode:~# ln -sf /home/lightning/lightning/tools/hsmtool /usr/local/bin/hsmtool
 
 👑root@debnode:~# adduser lightning bitcoin
 👑root@debnode:~# adduser lightning debian-tor
@@ -687,26 +687,36 @@ plugin-dir=/home/lightning/.lightning/plugins-enabled
 
 # save and close config
 
-lightning@bitcorn:~$ mkdir cln-backup
-lightning@bitcorn:~$ mkdir -p .lightning/plugins-enabled
-lightning@bitcorn:~$ mkdir -p .lightning/plugins-available
+lightning@debnode:~$ mkdir cln-backup
+lightning@debnode:~$ mkdir -p .lightning/plugins-enabled
+lightning@debnode:~$ mkdir -p .lightning/plugins-available
 
-#TODO: hsm_secret procedure incomplete
-### Encrypt hsm_secret (still required)
+### Encrypt hsm_secret
 
-lightning@bitcorn:~$ lightning-cli stop 2>/dev/null || true
+lightning@debnode:~$ lightning-cli stop 2>/dev/null || true
 
-lightning@bitcorn:~$ cd ~/.lightning/bitcoin
-lightning@bitcorn:~/.lightning/bitcoin$ cp hsm_secret hsm_secret.backup-mnemonic-$(date +%Y-%m-%d)
-lightning@bitcorn:~/.lightning/bitcoin$ ls -l hsm_secret*
+lightning@debnode:~$ cd ~/.lightning/bitcoin
+lightning@debnode:~/.lightning/bitcoin$ cp hsm_secret hsm_secret.backup-mnemonic-$(date +%Y-%m-%d)
+lightning@debnode:~/.lightning/bitcoin$ ls -l hsm_secret*
+# remove any defaults or old values, assuming no funds associated with this wallet (new installation)
+lightning@debnode:~/.lightning/bitcoin$ rm hsm_secret
 
-lightning@debnode:~/.lightning$ cd ~
-lightning@debnode:~$ nano .cln-passwd
+lightning@debnode:~/.lightning/bitcoin$ nano ~/.cln-passwd
 # enter the hsm_secret passphrase
 # save and exit .cln-passwd
+lightning@debnode:~/.lightning/bitcoin$ chmod 400 ~/.cln-passwd
 
-lightning@debnode:~$ chmod 400 .cln-passwd
+# Create a new passphrase protected wallet.
+lightning@debnode:~/.lightning/bitcoin$ lightningd --conf=/home/lightning/.lightning/config --hsm-passphrase --daemon
+
+# enter and confirm the hsm_passphrase you set in the credentials section
+
+# wait 15 seconds or so and view the status
+lightning@debnode:~/.lightning/bitcoin$ lightning-cli getinfo
+lightning@debnode:~/.lightning/bitcoin$ lightning-cli stop
 ```
+
+The Lightning service will be configured and setup in the Services section down further.
 
 ```console
 user@debnode:~$ mkdir ~/.npm-global
@@ -1292,17 +1302,16 @@ Wants=network-online.target
 After=network-online.target
 
 [Service]
-ExecStart=/bin/sh -c ' (cat /home/lightning/.cln-passwd;echo;cat /home/lightning/.cln-passwd) | \
-                       /usr/local/bin/lightningd \
-                       --conf=/home/lightning/.lightning/config \
-                       --hsm-passphrase \
-                       --daemon \
-                       --pid-file=/run/lightningd/lightningd.pid'
+ExecStart=/bin/sh -c 'cat /home/lightning/.cln-passwd | \
+        /usr/local/bin/lightningd \
+        --conf=/home/lightning/.lightning/config \
+        --hsm-passphrase \
+        --daemon \
+        --pid-file=/run/lightningd/lightningd.pid
 
-ExecStop=/bin/sh -c '/usr/local/bin/lightning-cli stop'
+ExecStop=/usr/local/bin/lightning-cli stop
 
 RuntimeDirectory=lightningd
-
 User=lightning
 
 # process management
@@ -1325,6 +1334,7 @@ WantedBy=multi-user.target
 
 # this first phase of setting up the service demonstrates a failure due to no encryption password provided
 
+👑root@bitcorn:~# systemctl daemon-reload
 👑root@debnode:~# systemctl enable lightningd.service
 👑root@debnode:~# systemctl start lightningd.service
 👑root@debnode:~# systemctl status lightningd.service
@@ -1383,12 +1393,13 @@ user@debnode:~$ lightning-cli --help
 Modify ExecStart to allow access for group members to /home/lightning/lightning/lightning-rpc:
 
 ```console
-ExecStart=/bin/sh -c ' (cat /home/lightning/.cln-passwd;echo;cat /home/lightning/.cln-passwd) | \
-                       /usr/local/bin/lightningd \
-                       --conf=/home/lightning/.lightning/config \
-                       --daemon \
-                       --pid-file=/run/lightningd/lightningd.pid \
-                       --rpc-file-mode=0660'
+ExecStart=/bin/sh -c 'cat /home/lightning/.cln-passwd | \
+        /usr/local/bin/lightningd \
+        --conf=/home/lightning/.lightning/config \
+        --hsm-passphrase \
+        --daemon \
+        --pid-file=/run/lightningd/lightningd.pid
+       --rpc-file-mode=0660'
 
 # save and exit lightningd.service
 
