@@ -684,9 +684,11 @@ wallet=sqlite3:///home/lightning/.lightning/bitcoin/lightningd.sqlite3:/home/lig
 
 # plugins
 plugin-dir=/home/lightning/.lightning/plugins-enabled
+```
 
-# save and close config
+Save and close config.
 
+```console
 lightning@debnode:~$ mkdir cln-backup
 lightning@debnode:~$ mkdir -p .lightning/plugins-enabled
 lightning@debnode:~$ mkdir -p .lightning/plugins-available
@@ -716,7 +718,7 @@ lightning@debnode:~/.lightning/bitcoin$ lightning-cli getinfo
 lightning@debnode:~/.lightning/bitcoin$ lightning-cli stop
 ```
 
-The Lightning service will be configured and setup in the Services section down further.
+The Lightning service will be configured and setup in the Services section further down.
 
 ```console
 user@debnode:~$ mkdir ~/.npm-global
