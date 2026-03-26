@@ -2312,17 +2312,7 @@ debuser@debianwsl:~$ sudo cp 51-trezor.rules /etc/udev/rules.d/
 debuser@debianwsl:~$ sudo udevadm control --reload-rules
 debuser@debianwsl:~$ sudo udevadm trigger
 debuser@debianwsl:~$ sudo adduser $USER plugdev
-```
 
-
-
-
-### Ledger
-```console
-debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
-```
-
-```console
 # ensure ./local/bin is in the PATH environment variable, automatically add it if it is not
 debuser@debianwsl:~$ pipx ensurepath
 # close and re-open the terminal to make the path active
@@ -2337,6 +2327,11 @@ debuser@debianwsl:~/trezor-firmware$ git submodule update --init --recursive
 debuser@debianwsl:~/trezor-firmware$ poetry install
 
 debuser@debianwsl:~/trezor-firmware$ cd ~
+```
+
+### Ledger
+```console
+debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
 ```
 
 
