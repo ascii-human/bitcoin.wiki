@@ -325,6 +325,24 @@ events {
         worker_connections 768;
 }
 
+http {
+        sendfile on;
+        tcp_nopush on;
+        tcp_nodelay on;
+        keepalive_timeout 65;
+        types_hash_max_size 2048;
+        server_tokens off;
+        include /etc/nginx/mime.types;
+        default_type application/octet-stream;
+        ssl_protocols TLSv1.3;
+        ssl_prefer_server_ciphers on;
+        access_log /var/log/nginx/access.log;
+        error_log /var/log/nginx/error.log;
+        gzip on;
+        include /etc/nginx/conf.d/*.conf;
+        include /etc/nginx/sites-enabled/*;
+}
+
 stream {
         ssl_certificate /etc/ssl/certs/nginx.crt;
         ssl_certificate_key /etc/ssl/private/nginx.key;
@@ -337,8 +355,16 @@ stream {
 }
 # save and exit nginx.conf
 
-👑root@debnode:~# openssl req -x509 -newkey rsa:4096 -days 365 -keyout /etc/ssl/private/nginx.key -out /etc/ssl/certs/nginx.crt -nodes -subj "/CN=localhost"
+# replace <your node IP> and debnode with your node
+👑root@debnode:~# openssl req -x509 -newkey rsa:4096 -days 3650 -nodes \
+  -keyout /etc/ssl/private/nginx.key \
+  -out /etc/ssl/certs/nginx.crt \
+  -subj "/CN=debnode" \
+  -addext "subjectAltName = IP:<your node IP>"
 
+👑root@debnode:~# chown root:root /etc/ssl/private/nginx.key /etc/ssl/certs/nginx.crt
+👑root@debnode:~# chmod 600 /etc/ssl/private/nginx.ke
+👑root@debnode:~# chmod 644 /etc/ssl/certs/nginx.crt
 👑root@debnode:~# nginx -s reload
 👑root@debnode:~# service nginx restart
 
@@ -1338,7 +1364,7 @@ WantedBy=multi-user.target
 
 # this first phase of setting up the service demonstrates a failure due to no encryption password provided
 
-👑root@bitcorn:~# systemctl daemon-reload
+👑root@debnode:~# systemctl daemon-reload
 👑root@debnode:~# systemctl enable lightningd.service
 👑root@debnode:~# systemctl start lightningd.service
 👑root@debnode:~# systemctl status lightningd.service
@@ -2356,4 +2382,9 @@ debuser@debianwsl:~$ source ~/electrum-venv/bin/activate
 (electrum-venv) debuser@debianwsl:~$ electrum
 
 # the electrum GUI is now running from the virtual environment as a GUI application on Windows
+Within electrum in Network settings enter:
+
+<your node IP:50002:s>
+
+The network connection should light green and you can connect your hardware wallet.
 ```
