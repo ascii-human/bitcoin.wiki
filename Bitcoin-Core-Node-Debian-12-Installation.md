@@ -2380,11 +2380,12 @@ debuser@debianwsl:~$ source ~/electrum-venv/bin/activate
 # now finally run electrum
 # remember to run 'source ~/electrum-venv/bin/activate' before running electrum from the terminal in future
 (electrum-venv) debuser@debianwsl:~$ electrum
+```
 
-# the electrum GUI is now running from the virtual environment as a GUI application on Windows
+The electrum GUI is now running from the virtual environment as a GUI application on Windows.
+
 Within electrum in Network settings enter:
 
 <your node IP:50002:s>
 
-The network connection should light green and you can connect your hardware wallet.
-```
+The network connection should light green and you can connect your hardware wallet with full privacy.
