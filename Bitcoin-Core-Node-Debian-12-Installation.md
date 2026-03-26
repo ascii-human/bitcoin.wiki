@@ -2381,6 +2381,6 @@ The electrum GUI is now running from the virtual environment as a GUI applicatio
 
 Within electrum in Network settings enter:
 
-<your node IP:50002:s>
+\<your node IP:50002:s\>
 
 The network connection should light green and you can connect your hardware wallet with full privacy.
