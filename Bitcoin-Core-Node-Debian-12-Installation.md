@@ -2303,9 +2303,9 @@ Wallets such as sparrow require access to core RPC via port 8332:
 👑root@debnode:~$ ufw allow from <ip1.ip2.ip3.0>/24 to any port 8332 comment 'Allow to connect to Core from LAN'
 ```
 
+### Electrum Hardware Wallet Firmware
 
-
-### Trezor
+#### Trezor
 ```console
 debuser@debianwsl:~$ wget https://data.trezor.io/udev/51-trezor.rules
 debuser@debianwsl:~$ sudo cp 51-trezor.rules /etc/udev/rules.d/
@@ -2329,7 +2329,7 @@ debuser@debianwsl:~/trezor-firmware$ poetry install
 debuser@debianwsl:~/trezor-firmware$ cd ~
 ```
 
-### Ledger
+#### Ledger
 ```console
 debuser@debianwsl:~$ wget -q -O - https://raw.githubusercontent.com/LedgerHQ/udev-rules/master/add_udev_rules.sh | sudo bash
 ```
