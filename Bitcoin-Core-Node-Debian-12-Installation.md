@@ -73,7 +73,7 @@ Use Rufus to write the image to a USB stick, select DD mode when you go to write
 
 Currently, after rebooting, services may take several minutes to successfully initialize.  Checking service status in the meantime can report errors or not running.  Ensure sufficient time is given for startup before proceeding to try to troubleshoot.  An example error is access denied accessing .cookie in the bitcoin data root folder.  After startup services might not be able to read the .cookie until it has been recreated, then the service will resume as normal automatically.
 
-### System Power Commands
+### 🔌System Power Commands
 
 ```console
 # power off
