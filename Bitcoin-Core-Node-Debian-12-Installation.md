@@ -19,7 +19,7 @@ This guide focuses on an intel PC install using a separate drive for the bitcoin
 
 # Bitcoin Node - PC Debian 12 Installation
 
-## Users
+## ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/people.png "Users") Users
 
 Before you start, nominate usernames and their associated passwords.  SSH login users will have passwords removed and will be replaced with public/private keys.
 
