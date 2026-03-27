@@ -83,7 +83,7 @@ Currently, after rebooting, services may take several minutes to successfully in
 👑root@debnode:~$ systemctl reboot
 ```
 
-### Services Commands
+### ⚙️Services Commands
 
 ```console
 # reload the services configuration
