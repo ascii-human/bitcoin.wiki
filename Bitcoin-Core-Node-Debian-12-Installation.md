@@ -14,7 +14,9 @@ Whilst many sources have been referenced for the installations, a large portion 
 
 Tutorials in video form can be difficult to back reference, and over time many of the commands and requirements become deprecated.  Adding to this, many tutorials focus on Ubuntu so the installation procedure can significantly vary from a Debian 12 install which is the focus here.
 
-This guide focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the guide and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
+For the sake of the exercise this guide focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  Most of these installation steps will work across hardware platforms, though before installing be aware of the hardware limitations of your platform before installing all the services & associated indexing.
+
+For the purpose of the guide and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
 
 
 # Bitcoin Node - PC Debian 12 Installation
@@ -50,7 +52,7 @@ Obtain the installation media, select amd64 minimal for a _network install_:
 
 [https://www.debian.org/distrib/netinst](https://www.debian.org/distrib/netinst)
 
-Use Balena Etcher to write the image to a USB stick.
+Use Rufus to write the image to a USB stick, select DD mode when you go to write to make it bootable.
 
 
 ### Installation Options
