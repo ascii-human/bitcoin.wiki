@@ -17,34 +17,6 @@ Tutorials in video form can be difficult to back reference, and over time many o
 This guide focuses on an intel PC install using a separate drive for the bitcoin blockchain which can simplify moving it to a new node build later.  For the purpose of the guide and for clarity, I will refer to this headless node with the name <code>debnode</code> but you are free to name your own node.
 
 
-## A Short Note on Node and Wallet Security
-
-### Node
-
-The first thing to mention is that the primary purpose of your node should be to validate your own transactions, and if desired to run associated services to maintain privacy.  The simplest method to track users to transactions is via online blockchain address enquiries after transactions.  By connecting to your node you deny these services of your private transaction details.  You also validate your transactions against your own node, you eliminate external attack vectors.
-
-#### Pre-packaged vs Built
-
-Why all this trouble to install a node when I can download a pre-packaged node?  Holding your own bitcoin is generally as secure as you make it, and generally it is very secure using a minimal set of tools and effort.  This changes somewhat when you trust a 3rd party to package your node, you cannot be certain what may lurk in your installation either by design, negligence, or malicious.  Building your node eliminates much of that doubt, enabling you to test each step against known security practises/knowledge bases.
-
-### Wallet
-
-As with your node, the wallet you choose to store your bitcoin is a critical component, and once again can be made generally very secure without many steps or deep systems knowledge, but with some crucial awareness.  The crucial part is the ability to easily see that all aspects of the wallet build from hardware and software are open.  When considering higher security, as a minimum seek complete isolation from the internet or other communications for signing transactions.  Even QR codes can be intercepted without your knowledge.  One way (not the only way) isolated signing is achieved is via SD Card.  At the fundamental level, isolation is very secure.  While it can be easier to skip some of the security aspects when dealing with smaller value amounts, it can be easy to become complacent as you continue to accumulate sats on an unsecure platform.
-
-### Your Own Bank
-
-As your own bank with your own validation node and bitcoin wallet(s), your level of security will be proportional to your loss tolerance and potentially spread into security layers from cold storage to hot spending.  The beauty of bitcoin is when done properly, it allows you to secure it to levels that it cannot even be taken under coercion.  It is not difficult or complicated to secure your bitcoin though it takes diligence to ensure it is done effectively.  Educate yourself around the various security options and threat vectors, and review accounts of others who have lost funds to avoid their mistakes - usually it is something that could have easily been avoided with little to no effort.
-
-### Entropy
-
-This is a very short word on entropy and security for your wallet, this is loosely provided as a prompt for you to educate yourself to become aware of your level of bitcoin security.  The intent is to introduce concepts for further investigation to better understand your bitcoin security and how others have failed at it.  You decide your minimum tolerance for your bitcoin security.
-
-Most consumer wallets will be based on BIP39, a 2048 word mnemonic word list that derives a 512bit seed (24 word phrase) number from 256 bits of entropy, or 256bit seed (12 word) number from 128 bits of entropy.  BIP39 exists for ease of use, though if poorly implemented can lead the bitcoiner into a false sense of security where a vulnerability may not come to light for years.
-
-In the interests of keeping this particular discussion short, the critical part is how you choose either your BIP39 words or the 64/32 digits representing your 256/128bits of entropy.  A reliable method is using balanced 6 sided dice to create your high entropy seed, using this method is considered very secure as long as you complete enough rolls to provide enough entropy - 99 dice rolls for 256bits of entropy.  The critical factor you need to consider is the first point of attack on your bitcoin is not access to your wallet, computer, or even seed phrase, it is low-entropy "sweeps".  Bad actors exist who are very well resourced using powerful computing installations to constantly 'sweep' bitcoin addresses seeking low entropy wallets that can be broken at less cost than the gain.  As unlikely as this appears, new bitcoiners who understand entropy basics poorly but insist on implementing their own security commonly fall victim to these attacks, their funds simply disappear from their wallet to a possibly untraceable (or unreachable) actor.  With enough entropy this attack vector becomes mathematically infeasible on human timescales and does not take much work to implement.
-
-While some wallets will generate a high entropy seed phrase for you as a simpler mechanism than having to source, then roll dice, you have to trust the algorithms/hardware the wallet manufacturer has implemented.
-
 # Bitcoin Node - PC Debian 12 Installation
 
 ## Users
@@ -544,16 +516,13 @@ force_color_prompt=yes
 
 ## Bitcoin Core
 
-Go to here to find the latest binaries:
+Go to here to find bitcoin binaries:
 
 [Bitcoin Core Binaries](https://bitcoincore.org/bin/)
 
-Worthy of its own separate study, as a bitcoiner you decide on the bitcoin core version that both meets your needs and what you are prepared to support consensus-wise.  Consensus of sovereign individuals is the deciding factor of the Bitcoin protocol so you should be prepared to educate yourself on the nuances of Core releases, any potential controversies, key talking points, potential vulnerabilities (and their fixes), and desirable or undesirable longer term consequences of these individual releases.  This is fundamental to being your own bank and defining your own rules of engagement with your bank.  This differs from most traditional software where often the best practise is to remain up to date.  To put this into perspective, there are live nodes still running Core 0.5.4, we can't know what their motivations are but all the same they contribute to Bitcoin's consensus mechanism and will still be an effective self-hosted bank.  While there are many opinions on this, the only opinion that matters is your own and your participation in the network relies on the fundamental consensus rules set out by the Bitcoin protocol itself and agreed upon by participants to create the longest chain.
-
-
 ### Download, Verify and Install, Assuming Bitcoin v26.0 For Example
 
-Download the matching binary, e.g., for Bitcoin 26.0 installed on an Intel i5 Debian 12 pc, copy the link:
+We will use v26.0 as it has been tried and Download the matching binary, e.g., for Bitcoin 26.0 installed on an Intel i5 Debian 12 pc, copy the link:
 
 [https://bitcoincore.org/bin/bitcoin-core-26.0/bitcoin-26.0-x86_64-linux-gnu.tar.gz](https://bitcoincore.org/bin/bitcoin-core-26.0/bitcoin-26.0-x86_64-linux-gnu.tar.gz)
 
