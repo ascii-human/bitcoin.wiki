@@ -46,7 +46,7 @@ BTCEXP_BASIC_AUTH_PASSWORD
 ## Media and Installation
 
 
-### Media
+### ![](https://raw.githubusercontent.com/ascii-human/bitcoin/main/docs/images/debian12_btc_node/docksway.png "Docksway Landfill HDD") Media
 
 Obtain the installation media, select amd64 minimal for a _network install_:
 
