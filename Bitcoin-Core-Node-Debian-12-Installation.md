@@ -860,7 +860,7 @@ daemon=1
 txindex=1
 coinstatsindex=1
 blockfilterindex=1
-# uncomment if installing kibo
+# uncomment if installing Bitcoin Research Kit
 # reindex if setting this after blocks have been synced
 #blocksxor=0
 
