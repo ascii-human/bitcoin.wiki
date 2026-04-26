@@ -1,3 +1,4 @@
+# Content Removed
 This article once existed over dozens of pages containing configurations and workflow steps to create a full Bitcoin node on Debian 12 including some services that are difficult for most users to figure out in isolation.  It was the result of months of painstaking testing and documentation.  This work did not exclude or judge any individual, group or community.  There was no political or religious alignment checkbox at the entrance.
 
 Regretfully, the FOSS Debian project has publicly declared very pointed political and values alignment to the exclusion of a very large base of its users.  Therefore these pages will no longer support the Debian project.
